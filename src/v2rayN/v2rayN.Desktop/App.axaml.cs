@@ -25,7 +25,11 @@ public partial class App : Application
         {
             if (!Design.IsDesignMode)
             {
-                if (OperatingSystem.IsWindows()) CoreManager.Instance.EnableSwitchProtection();
+                if (OperatingSystem.IsWindows())
+                {
+                    CoreManager.Instance.EnableSwitchProtection();
+                    CoreInfoManager.Instance.UsesOwnClientUpdates = ClientReleaseCheck.IsSupported;
+                }
                 AppManager.Instance.InitComponents();
                 DataContext = StatusBarViewModel.Instance;
             }
@@ -47,23 +51,36 @@ public partial class App : Application
                     mainWindow.Opened += (_, _) => NoticeManager.Instance.Enqueue(notice);
                 var status = mainWindowViewModel.StatusBarViewModel;
                 status.RefreshDesktopMode();
-                var warned = false;
                 var blocked = false;
+                var monitoring = false;
+                var stopped = false;
+                var pending = Task.CompletedTask;
+                async Task PollServiceAsync()
+                {
+                    var result = await WindowsNetworkService.PollAsync();
+                    if (stopped || !WindowsNetworkService.Active || !mainWindowViewModel.BlReloadEnabled) return;
+                    mainWindow.ObserveServicePoll(result);
+                }
+
                 var monitor = DispatcherTimer.Run(() =>
                 {
                     if (WindowsNetworkService.Active && mainWindowViewModel.BlReloadEnabled)
                     {
-                        _ = WindowsNetworkService.PollAsync();
-                        if (!warned && WindowsNetworkService.Unavailable)
-                            NoticeManager.Instance.Enqueue(WindowsNetworkService.Busy ? ShellStrings.ServiceBusy : ShellStrings.ServiceUnavailable);
+                        monitoring = true;
+                        if (pending.IsCompleted) pending = PollServiceAsync();
                         if (!blocked && WindowsNetworkService.Blocked) NoticeManager.Instance.Enqueue(ShellStrings.CrashBlocked);
-                        warned = WindowsNetworkService.Unavailable;
                         blocked = WindowsNetworkService.Blocked;
+                    }
+                    else if (monitoring && !WindowsNetworkService.Active)
+                    {
+                        monitoring = false;
+                        blocked = false;
+                        mainWindow.ObserveServicePoll(ServicePollResult.Available);
                     }
                     if (mainWindowViewModel.BlReloadEnabled) status.RefreshDesktopMode();
                     return true;
                 }, TimeSpan.FromMilliseconds(500));
-                desktop.Exit += (_, _) => monitor.Dispose();
+                desktop.Exit += (_, _) => { stopped = true; monitor.Dispose(); };
             }
 
             if (OperatingSystem.IsWindows() && !Design.IsDesignMode && TrayIcon.GetIcons(this) is { Count: > 0 } icons)

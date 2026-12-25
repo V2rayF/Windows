@@ -153,10 +153,9 @@ public partial class UpdateService(Config config, Func<bool, string, Task> updat
 
     private async Task<UpdateResult> CheckUpdateAsync(DownloadService downloadHandle, ECoreType type, bool preRelease, bool blProxy, CancellationToken cancellationToken = default)
     {
-#if V2RAYF_BETA
         // Also guard direct calls and selections restored from older config files.
-        if (type == ECoreType.v2rayN) return new UpdateResult(false, ResUI.MsgNotSupport);
-#endif
+        if (type == ECoreType.v2rayN && !CoreInfoManager.Instance.IsCheckUpdateSupported(type))
+            return new UpdateResult(false, ResUI.MsgNotSupport);
         try
         {
             var result = await GetRemoteVersion(downloadHandle, type, preRelease, blProxy, cancellationToken);

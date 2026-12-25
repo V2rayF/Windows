@@ -1,4 +1,4 @@
-V2rayF 1.0.0-beta.2 | Windows x64 | Modified 21 December 2026
+V2rayF 1.0.0-beta.2 r10 | Windows x64 | Modified 23 December 2026
 
 Independent Windows fork of https://github.com/2dust/v2rayN
 Copyright © 2017–2026 2dust and contributors. Changes © 2026 V2rayF contributors.

@@ -6,6 +6,7 @@ using System.Security.Principal;
 namespace ServiceLib.Common;
 
 public enum ServiceSetupResult { Success, Cancelled, WrongBundle, Failed }
+public enum ServicePollResult { Skipped, Available, Busy, Failed }
 
 /// <summary>Local requests to the separately installed Windows TUN and WFP broker.</summary>
 public static class WindowsNetworkService
@@ -99,11 +100,15 @@ public static class WindowsNetworkService
         }
     }
 
-    public static async Task PollAsync()
+    public static async Task<ServicePollResult> PollAsync()
     {
-        if (!_active || Interlocked.Exchange(ref _polling, 1) != 0) return;
-        try { await SendAsync("status"); }
-        catch { /* The desktop reads Unavailable and never assumes protection on IPC failure. */ }
+        if (!_active || Interlocked.Exchange(ref _polling, 1) != 0) return ServicePollResult.Skipped;
+        try
+        {
+            var reply = await SendAsync("status").ConfigureAwait(false);
+            return reply == 8 ? ServicePollResult.Busy : ServicePollResult.Available;
+        }
+        catch (SwitchProtectionException) { return ServicePollResult.Failed; }
         finally { Volatile.Write(ref _polling, 0); }
     }
 
@@ -139,18 +144,28 @@ public static class WindowsNetworkService
     internal static Task StartTunnelAsync(Config config, int port, int main, int? pre) =>
         SendAsync(TunnelRequest(config, port, main, pre, Utils.HasGlobalIPv6Address()));
 
-    private static async Task SendAsync(string command)
+    private static async Task<byte> SendAsync(string command)
     {
         if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
+        var connection = new PipeAttempt();
+        var started = Stopwatch.GetTimestamp();
         await Gate.WaitAsync().ConfigureAwait(false);
+        var wait = Stopwatch.GetElapsedTime(started);
+        var stage = "service";
+        int reply = -1;
+        Exception? failure = null;
         try
         {
             using var timeout = new CancellationTokenSource(9000);
             var token = timeout.Token;
             var pid = ServicePid();
-            using var handle = await ConnectAsync(token).ConfigureAwait(false);
+            stage = "open";
+            using var handle = await ConnectAsync(token, connection).ConfigureAwait(false);
+            connection.Opened = Stopwatch.GetElapsedTime(started);
+            stage = "verify";
             if (!GetNamedPipeServerProcessId(handle, out int actual) || actual != pid)
                 throw new UnauthorizedAccessException("Unexpected network service.");
+            stage = "write";
             using var pipe = new NamedPipeClientStream(PipeDirection.InOut, true, true, handle);
             var bytes = Encoding.ASCII.GetBytes(command);
             if (bytes.Length > 8192) throw new InvalidDataException();
@@ -158,13 +173,17 @@ public static class WindowsNetworkService
             BitConverter.TryWriteBytes(message, (ushort)bytes.Length);
             bytes.CopyTo(message, 2);
             await pipe.WriteAsync(message, token).ConfigureAwait(false);
+            connection.Sent = Stopwatch.GetElapsedTime(started);
             var response = new byte[1];
+            stage = "read";
             await pipe.ReadExactlyAsync(response, token).ConfigureAwait(false);
+            stage = "reply";
+            reply = response[0];
             if (response[0] == 8)
             {
                 Volatile.Write(ref _status, 8);
                 _fault = false;
-                if (command == "status") return;
+                if (command == "status") return response[0];
                 throw new InvalidOperationException(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa"
                     ? "کنترل شبکه در اختیار نشست دیگری است. ابتدا اتصال را در همان نشست متوقف کنید."
                     : "Another session controls the network. Stop the connection in that session first.");
@@ -172,25 +191,87 @@ public static class WindowsNetworkService
             if (response[0] > 7) throw new IOException("V2rayF Network Service rejected the request.");
             Volatile.Write(ref _status, response[0]);
             _fault = false;
+            return response[0];
         }
         catch (Exception error)
         {
             _fault = true;
+            failure = error;
             throw new SwitchProtectionException("V2rayF Network Service · " + error.Message, error);
         }
-        finally { Gate.Release(); }
+        finally
+        {
+            var elapsed = Stopwatch.GetElapsedTime(started);
+            var utc = DateTime.UtcNow;
+            var previousFailures = _statusFailures;
+            if (command == "status") _statusFailures = failure == null ? 0 : previousFailures + 1;
+            var changed = reply != _lastReply;
+            _lastReply = reply;
+            bool slowPoll = command == "status" && failure == null && elapsed.TotalMilliseconds >= 500;
+            bool reportSlow = slowPoll && (_lastSlow == 0 || Stopwatch.GetElapsedTime(_lastSlow).TotalSeconds >= 30);
+            if (reportSlow) _lastSlow = started;
+            Gate.Release();
+
+            // A slow log target must never hold the service gate or change the request outcome.
+            try
+            {
+                if (command != "status" || changed || reportSlow ||
+                    (failure != null ? previousFailures < 3 || previousFailures % 60 == 59 : previousFailures != 0))
+                {
+                    LogRequest(command, utc, wait, elapsed, stage, connection, reply, failure, previousFailures);
+                }
+            }
+            catch { /* Diagnostics are best effort. */ }
+        }
+    }
+
+    // Accessed only under Gate. Ordinary successful status polls stay silent.
+    private static int _statusFailures;
+    private static int _lastReply = -1;
+    private static long _lastSlow;
+
+    private sealed class PipeAttempt
+    {
+        internal int Count;
+        internal int LastError;
+        internal TimeSpan? Opened;
+        internal TimeSpan? Sent;
+    }
+
+    private static void LogRequest(string command, DateTime utc, TimeSpan wait, TimeSpan elapsed,
+        string stage, PipeAttempt connection, int reply, Exception? failure, int previousFailures)
+    {
+        // Never log a request body, endpoint, process arguments or exception message.
+        var operation = command switch
+        {
+            "status" or "block" or "down" or "reset" => command,
+            _ when command.StartsWith("tun|", StringComparison.Ordinal) => "tun",
+            _ when command.StartsWith("validate|", StringComparison.Ordinal) => "validate",
+            _ when command.StartsWith("ready|", StringComparison.Ordinal) => "ready",
+            _ => "unknown"
+        };
+        var cause = failure?.GetBaseException();
+        var result = failure != null ? "failed" : reply == 8 ? "busy" : "ok";
+        var details = failure == null ? "" : FormattableString.Invariant(
+            $" error={failure.GetType().Name} cause={cause!.GetType().Name} hr=0x{cause.HResult:X8} native={(cause as Win32Exception)?.NativeErrorCode ?? 0}");
+        var timing = FormattableString.Invariant(
+            $"ms={elapsed.TotalMilliseconds:F1} queueMs={wait.TotalMilliseconds:F1} openAtMs={connection.Opened?.TotalMilliseconds ?? -1:F1} sentAtMs={connection.Sent?.TotalMilliseconds ?? -1:F1}");
+        Logging.SaveLog(FormattableString.Invariant(
+            $"NetworkService utc={utc:O} op={operation} result={result} stage={stage} {timing} attempts={connection.Count} lastOpenError={connection.LastError} reply={reply} priorFailedPolls={previousFailures}{details}"));
     }
 
     [SupportedOSPlatform("windows")]
-    private static async Task<SafePipeHandle> ConnectAsync(CancellationToken token)
+    private static async Task<SafePipeHandle> ConnectAsync(CancellationToken token, PipeAttempt connection)
     {
         for (int attempt = 0; ; attempt++)
         {
+            connection.Count = attempt + 1;
             // FILE_READ_DATA | FILE_WRITE_DATA | SYNCHRONIZE, anonymous SQOS and overlapped IO.
             // GENERIC_WRITE would also require permission to create new server instances.
             var result = CreateFile(Pipe, 0x100003, 0, 0, 3, 0x40100000, 0);
             if (!result.IsInvalid) return result;
             var reason = Marshal.GetLastWin32Error();
+            connection.LastError = reason;
             result.Dispose();
             if (attempt >= 30 || reason is not (2 or 231)) throw new Win32Exception(reason);
             await Task.Delay(25, token).ConfigureAwait(false);

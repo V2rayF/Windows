@@ -91,4 +91,22 @@
   <data name="RouteExit" xml:space="preserve"><value>Exit</value></data>
   <data name="RouteChoose" xml:space="preserve"><value>Choose below</value></data>
   <data name="ChainNameRequired" xml:space="preserve"><value>Enter a chain name in Advanced.</value></data>
+  <data name="ClientCheck" xml:space="preserve"><value>Check for V2rayF updates</value></data>
+  <data name="ComponentCheck" xml:space="preserve"><value>Check core and routing updates</value></data>
+  <data name="ClientUpdate" xml:space="preserve"><value>Update</value></data>
+  <data name="ClientChecking" xml:space="preserve"><value>Checking GitHub for updates…</value></data>
+  <data name="ClientAvailable" xml:space="preserve"><value>V2rayF {0} available</value></data>
+  <data name="ClientCurrent" xml:space="preserve"><value>V2rayF is up to date</value></data>
+  <data name="ClientBaseline" xml:space="preserve"><value>Version checked · {0}</value></data>
+  <data name="ClientFailed" xml:space="preserve"><value>Couldn’t check for V2rayF updates</value></data>
+  <data name="ClientNoRelease" xml:space="preserve"><value>No compatible Windows x64 release found on GitHub.</value></data>
+  <data name="ClientNetwork" xml:space="preserve"><value>Check your connection to GitHub and try again.</value></data>
+  <data name="ClientProxy" xml:space="preserve"><value>No Windows system proxy is available for GitHub.</value></data>
+  <data name="ClientRateLimit" xml:space="preserve"><value>GitHub’s request limit was reached. Try again later.</value></data>
+  <data name="ClientView" xml:space="preserve"><value>View release</value></data>
+  <data name="ClientDetails" xml:space="preserve"><value>See what’s new and download manually from GitHub.</value></data>
+  <data name="ClientRetry" xml:space="preserve"><value>Retry</value></data>
+  <data name="ClientDone" xml:space="preserve"><value>Done</value></data>
+  <data name="ClientCollapse" xml:space="preserve"><value>Collapse update panel</value></data>
+  <data name="ClientLinkError" xml:space="preserve"><value>Couldn’t open the GitHub release page.</value></data>
 </root>

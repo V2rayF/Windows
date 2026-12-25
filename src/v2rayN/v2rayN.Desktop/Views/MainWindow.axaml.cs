@@ -168,6 +168,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         }
 
         AddHelpMenuItem();
+        if (ClientReleaseCheck.IsSupported && !Design.IsDesignMode) InitializeClientUpdates();
 #if V2RAYF_BETA
         if (!Design.IsDesignMode) InitializeBetaSetup();
 #endif
@@ -182,10 +183,37 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             DispatcherPriority.Default);
     }
 
+    private int _failedServicePolls;
+    private ServicePollResult _lastServiceNotice = ServicePollResult.Available;
+    private bool _showingServiceNotice;
+
+    internal void ObserveServicePoll(ServicePollResult result)
+    {
+        // Only the advisory is delayed. The first IPC failure already invalidated Tunnel.
+        if (result == ServicePollResult.Skipped) return;
+        if (result == ServicePollResult.Failed)
+        {
+            if (++_failedServicePolls < 3) return;
+        }
+        else _failedServicePolls = 0;
+
+        if (_lastServiceNotice == result) return;
+        _lastServiceNotice = result;
+        if (result == ServicePollResult.Available)
+        {
+            if (_showingServiceNotice) _ = DismissFooterNotificationAsync();
+            return;
+        }
+
+        ShowFooterNotification(result == ServicePollResult.Busy ? ShellStrings.ServiceBusy : ShellStrings.ServiceUnavailable);
+        _showingServiceNotice = true;
+    }
+
     private void ShowFooterNotification(string message)
     {
         if (string.IsNullOrWhiteSpace(message)) return;
 
+        _showingServiceNotice = false;
         notificationHistory.Items.Insert(0, message);
 
         var previous = latestNotification.Text;
@@ -226,16 +254,20 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     private bool _noticeShowing;
     private static TimeSpan NoticeLifetime = TimeSpan.FromMinutes(3);
 
-    private async void NoticeTimer_Tick(object? sender, EventArgs e)
+    private void NoticeTimer_Tick(object? sender, EventArgs e) => _ = DismissFooterNotificationAsync();
+
+    private async Task DismissFooterNotificationAsync()
     {
         _noticeTimer?.Stop();
         if (!_noticeShowing) return;
         _noticeShowing = false;
+        _showingServiceNotice = false;
 
         _noticeAnimation?.Cancel();
         _noticeAnimation = new CancellationTokenSource();
         var token = _noticeAnimation.Token;
         leavingNotification.IsVisible = false;
+        leavingNotification.Text = null;
         await RunNoticeAnimationAsync(latestNotification, NoticeLeave, token);
         if (token.IsCancellationRequested) return;
 
@@ -308,11 +340,13 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             if (!token.IsCancellationRequested)
             {
                 leavingNotification.IsVisible = false;
+                leavingNotification.Text = null;
             }
         }
         else
         {
             leavingNotification.IsVisible = false;
+            leavingNotification.Text = null;
         }
         await entering;
     }

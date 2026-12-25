@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r9"><img src="docs/images/download-beta.svg" width="318" alt="دانلود نسخهٔ بتا ۲ برای ویندوز ۶۴ بیتی"></a>
+  <a href="https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10"><img src="docs/images/download-beta.svg" width="318" alt="دانلود نسخهٔ بتا ۲ برای ویندوز ۶۴ بیتی"></a>
 </p>
 
 <div dir="rtl" lang="fa">
@@ -25,14 +25,16 @@
 
 ## دانلود برای ویندوز
 
-[**نصاب ویندوز**](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r9/V2rayF-1.0.0-beta.2-offline-setup-windows-x64.exe) · [**نسخهٔ پرتابل**](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r9/V2rayF-1.0.0-beta.2-offline-portable-windows-x64.zip) · [کد منبع](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r9/V2rayF-1.0.0-beta.2-offline-source.zip) · [فایل بررسی صحت دانلود](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r9/SHA256SUMS.txt)
+**اگر از r9 یا نسخه‌های قبلی استفاده می‌کنید، این بار r10 را دستی دانلود و نصب کنید.** از این نسخه به بعد، برنامه از طریق پروکسی سیستم ویندوز گیت‌هاب را بررسی می‌کند. برای بررسی دستی، از منوی «راهنما» گزینهٔ «بررسی به‌روزرسانی V2rayF» را بزنید. دکمهٔ **Update** وقتی ظاهر می‌شود که نسخهٔ سازگار جدیدتری در دسترس باشد. زمان دانلود و نصب را خودتان انتخاب می‌کنید.
 
-[نسخهٔ بتا ۲، بازبینی ۹](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r9) برای ویندوز ۱۰ و ۱۱ با معماری x64 آماده شده است. هر دو بسته شامل ‎.NET 10، سه هستهٔ Xray، sing-box و Mihomo و فایل‌های مسیریابی هستند. در اجرای اول نیازی به دانلود هسته ندارید. **برای اتصال، کانفیگ یا اشتراک معتبر خودتان را وارد کنید.** برنامه همراه سرور یا اشتراک ارائه نمی‌شود.
+[**نصاب ویندوز**](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/V2rayF-1.0.0-beta.2-offline-setup-windows-x64.exe) · [**نسخهٔ پرتابل**](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/V2rayF-1.0.0-beta.2-offline-portable-windows-x64.zip) · [کد منبع](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/V2rayF-1.0.0-beta.2-offline-source.zip) · [فایل بررسی صحت دانلود](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/SHA256SUMS.txt)
+
+[نسخهٔ بتا ۲، بازبینی ۱۰](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10) برای ویندوز ۱۰ و ۱۱ با معماری x64 آماده شده است. هر دو بسته شامل ‎.NET 10، سه هستهٔ Xray، sing-box و Mihomo و فایل‌های مسیریابی هستند. در اجرای اول نیازی به دانلود هسته ندارید. **برای اتصال، کانفیگ یا اشتراک معتبر خودتان را وارد کنید.** برنامه همراه سرور یا اشتراک ارائه نمی‌شود.
 
 - **نصاب** به‌صورت پیش‌فرض برنامه را برای حساب فعلی نصب می‌کند. با انتخاب «نصب برای همهٔ کاربران»، برنامه در Program Files نصب می‌شود و گزینهٔ سرویس شبکه از قبل فعال است. پس از تأیید نصب سرویس، کاربران می‌توانند بدون تأیید دوبارهٔ مدیر سیستم، TUN را فعال کنند. در هر لحظه فقط یک حساب کنترل TUN را در اختیار دارد. برای تحویل کنترل به حساب دیگر، در حساب اول «توقف» را بزنید.
 - **نسخهٔ پرتابل** را کامل در پوشه‌ای که اجازهٔ نوشتن در آن دارید از حالت فشرده خارج کنید و فایل `V2rayF.exe` را اجرا کنید. پوشهٔ `bin` را کنار برنامه نگه دارید.
 
-این بتا امضای دیجیتال ندارد. قبل از اجرا، مقدار SHA-256 فایل دانلودشده را با مقدار درج‌شده در `SHA256SUMS.txt` مقایسه کنید. نصاب و سرویس اختیاری شبکه به ‎.NET Framework 4.8 ویندوز نیاز دارند. [راهنمای بررسی فایل‌ها](docs/TESTING.md#choose-an-edition) و [تغییرات فهرست تبلیغات در این نسخه](docs/COMPONENTS.md#what-changed-in-r9) به انگلیسی در دسترس‌اند.
+این بتا امضای دیجیتال ندارد. قبل از اجرا، مقدار SHA-256 فایل دانلودشده را با مقدار درج‌شده در `SHA256SUMS.txt` مقایسه کنید. نصاب و سرویس اختیاری شبکه به ‎.NET Framework 4.8 ویندوز نیاز دارند. [راهنمای بررسی فایل‌ها](docs/TESTING.md#choose-an-edition) و [تغییرات فهرست تبلیغات در r9](docs/COMPONENTS.md#what-changed-in-r9) به انگلیسی در دسترس‌اند.
 
 ## چطور دو پروکسی را به هم وصل کنیم؟
 

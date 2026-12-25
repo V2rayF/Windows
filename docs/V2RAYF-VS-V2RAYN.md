@@ -4,7 +4,7 @@
 
 **Both clients support proxy chains.** V2rayF is an independent Windows fork of v2rayN. Its main addition is a visual route bar above the server list. You can try different exits through a working entry, check the full route and save a combination you want to use again.
 
-This comparison covers V2rayF **1.0.0-beta.2 r9** and the upstream **v2rayN 7.25.6** desktop workflow. It compares controls and use cases. Performance depends on the network, servers and protocols.
+This comparison covers V2rayF **1.0.0-beta.2 r10** and the upstream **v2rayN 7.25.6** desktop workflow. It compares controls and use cases. Performance depends on the network, servers and protocols.
 
 ## One working entry, several possible exits
 
@@ -34,9 +34,9 @@ V2rayF also includes the advanced Proxy Chain editor. The visual session workflo
 | [v2rayN 7.25.6](https://github.com/2dust/v2rayN/releases/tag/7.25.6) and [upstream README](https://github.com/2dust/v2rayN/blob/7.25.6/README.md) | Release and desktop platforms |
 | [Add Proxy Chain](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/v2rayN.Desktop/Views/MainWindow.axaml#L48) and [member controls](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/v2rayN.Desktop/Views/AddGroupServerWindow.axaml.cs#L43-L74) | Upstream chain editor and ordering |
 | [Upstream proxy chain guide](https://github.com/2dust/v2rayN/wiki/Description-of-proxy-chain) and [subscription editor](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/v2rayN.Desktop/Views/SubEditWindow.axaml#L227-L255) | Previous and next proxy settings for a group |
-| [V2rayF release](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r9), [route bar](../src/v2rayN/v2rayN.Desktop/Views/ProfilesView.Route.cs) and [session selection](../src/v2rayN/ServiceLib/ViewModels/MainWindowViewModel.SessionRoute.cs#L10-L26) | Entry selection, exit changes and saved routes |
+| [V2rayF release](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10), [route bar](../src/v2rayN/v2rayN.Desktop/Views/ProfilesView.Route.cs) and [session selection](../src/v2rayN/ServiceLib/ViewModels/MainWindowViewModel.SessionRoute.cs#L10-L26) | Entry selection, exit changes and saved routes |
 | [Beta testing notes](TESTING.md#what-was-checked-in-r9) | Checks by revision and limits of the two-hop tests |
 
 The cities are examples. In a [controlled test of V2rayF r9](TESTING.md#one-entry-two-restricted-exits), the destination saw the selected exit’s address in all four cases. This local test did not compare the two clients’ speed or measure their performance on a censored network.
 
-[Build your first chain](PROXY-CHAINS.md#start-with-the-exit) · [Download V2rayF Beta 2](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r9)
+[Build your first chain](PROXY-CHAINS.md#start-with-the-exit) · [Download V2rayF Beta 2](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10)

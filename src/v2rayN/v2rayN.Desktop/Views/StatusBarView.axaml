@@ -36,7 +36,7 @@
                     Classes.running="{Binding IsRunning, Source={x:Static shell:CompactShellViewModel.Instance}}"
                     Classes.blocked="{Binding IsBlocked, Source={x:Static shell:CompactShellViewModel.Instance}}" />
             </Grid>
-            <StackPanel MaxWidth="176" VerticalAlignment="Center"
+            <StackPanel x:Name="serverSummary" MaxWidth="176" VerticalAlignment="Center"
                 IsVisible="{Binding RunningGroupId, Source={x:Static shell:CompactShellViewModel.Instance}, Converter={x:Static StringConverters.IsNullOrEmpty}}">
                 <TextBlock Classes="connection" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                     Classes.blocked="{Binding IsBlocked, Source={x:Static shell:CompactShellViewModel.Instance}}"
@@ -46,7 +46,7 @@
                     Text="{Binding ServerName, Source={x:Static shell:CompactShellViewModel.Instance}}"
                     ToolTip.Tip="{Binding ServerName, Source={x:Static shell:CompactShellViewModel.Instance}}" />
             </StackPanel>
-            <StackPanel MaxWidth="176" VerticalAlignment="Center"
+            <StackPanel x:Name="groupSummary" MaxWidth="176" VerticalAlignment="Center"
                 IsVisible="{Binding RunningGroupId, Source={x:Static shell:CompactShellViewModel.Instance}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                 <TextBlock x:Name="txtConnectedGroup" Classes="connection" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                     Text="{Binding GroupHeading, Source={x:Static shell:CompactShellViewModel.Instance}}"
@@ -85,7 +85,7 @@
             <TextBlock Classes="muted" VerticalAlignment="Center"
                 Text="{Binding IsChecked, ElementName=togEnableTun, Converter={StaticResource SwitchStateConverter}}" />
         </StackPanel>
-        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <StackPanel x:Name="routingControls" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
             <TextBlock Classes="muted" VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRouting}" />
             <ComboBox x:Name="cmbRoutings2" Classes="shell connectionAction" Width="92" VerticalContentAlignment="Stretch"
                 PlaceholderText="—" AutomationProperties.Name="{x:Static resx:ResUI.menuRouting}">

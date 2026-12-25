@@ -33,6 +33,8 @@ public static class ShellPalette
     public static SolidColorBrush SuccessFill { get; } = Pair("#D7F5E3", "#204733");
     public static SolidColorBrush ActiveRow { get; } = Pair("#EBF9F1", "#20352D");
     public static SolidColorBrush Warning { get; } = Pair("#9B5700", "#FFC15A");
+    public static SolidColorBrush UpdateFill { get; } = Pair("#FFB833", "#FFC24A");
+    public static SolidColorBrush UpdatePanel { get; } = Pair("#EDF3FC", "#292E37");
     public static SolidColorBrush Error { get; } = Pair("#BF291D", "#FF938B");
     public static SolidColorBrush SwitchOff { get; } = Pair("#BABBC5", "#686872");
     public static SolidColorBrush SwitchOn { get; } = Pair("#26B654", "#30C95B");

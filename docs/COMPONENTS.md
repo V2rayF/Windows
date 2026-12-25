@@ -1,4 +1,6 @@
-# Offline components in Beta 2 r9
+# Offline components in Beta 2 r10
+
+The 25 bundled engine and routing files are unchanged from r9.
 
 Both Windows packages include the same three unmodified engines. Download their source from the links below. The build references and original notices are also in [licenses/ENGINE-SOURCES.txt](../src/licenses/ENGINE-SOURCES.txt) in the application and source packages. See the [per-file hashes](../src/installer/cores.sha256) for all 25 bundled files.
 

@@ -91,4 +91,22 @@
   <data name="RouteExit" xml:space="preserve"><value>خروجی</value></data>
   <data name="RouteChoose" xml:space="preserve"><value>پایین انتخاب کنید</value></data>
   <data name="ChainNameRequired" xml:space="preserve"><value>نام زنجیره را در بخش پیشرفته وارد کنید.</value></data>
+  <data name="ClientCheck" xml:space="preserve"><value>بررسی به‌روزرسانی V2rayF</value></data>
+  <data name="ComponentCheck" xml:space="preserve"><value>بررسی به‌روزرسانی هسته‌ها و مسیریابی</value></data>
+  <data name="ClientUpdate" xml:space="preserve"><value>آپدیت</value></data>
+  <data name="ClientChecking" xml:space="preserve"><value>در حال بررسی به‌روزرسانی در GitHub…</value></data>
+  <data name="ClientAvailable" xml:space="preserve"><value>نسخهٔ &#x200E;{0}&#x200E; از V2rayF آماده است</value></data>
+  <data name="ClientCurrent" xml:space="preserve"><value>V2rayF به‌روز است</value></data>
+  <data name="ClientBaseline" xml:space="preserve"><value>نسخهٔ بررسی‌شده · &#x200E;{0}&#x200E;</value></data>
+  <data name="ClientFailed" xml:space="preserve"><value>بررسی به‌روزرسانی V2rayF انجام نشد</value></data>
+  <data name="ClientNoRelease" xml:space="preserve"><value>نسخهٔ سازگار با Windows x64 در GitHub پیدا نشد.</value></data>
+  <data name="ClientNetwork" xml:space="preserve"><value>اتصال به GitHub را بررسی کنید و دوباره تلاش کنید.</value></data>
+  <data name="ClientProxy" xml:space="preserve"><value>پراکسی سیستم ویندوز برای دسترسی به GitHub در دسترس نیست.</value></data>
+  <data name="ClientRateLimit" xml:space="preserve"><value>تعداد درخواست‌ها به سقف مجاز GitHub رسیده است. بعداً تلاش کنید.</value></data>
+  <data name="ClientView" xml:space="preserve"><value>مشاهدهٔ نسخه</value></data>
+  <data name="ClientDetails" xml:space="preserve"><value>تغییرات را ببینید و نسخه را از GitHub دریافت کنید.</value></data>
+  <data name="ClientRetry" xml:space="preserve"><value>تلاش مجدد</value></data>
+  <data name="ClientDone" xml:space="preserve"><value>تمام</value></data>
+  <data name="ClientCollapse" xml:space="preserve"><value>جمع کردن پنل به‌روزرسانی</value></data>
+  <data name="ClientLinkError" xml:space="preserve"><value>صفحهٔ انتشار در GitHub باز نشد.</value></data>
 </root>

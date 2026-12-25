@@ -20,6 +20,17 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
         connectionMode.IsVisible = OperatingSystem.IsWindows();
         legacyProxy.IsVisible = spEnableTun.IsVisible = !connectionMode.IsVisible;
         connectionMode.Selected += mode => _ = ViewModel?.SelectModeAsync(mode);
+        if (connectionMode.IsVisible)
+        {
+            // When the Update button appears, trim long server names before wrapping Routing.
+            SizeChanged += (_, e) =>
+            {
+                const double indicatorAndGaps = 16 + 12 + 12 + 16 + 12;
+                var reserved = indicatorAndGaps + btnToggleCore.DesiredSize.Width +
+                    connectionMode.DesiredSize.Width + routingControls.DesiredSize.Width;
+                serverSummary.MaxWidth = groupSummary.MaxWidth = Math.Clamp(Math.Floor(e.NewSize.Width - reserved), 112, 176);
+            };
+        }
 
         txtRunningServerDisplay.Tapped += TxtRunningServerDisplay_Tapped;
 

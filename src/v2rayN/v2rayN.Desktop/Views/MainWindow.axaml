@@ -127,6 +127,7 @@
                     <MenuItem x:Name="menuLanguage" Header="{x:Static resx:ResUI.TbSettingsLanguage}" />
                     <Separator />
                     <MenuItem x:Name="menuHelp" Header="{x:Static resx:ResUI.menuHelp}">
+                        <MenuItem x:Name="menuClientCheck" Header="{x:Static common:ShellStrings.ClientCheck}" IsVisible="False" />
                         <MenuItem x:Name="btnNewUpdate" Header="{x:Static resx:ResUI.menuNewUpdate}" IsVisible="False" />
                         <MenuItem x:Name="menuCheckUpdate" Header="{x:Static resx:ResUI.menuCheckUpdate}" />
                         <Separator />
@@ -139,8 +140,55 @@
                     ToolTip.Tip="{x:Static resx:ResUI.menuOptionSetting}" AutomationProperties.Name="{x:Static resx:ResUI.menuOptionSetting}">
                     <PathIcon Data="{StaticResource SemiIconSetting}" />
                 </Button>
+                <Grid x:Name="clientUpdateSlot" DockPanel.Dock="Right" VerticalAlignment="Center" IsVisible="False"
+                    Margin="12,0,0,0" FlowDirection="LeftToRight">
+                    <Button x:Name="btnClientUpdate" Classes="shell" CornerRadius="17" Height="34" MinWidth="112" Padding="15,0"
+                        Background="{x:Static common:ShellPalette.UpdateFill}" Foreground="#322101"
+                        BorderBrush="#29945800" BorderThickness="1" FontWeight="SemiBold">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ Border#surface">
+                                <Setter Property="Background" Value="#FFCF6A" />
+                                <Setter Property="BoxShadow" Value="0 0 0 3 #36FFB82A" />
+                            </Style>
+                        </Button.Styles>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <PathIcon Width="17" Height="17" Data="M7 1H9V9L12 6L13.5 7.5L8 13L2.5 7.5L4 6L7 9Z M1 11H3V14H13V11H15V16H1Z" />
+                            <TextBlock Text="{x:Static common:ShellStrings.ClientUpdate}" FontSize="14"
+                                Foreground="#322101" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Border Background="#D9223D" BorderThickness="2" BorderBrush="{x:Static common:ShellPalette.Toolbar}"
+                        Width="21" Height="21" CornerRadius="11" Margin="0,-9,-5,0" IsHitTestVisible="False"
+                        VerticalAlignment="Top" HorizontalAlignment="Right">
+                        <TextBlock Text="1" FontSize="11" FontWeight="Bold" Foreground="White"
+                            VerticalAlignment="Center" HorizontalAlignment="Center" />
+                    </Border>
+                </Grid>
                 <ContentControl x:Name="contentStatusBarView" />
                 </DockPanel>
+            </Border>
+
+            <Border x:Name="clientUpdateClip" DockPanel.Dock="Top" Background="{x:Static common:ShellPalette.Toolbar}"
+                ClipToBounds="True" Height="0" IsVisible="False">
+                <Border x:Name="clientUpdatePanel" Height="50" Margin="12,0" Padding="12,3,8,3" CornerRadius="11"
+                    VerticalAlignment="Top" Background="{x:Static common:ShellPalette.UpdatePanel}">
+                    <Grid ColumnDefinitions="22,*,Auto,Auto" ColumnSpacing="10">
+                        <PathIcon Foreground="{x:Static common:ShellPalette.Accent}" Width="16" Height="18"
+                            Data="M0 7L8 0L16 7L14.5 8.6L8 3L1.5 8.6Z M0 15L8 8L16 15L14.5 16.6L8 11L1.5 16.6Z" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" x:Name="clientUpdateCopy">
+                            <TextBlock x:Name="clientUpdateTitle" FontSize="14" FontWeight="SemiBold" MaxLines="1"
+                                Foreground="{x:Static common:ShellPalette.Text}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="clientUpdateDetail" FontSize="13" MaxLines="1"
+                                Foreground="{x:Static common:ShellPalette.Label}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <Button x:Name="btnClientAction" Grid.Column="2" Classes="shell primary" VerticalAlignment="Center" />
+                        <Button x:Name="btnFoldClientUpdate" Grid.Column="3" Classes="shell icon"
+                            VerticalAlignment="Center" AutomationProperties.Name="{x:Static common:ShellStrings.ClientCollapse}"
+                            ToolTip.Tip="{x:Static common:ShellStrings.ClientCollapse}">
+                            <PathIcon Data="M0 7L7 0L14 7L12.5 8.5L7 3L1.5 8.5Z" />
+                        </Button>
+                    </Grid>
+                </Border>
             </Border>
 
             <Border x:Name="footerBar" DockPanel.Dock="Bottom" MinHeight="32" Padding="12,0,12,1"

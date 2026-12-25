@@ -1,6 +1,6 @@
 # Testing V2rayF Beta 2
 
-Use Windows 10 or 11 x64. Download [Beta 2](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r9) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
+Use Windows 10 or 11 x64. Download [Beta 2](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
 
 ## Choose an edition
 
@@ -15,6 +15,12 @@ Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.0-beta.2-offline-setup-windows-
 Both downloads include the .NET 10 runtime, Xray, sing-box, Mihomo and routing data. Setup and the optional service also use Windows .NET Framework 4.8. No core download is needed on first launch.
 
 Use an isolated test PC, record the initial Windows proxy and DNS settings and close other proxy clients before testing. A fresh data folder should contain no subscriptions or server profiles. Import a trusted test profile.
+
+## Check for client updates
+
+Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Beta builds can discover newer beta releases.
+
+On the current release, dismiss the result with **Done**. When the **Update** button appears, select it to see the new version and open its GitHub page. Download your edition and verify its checksum. Back up your profiles, stop the connection and exit from the tray before upgrading. For an all-users installation, exit in every session. Run Setup with the same installation scope or extract Portable to a fresh folder. Keep your previous data until you verify the upgrade.
 
 ## Check a two-hop chain
 
@@ -44,6 +50,12 @@ TUN and network blocks affect the whole PC. Only one session controls them at a 
 | Test TUN on an isolated PC | Verify routing and DNS separately. Record any unexpected traffic. |
 | Stop, then Exit from the tray | The client closes. Check that the old system settings are restored. |
 
+## What was checked in r10
+
+The source ZIP contains 495 files that match the repository's `src` directory. Rebuilding the archive reproduced the checked code and resources. The packaged executable can differ in build metadata. Setup embeds the same 91-file Portable ZIP. All 25 engine and routing files matched the previous release.
+
+Tests covered manual checks against GitHub, a simulated newer release, English and Persian controls, update failures and dismissal. The installer harness passed 308 isolated checks and 65 offscreen window checks. These checks simulate registry and service operations.
+
 ## What was checked in r9
 
 The automated suite passed 2,349 application checks, 308 isolated installer checks and 65 offscreen window checks. The installer harness simulates registry and service operations. Rebuilding the named source archive reproduced the checked code and resources. The packaged executable can differ in build metadata.
@@ -72,11 +84,13 @@ The r8 two-hop test used V2rayF-generated SOCKS outbounds with dedicated local l
 
 ## Known limits
 
-- The earlier r7 two-account test used isolated local responders. Clean Windows installation, live TUN routing and simultaneous browsing from both accounts remain unverified for r9.
+- YamlDotNet 18.1.0 is affected by [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h). Specially crafted YAML can cause a crash. Avoid untrusted YAML profiles and subscriptions.
+
+- Windows 11 testing with r9 showed intermittent delays around a second user's first sign-in and concurrent browser launches. Testing continues. Stop the active connection before switching users on a shared computer.
 - Footer notifications can remain for three minutes. When reporting a message, include what you clicked and whether the connection still worked.
 - The client keeps proxy restore points in memory. Check Windows settings manually after a crash.
 - Country labels inferred from profile names can be inaccurate. Download speed tests consume bandwidth.
-- Client updates are manual. In-app updates cover connection engines and routing data.
+- The client checks GitHub for new versions. Download and installation are manual. Connection engines and routing data have separate update controls.
 - Never share a used application folder. The all-users edition stores per-account data under `%LOCALAPPDATA%\V2rayF\Machine`. Uninstalling the app preserves this data.
 
 Return to the [project overview](../README.md) or read the [reporting guidelines](../CONTRIBUTING.md).

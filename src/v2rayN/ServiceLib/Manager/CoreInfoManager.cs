@@ -6,6 +6,9 @@ public sealed class CoreInfoManager
     private List<CoreInfo>? _coreInfo;
     public static CoreInfoManager Instance => _instance.Value;
 
+    // A branded host may supply its own release channel. Other hosts retain the default.
+    public bool UsesOwnClientUpdates { get; set; }
+
     public CoreInfoManager()
     {
         InitCoreInfo();
@@ -79,7 +82,7 @@ public sealed class CoreInfoManager
 #if V2RAYF_BETA
             ECoreType.v2rayN => false,
 #else
-            ECoreType.v2rayN => !Utils.IsPackagedInstall(),
+            ECoreType.v2rayN => !UsesOwnClientUpdates && !Utils.IsPackagedInstall(),
 #endif
             ECoreType.Xray => true,
             ECoreType.mihomo => true,

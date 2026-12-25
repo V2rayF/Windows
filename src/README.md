@@ -1,7 +1,7 @@
-# V2rayF 1.0.0-beta.2 offline edition for Windows x64
+# V2rayF 1.0.0-beta.2 r10 offline edition for Windows x64
 
 V2rayF contributors modified the Windows desktop application and shared services of
-[2dust/v2rayN](https://github.com/2dust/v2rayN) on 21 December 2026. This independent
+[2dust/v2rayN](https://github.com/2dust/v2rayN) on 23 December 2026. This independent
 fork derives from upstream version 7.25.6 at commit
 91d1cbe55aeb5fc416353e10b7fa29c2299b9c98. The included GlobalHotKeys source
 comes from [2dust/GlobalHotKeys](https://github.com/2dust/GlobalHotKeys)

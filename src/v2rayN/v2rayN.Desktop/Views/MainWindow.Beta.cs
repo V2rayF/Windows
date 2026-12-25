@@ -10,7 +10,6 @@ public partial class MainWindow
         Title = AppBranding.Version;
         var fa = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa";
         string Text(string en, string persian) => fa ? persian : en;
-        menuCheckUpdate.Header = Text("Check core and routing updates", "بررسی به‌روزرسانی هسته‌ها و مسیریابی");
         var install = new MenuItem { Header = Text("Set up connection cores…", "راه‌اندازی هسته‌های اتصال…") };
         menuHelp.Items.Insert(0, install);
         install.Click += async (_, _) => await Setup();

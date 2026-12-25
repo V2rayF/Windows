@@ -108,4 +108,22 @@ public static class ShellStrings
     public static string RouteExit => Get(nameof(RouteExit));
     public static string RouteChoose => Get(nameof(RouteChoose));
     public static string ChainNameRequired => Get(nameof(ChainNameRequired));
+    public static string ClientCheck => Get(nameof(ClientCheck));
+    public static string ComponentCheck => Get(nameof(ComponentCheck));
+    public static string ClientUpdate => Get(nameof(ClientUpdate));
+    public static string ClientChecking => Get(nameof(ClientChecking));
+    public static string ClientAvailable => Get(nameof(ClientAvailable));
+    public static string ClientCurrent => Get(nameof(ClientCurrent));
+    public static string ClientBaseline => Get(nameof(ClientBaseline));
+    public static string ClientFailed => Get(nameof(ClientFailed));
+    public static string ClientNoRelease => Get(nameof(ClientNoRelease));
+    public static string ClientNetwork => Get(nameof(ClientNetwork));
+    public static string ClientProxy => Get(nameof(ClientProxy));
+    public static string ClientRateLimit => Get(nameof(ClientRateLimit));
+    public static string ClientView => Get(nameof(ClientView));
+    public static string ClientDetails => Get(nameof(ClientDetails));
+    public static string ClientRetry => Get(nameof(ClientRetry));
+    public static string ClientDone => Get(nameof(ClientDone));
+    public static string ClientCollapse => Get(nameof(ClientCollapse));
+    public static string ClientLinkError => Get(nameof(ClientLinkError));
 }
