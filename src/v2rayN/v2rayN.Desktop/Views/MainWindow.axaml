@@ -1,0 +1,221 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:v2rayN.Desktop.Common"
+    xmlns:conv="clr-namespace:v2rayN.Desktop.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:shell="clr-namespace:v2rayN.Desktop.ViewModels"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static common:AppBranding.Name}"
+    Width="1200"
+    Height="800"
+    MinWidth="880"
+    MinHeight="500"
+    Classes="compactShell"
+    Background="{x:Static common:ShellPalette.Canvas}"
+    Foreground="{x:Static common:ShellPalette.Text}"
+    x:DataType="vms:MainWindowViewModel"
+    Design.DataContext="{x:Static dd:DesignData.MainWindow}"
+    Icon="/Assets/NotifyIcon1.ico"
+    ShowInTaskbar="True"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <ControlTheme x:Key="NotificationFlyout" TargetType="FlyoutPresenter">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{x:Static common:ShellPalette.Panel}" BorderBrush="{x:Static common:ShellPalette.Stroke}" BorderThickness="1" Padding="6" CornerRadius="16">
+                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+        <conv:InboundDisplayConverter x:Key="InboundDisplayConverter" />
+    </Window.Resources>
+    <Window.Styles>
+        <StyleInclude Source="/Assets/CompactShell.axaml" />
+    </Window.Styles>
+    <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
+        <DockPanel Background="{x:Static common:ShellPalette.Canvas}">
+            <Border x:Name="connectionBar" DockPanel.Dock="Top" MinHeight="56" Padding="12,7"
+                Background="{x:Static common:ShellPalette.Toolbar}">
+                <DockPanel VerticalAlignment="Center">
+                <Menu DockPanel.Dock="Right" Margin="4,0,0,0" VerticalAlignment="Center" Background="Transparent" Classes="connectionAction">
+                    <MenuItem x:Name="menuMoreActions" Width="32" Height="32" Padding="0" ToolTip.Tip="{x:Static common:ShellStrings.MoreActions}"
+                        AutomationProperties.Name="{x:Static common:ShellStrings.MoreActions}">
+                    <MenuItem.Header>
+                        <PathIcon Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Data="{StaticResource SemiIconMore}" Foreground="{Binding Foreground, ElementName=menuMoreActions}" />
+                    </MenuItem.Header>
+                    <MenuItem Header="{x:Static resx:ResUI.menuServers}">
+                        <MenuItem
+                            x:Name="menuAddServerViaClipboard"
+                            Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
+                            InputGesture="Ctrl+V" />
+                        <MenuItem
+                            x:Name="menuAddServerViaScan"
+                            Header="{x:Static resx:ResUI.menuAddServerViaScan}"
+                            InputGesture="Ctrl+S" />
+                        <MenuItem x:Name="menuAddServerViaImage" Header="{x:Static resx:ResUI.menuAddServerViaImage}" />
+                        <Separator />
+                        <MenuItem x:Name="menuAddCustomServer" Header="{x:Static resx:ResUI.menuAddCustomServer}" />
+                        <MenuItem x:Name="menuAddPolicyGroupServer" Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}" />
+                        <MenuItem x:Name="menuAddProxyChainServer" Header="{x:Static resx:ResUI.menuAddProxyChainServer}" />
+                        <MenuItem x:Name="menuAddCustomOutboundServer" Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}" />
+                        <Separator />
+                        <MenuItem x:Name="menuAddVmessServer" Header="{x:Static resx:ResUI.menuAddVmessServer}" />
+                        <MenuItem x:Name="menuAddVlessServer" Header="{x:Static resx:ResUI.menuAddVlessServer}" />
+                        <MenuItem x:Name="menuAddShadowsocksServer" Header="{x:Static resx:ResUI.menuAddShadowsocksServer}" />
+                        <MenuItem x:Name="menuAddTrojanServer" Header="{x:Static resx:ResUI.menuAddTrojanServer}" />
+                        <MenuItem x:Name="menuAddHysteria2Server" Header="{x:Static resx:ResUI.menuAddHysteria2Server}" />
+                        <MenuItem x:Name="menuAddWireguardServer" Header="{x:Static resx:ResUI.menuAddWireguardServer}" />
+                        <MenuItem x:Name="menuAddMasqueServer" Header="{x:Static resx:ResUI.menuAddMasqueServer}" />
+                        <MenuItem x:Name="menuAddSocksServer" Header="{x:Static resx:ResUI.menuAddSocksServer}" />
+                        <MenuItem x:Name="menuAddHttpServer" Header="{x:Static resx:ResUI.menuAddHttpServer}" />
+                        <Separator />
+                        <MenuItem x:Name="menuAddTuicServer" Header="{x:Static resx:ResUI.menuAddTuicServer}" />
+                        <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
+                        <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
+                    </MenuItem>
+
+                    <MenuItem Header="{x:Static resx:ResUI.menuSubscription}">
+                        <MenuItem x:Name="menuSubSetting" Header="{x:Static resx:ResUI.menuSubSetting}" />
+                        <Separator />
+                        <MenuItem x:Name="menuSubUpdate" Header="{x:Static resx:ResUI.menuSubUpdate}" />
+                        <MenuItem x:Name="menuSubUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
+                        <MenuItem x:Name="menuSubGroupUpdate" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
+                        <MenuItem x:Name="menuSubGroupUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
+                    </MenuItem>
+
+                    <MenuItem Header="{x:Static resx:ResUI.menuSetting}">
+                        <MenuItem x:Name="menuOptionSetting" Header="{x:Static resx:ResUI.menuOptionSetting}" />
+                        <MenuItem x:Name="menuRoutingSetting" Header="{x:Static resx:ResUI.menuRoutingSetting}" />
+                        <MenuItem x:Name="menuDNSSetting" Header="{x:Static resx:ResUI.menuDNSSetting}" />
+                        <MenuItem x:Name="menuFullConfigTemplate" Header="{x:Static resx:ResUI.menuFullConfigTemplate}" />
+                        <MenuItem
+                            x:Name="menuGlobalHotkeySetting"
+                            Header="{x:Static resx:ResUI.menuGlobalHotkeySetting}"
+                            IsVisible="{Binding BlIsWindows}" />
+                        <Separator />
+                        <MenuItem
+                            x:Name="menuRebootAsAdmin"
+                            Header="{x:Static resx:ResUI.menuRebootAsAdmin}"
+                            IsVisible="{Binding BlIsWindows}" />
+                        <MenuItem
+                            x:Name="menuSettingsSetUWP"
+                            Header="{x:Static resx:ResUI.TbSettingsSetUWP}"
+                            IsVisible="{Binding BlIsWindows}" />
+                        <MenuItem x:Name="menuClearServerStatistics" Header="{x:Static resx:ResUI.menuClearServerStatistics}" />
+                        <Separator />
+                        <MenuItem Header="{x:Static resx:ResUI.menuRegionalPresets}">
+                            <MenuItem x:Name="menuRegionalPresetsDefault" Header="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
+                            <MenuItem x:Name="menuRegionalPresetsRussia" Header="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
+                            <MenuItem x:Name="menuRegionalPresetsIran" Header="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
+                        </MenuItem>
+                        <MenuItem x:Name="menuBackupAndRestore" Header="{x:Static resx:ResUI.menuBackupAndRestore}" />
+                        <MenuItem x:Name="menuOpenTheFileLocation" Header="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
+                    </MenuItem>
+
+                    <Separator />
+                    <MenuItem x:Name="menuTheme" Header="{x:Static resx:ResUI.TbSettingsTheme}" />
+                    <MenuItem x:Name="menuFontSize" Header="{x:Static resx:ResUI.TbSettingsFontSize}" />
+                    <MenuItem x:Name="menuLanguage" Header="{x:Static resx:ResUI.TbSettingsLanguage}" />
+                    <Separator />
+                    <MenuItem x:Name="menuHelp" Header="{x:Static resx:ResUI.menuHelp}">
+                        <MenuItem x:Name="btnNewUpdate" Header="{x:Static resx:ResUI.menuNewUpdate}" IsVisible="False" />
+                        <MenuItem x:Name="menuCheckUpdate" Header="{x:Static resx:ResUI.menuCheckUpdate}" />
+                        <Separator />
+                    </MenuItem>
+
+                    <MenuItem x:Name="menuReload" Header="{x:Static resx:ResUI.menuReload}" />
+                    </MenuItem>
+                </Menu>
+                <Button x:Name="btnOptionSettings" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0" Classes="shell icon connectionAction"
+                    ToolTip.Tip="{x:Static resx:ResUI.menuOptionSetting}" AutomationProperties.Name="{x:Static resx:ResUI.menuOptionSetting}">
+                    <PathIcon Data="{StaticResource SemiIconSetting}" />
+                </Button>
+                <ContentControl x:Name="contentStatusBarView" />
+                </DockPanel>
+            </Border>
+
+            <Border x:Name="footerBar" DockPanel.Dock="Bottom" MinHeight="32" Padding="12,0,12,1"
+                Background="{x:Static common:ShellPalette.Canvas}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" VerticalAlignment="Center">
+                    <ToggleButton x:Name="btnActivityLog" Classes="activity" IsChecked="False" AutomationProperties.Name="{x:Static common:ShellStrings.ActivityLog}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Width="12" Height="12" Data="M3,0 L9,6 L3,12 L2,11 L7,6 L2,1 Z" />
+                            <TextBlock Text="{x:Static common:ShellStrings.ActivityLog}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <Grid Grid.Column="1" ColumnDefinitions="*,Auto">
+                        <Button x:Name="btnNotifications" Classes="footerNotification" IsVisible="False"
+                            HorizontalAlignment="Left" Margin="7,0,0,0"
+                            ToolTip.Tip="{x:Static common:ShellStrings.Notifications}"
+                            AutomationProperties.HelpText="{x:Static common:ShellStrings.Notifications}">
+                            <Grid ClipToBounds="True">
+                                <TextBlock x:Name="leavingNotification" IsVisible="False" IsHitTestVisible="False" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                                <TextBlock x:Name="latestNotification" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                                <PathIcon x:Name="noticeListIcon" IsVisible="False" Width="12" Height="12" Margin="0,0,12,0"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                                    Data="M1,2 H11 V3.5 H1 Z M1,5.25 H11 V6.75 H1 Z M1,8.5 H7 V10 H1 Z" />
+                            </Grid>
+                            <Button.Flyout>
+                                <Flyout Placement="TopEdgeAlignedLeft" VerticalOffset="-2" FlyoutPresenterTheme="{StaticResource NotificationFlyout}">
+                                    <StackPanel Width="300" Spacing="3">
+                                        <TextBlock Text="{x:Static common:ShellStrings.Notifications}" Foreground="{x:Static common:ShellPalette.Text}" Margin="8,5,8,6" FontWeight="SemiBold" />
+                                        <ScrollViewer MaxHeight="280" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl x:Name="notificationHistory">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="x:String">
+                                                        <Border Margin="2" Padding="10,8" CornerRadius="10" Background="{x:Static common:ShellPalette.Fill}">
+                                                            <TextBlock Text="{Binding}" Foreground="{x:Static common:ShellPalette.Text}" TextWrapping="Wrap" />
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <TextBlock Classes="footerStatus" Classes.besideNotification="{Binding IsVisible, ElementName=btnNotifications}"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                            IsVisible="{Binding StatusBarViewModel.RunningInfoDisplay, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                            Text="{Binding StatusBarViewModel.RunningInfoDisplay}" ToolTip.Tip="{Binding StatusBarViewModel.RunningInfoDisplay}" />
+                    </Grid>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                        <TextBlock Classes="footerStatus" Text="{Binding StatusBarViewModel.InboundDisplay, Converter={StaticResource InboundDisplayConverter}}"
+                            ToolTip.Tip="{Binding StatusBarViewModel.InboundDisplay}" />
+                        <Border Width="1" Height="14" Background="{x:Static common:ShellPalette.Divider}" />
+                        <TextBlock Classes="footerStatus" Text="{Binding StatusBarViewModel.InboundLanDisplay, Converter={StaticResource InboundDisplayConverter}, ConverterParameter=lan}"
+                            ToolTip.Tip="{Binding StatusBarViewModel.InboundLanDisplay}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <DockPanel x:Name="tabDockPanel" DockPanel.Dock="Bottom" Height="220" IsVisible="{Binding IsChecked, ElementName=btnActivityLog}"
+                Background="{x:Static common:ShellPalette.Panel}">
+                    <TabStrip
+                        x:Name="tabStripH"
+                        Margin="{StaticResource MarginLr8}"
+                        DockPanel.Dock="Top">
+                        <TabStrip.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </TabStrip.ItemsPanel>
+                    </TabStrip>
+                    <ContentControl x:Name="tabContent" />
+            </DockPanel>
+            <ContentControl x:Name="tabProfiles" />
+        </DockPanel>
+    </dialogHost:DialogHost>
+</Window>

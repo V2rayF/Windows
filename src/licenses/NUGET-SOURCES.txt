@@ -1,0 +1,448 @@
+V2rayF Beta 2 | Windows x64 | .NET 10 dependency and source index
+
+Packages in the release graph include runtime and build dependencies.
+Restore-only entries are listed for completeness and may target other systems.
+The hashes identify original packages used by the build. Follow the links
+for project sources and package metadata. For package-specific original
+notices and author details, see the licenses folder and THIRD-PARTY-NOTICES.txt.
+The MIT text applies with the respective authors' and copyright holders'
+own notices. Keep the original grants, notices and disclaimers.
+
+Avalonia 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia/12.1.5
+  SHA512 VGHZNx5LH9B3osxCUUEqm825C6/D67qVqRPWy50uIMIGkHzDPzUbSzo6ow1Ck6sazvRQkVHF8XUQG3MSy6tjuA==
+
+Avalonia.Angle.Windows.Natives 2.1.27548.20260419  |  release graph
+  LICENSE  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Angle.Windows.Natives/2.1.27548.20260419
+  SHA512 j3QyVAPEDkI4/jp3rEpbvi5Q4CwBRJLV0jO/QlRuDU8t7415herWcNxcjh7VZ6xTpTx4gZvz+unnBe4h86PdyA==
+  Original package files: LICENSE
+
+Avalonia.AvaloniaEdit 12.0.0  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2017-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.AvaloniaEdit/12.0.0
+  SHA512 4Mf63sAhb2qwUgtGLIczx/EzhwCb0k1yVVXXFn8bBCWiGqc+TqausW5+Fmtw3gHVJ8aC4qOsRbTv6M6yRLftIQ==
+
+Avalonia.BuildServices 11.3.2  |  restore only
+  MIT  |  Avalonia Team
+  Copyright 2023-2025 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.BuildServices/11.3.2
+  SHA512 Iz+GjnSrkeVoGABK0Kp9C7bpeARN3PAGHjc62gahhGsXqC6Ux3erkHukhMGHPSIStH01OdJpTomkFfGvBHwwRQ==
+
+Avalonia.Controls.DataGrid 12.1.0  |  restore only
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Controls.DataGrid/12.1.0
+  SHA512 zwcY+mch9mQTgBOBnMlmLrfLMBi4GK+QKazhk6ESJqv5FGE7Eo3FYN5+GEgyBYTksE8SgOzxO3dHx7x4dSnUXQ==
+
+Avalonia.Desktop 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Desktop/12.1.5
+  SHA512 9fE8hr5DzT2ISob656Dlu/8GC1yzdZdW68SjMaUETPyckXIdtEcRXdWNckyc1fJuHd7geGjosAqFTK3y3lV64g==
+
+Avalonia.FreeDesktop 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.FreeDesktop/12.1.5
+  SHA512 Vps39nrMYmdaiBKbfurlE4X0eGMIB8Bfo2knTUUnBB9LWcBSczY6777maTmz/XIdfaYusgHZaZJfOiRjr0WN9w==
+
+Avalonia.FreeDesktop.AtSpi 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.FreeDesktop.AtSpi/12.1.5
+  SHA512 KSFe2fKeNiIF1Ds7nMOdFyQSOCE5eLvM6y2re1pqTuiPqlHKIWRAusVXAEbqv0Xqh6gjwJiQiulcZVsh3vtdsA==
+
+Avalonia.HarfBuzz 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.HarfBuzz/12.1.5
+  SHA512 mvtO7+JvFugq1bEf5B/opJaDzWMDDbnZkTrvP8zfeY/YlLaTAVT65EvIok2eGSbdjNl/SHhV7QfwMTLk/UO41Q==
+
+Avalonia.Native 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Native/12.1.5
+  SHA512 4qyA0bZWZW9VtD1i8DJkPfZoOUzNRz5Z3n/Tf9eOo2oJMZYdgV/sqp+8nJHz+QO4sJublWcclIq9uhYFbsKuPw==
+
+Avalonia.Remote.Protocol 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Remote.Protocol/12.1.5
+  SHA512 q/5CObmYss2xax4lhiNpHFhOnZH11mTPbxfATXWBMUKZJ/9M/O1LQ5hKKbTxSfzo7BTBUD54CZDMnUYI2yKnlA==
+
+Avalonia.Skia 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Skia/12.1.5
+  SHA512 Ko2rImyyT2aae4huyTmA1iZMzBFbPlDfAayvMbGtry8K1BN6hulV0lsV6t664p25V1BRxFh38dGej3Z4+6w8hQ==
+
+Avalonia.Win32 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.Win32/12.1.5
+  SHA512 6hN5t+625kvuJrnX8aWEyOPmCltJjzUM2wXnVLZR0+zDAspyBELXYa2+kE3F5R92sDLmfeiHBmaaUye8/Kc67A==
+
+Avalonia.X11 12.1.5  |  release graph
+  MIT  |  Avalonia Team
+  Copyright 2013-2026 © The AvaloniaUI Project
+  https://www.nuget.org/packages/Avalonia.X11/12.1.5
+  SHA512 a5FMWYigOPZ85SeW+YSOk988bLNXVrSsZUafGACK5WooOX7OWxwuict8LqJj2ii1opMMsHFmYzfiZbOnlMZt5A==
+
+CliWrap 3.10.5  |  release graph
+  MIT  |  Tyrrrz
+  Copyright (C) Oleksii Holub
+  https://www.nuget.org/packages/CliWrap/3.10.5
+  SHA512 FlSEUhSYflzoAGVmQFQhOinvlTtFHJ+SCTe7UiurpDDgiJMQ27kZrEnEcJHr2UjsO83waHAHC5mPB4tOLtA2iQ==
+
+DialogHost.Avalonia 0.12.3  |  release graph
+  MIT  |  SKProCH
+  https://www.nuget.org/packages/DialogHost.Avalonia/0.12.3
+  SHA512 F4jviqxb/Cmo1Rasn2dG7GVocxbfj5KA/81NjL9A9/taamokmXNSPikqPISIjvWQXrxYUA5B+9ix3n3ubQemSQ==
+
+Downloader 6.0.1  |  release graph
+  MIT  |  Behzad Khosravifar
+  Copyright (C) 2019-2026 Behzad Khosravifar
+  https://www.nuget.org/packages/Downloader/6.0.1
+  SHA512 HoLgtUQeQBknzFtLAZWX+gFoR53x//YIHPWXlAeEn9CcV40joIfgpKnMcNm2Dsx+mpisjqGOXUSx2Y4lhT9Y5A==
+  Original package files: LICENSE
+
+HarfBuzzSharp 8.3.1.3  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/HarfBuzzSharp/8.3.1.3
+  SHA512 hJOzboi+7fyA4S8T47mG+x5VYMTI34bmcsHK0kpiP6Nq3JoagvVm/aN4T3otWJddECc+plt7yxGa/BJrEaRSyA==
+  Original package files: LICENSE.txt
+
+HarfBuzzSharp.NativeAssets.Linux 8.3.1.3  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Linux/8.3.1.3
+  SHA512 xBOkJE8fzwyt3Y4Dn36WMkzuRewJcKriP8Mkv0CogIxfz54rOGvlqSD5XjfMLuA6aNPdcJL7kJHBVeUqcprI1w==
+  Original package files: THIRD-PARTY-NOTICES.txt, LICENSE.txt
+
+HarfBuzzSharp.NativeAssets.macOS 8.3.1.3  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.macOS/8.3.1.3
+  SHA512 ZCIuEE+UXMKEwI/Zj+qk27NVuSmQ63eFjUF5q26hEtHmoScZgHXpJ0dFBE/UHpn2kcTGihON39Q4xevbsFcWAg==
+  Original package files: LICENSE.txt, THIRD-PARTY-NOTICES.txt
+
+HarfBuzzSharp.NativeAssets.WebAssembly 8.3.1.3  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.3
+  SHA512 p5kdyZPkLvLhB4XUEZPN1zHAPBNejbTAnLSTo9NkpjSgf0erA1y2OtpB5kP/CJzUYfGrWERAL0zTDuzTrWiyAA==
+  Original package files: THIRD-PARTY-NOTICES.txt, LICENSE.txt
+
+HarfBuzzSharp.NativeAssets.Win32 8.3.1.3  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32/8.3.1.3
+  SHA512 FWqyRqea61CWcrEMEJofop5Zs60euXE6wzHi8RtrrEt6lry3Zaji2k0/WbtU1bZI6HCurk0iVDusoosXywRvzw==
+  Original package files: THIRD-PARTY-NOTICES.txt, LICENSE.txt
+
+IPNetwork2 5.0.1  |  release graph
+  BSD-2-Clause  |  Luc Dvchosal
+  Copyright 2025
+  https://www.nuget.org/packages/IPNetwork2/5.0.1
+  SHA512 34toc2Jxx+AVqLFlqE6QHtLZZrMVvMyTmj30sqTGzKdHNC6Q9wnbQ5aU3257DC9IV2jlU/jA/gGXR14ScUPcbA==
+  Original package files: LICENSE
+
+Irihi.Avalonia.Shared 0.5.0  |  release graph
+  MIT  |  IRIHI Technology Co., Ltd.
+  https://www.nuget.org/packages/Irihi.Avalonia.Shared/0.5.0
+  SHA512 hjey/zJ9mfCnWoiLqRTb8L5f1YN8JOf4xfLMVFnkdOf08G9lJt8yVwiXGemJFg+I8nqnPUO2ju4CVyToxlnJtg==
+  Original package files: LICENSE
+
+MicroCom.Runtime 0.11.6  |  release graph
+  MIT  |  MicroCom.Runtime
+  Copyright 2021 © Nikita Tsukanov
+  https://www.nuget.org/packages/MicroCom.Runtime/0.11.6
+  SHA512 Y1fibjW9zDGhrbRY8euhJzAm4TiGW39wmM4M3ykTXDF/WK+gqMAVtkxbYxXOAsSWQTvBeL/XJpNdjTKvY/cywQ==
+
+Microsoft.Extensions.DependencyInjection.Abstractions 10.0.12  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12
+  SHA512 kTf3x6w7DOuNj6kS0kL8oEGSSXJnqiPm3G+ddUfVB743EaO5Np8CX3r9pQp0ovBY7/J+KY0JLbwuhC02nFQO1g==
+  Original package files: THIRD-PARTY-NOTICES.TXT
+
+Microsoft.Extensions.Logging.Abstractions 10.0.12  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/10.0.12
+  SHA512 6U8g6MRgR1JhFCr4XnlPJIjgKh9Fhh30wwUnuFvnaeJqpgx6c1J4BA5RnPNaMm7vE1zN/QOR+nTSTNswgInX2w==
+  Original package files: THIRD-PARTY-NOTICES.TXT
+
+Microsoft.NET.ILLink.Tasks 10.0.14  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/Microsoft.NET.ILLink.Tasks/10.0.14
+  SHA512 YgO/Gkx7Ebb/0FIjQoNRdqn2e1IuzCZaiT3KzPkIIbTvQ17QRGfYNGBCDwkcMOtx2JOzWn0Kwqnuh6SdbSfZqw==
+  Original package files: THIRD-PARTY-NOTICES.TXT
+
+Microsoft.NETCore.App.Runtime.win-x64 10.0.14  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.14
+  SHA512 mLWGagTP5n7nMfJQI2XpXRYgvPcnyYvAc8ZiDfum8ShM0UcrPDyfW4Lqo45UtlCHCucERUHQuMTI6ybVweCN9A==
+  Original package files: LICENSE.TXT, THIRD-PARTY-NOTICES.TXT
+
+Microsoft.Win32.SystemEvents 6.0.0  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/Microsoft.Win32.SystemEvents/6.0.0
+  SHA512 XidKzplsPrpjCZ7VEW+dw59p9oT3wediPCjDxzmIt1xn38ySmlCnYfAiLfJD3VQHIKbliOkd+nhPgb/Oeok4dQ==
+  Original package files: LICENSE.TXT, THIRD-PARTY-NOTICES.TXT
+
+NLog 6.2.2  |  release graph
+  BSD-3-Clause  |  Jarek Kowalski,Kim Christensen,Julian Verdurmen
+  Copyright (c) 2004-2026 NLog Project - https://nlog-project.org/
+  https://www.nuget.org/packages/NLog/6.2.2
+  SHA512 EIBddjZZJ5AgrbkkxI0v+e6pKj/8aRNp24Itv1tMw26Om2I/vkQZ/UrkqKiwlAbGBmDUV3M3B53zJCKd6nmcSQ==
+
+ProDataGrid 12.1.5  |  release graph
+  MIT  |  Wiesław Šoltés
+  Copyright 2026 © Wiesław Šoltés
+  https://www.nuget.org/packages/ProDataGrid/12.1.5
+  SHA512 iMLDdnBs7TF1amOayCTxgKP5rFv/eN4PWu+uc0YfXTgcvJVaFxaSZV4ZlM6hl4wyhSh3p9NVby+RDIju8zv5nA==
+
+ProDataGrid.FormulaEngine 12.1.5  |  release graph
+  MIT  |  Wiesław Šoltés
+  Copyright 2026 © Wiesław Šoltés
+  https://www.nuget.org/packages/ProDataGrid.FormulaEngine/12.1.5
+  SHA512 J9xCYnv52lMuQ0ejTkpXXA2YLw/tuFLqL7TEJ/H9pmyVO6bJtkVWLVmN8xyiPgaWkM90XwgOjtDdRrXeLZKwbA==
+
+ProDataGrid.FormulaEngine.Excel 12.1.5  |  release graph
+  MIT  |  Wiesław Šoltés
+  Copyright 2026 © Wiesław Šoltés
+  https://www.nuget.org/packages/ProDataGrid.FormulaEngine.Excel/12.1.5
+  SHA512 ucpv+KP/esFzFt486MJ9vMUoxbu5BPHjWoP9mYYisXVk6jx4PbdceaAgbSKe6+Ll0J+GP8+p/Yx+Ckr8DJWmvQ==
+
+QRCoder 1.8.0  |  release graph
+  MIT  |  Raffael Herrmann, Shane Krueger
+  Copyright © 2013-2025 Raffael Herrmann. Copyright © 2024-2025 Shane Krueger. All rights reserved.
+  https://www.nuget.org/packages/QRCoder/1.8.0
+  SHA512 WVQOLFZ3S4aLzLPq/i+WedWLs6FzZ5SCefwC24JA5Gtn3Wz/vDjEQ+A94uJQsRPn270PFZZRRqM9dY94HJDXvg==
+  Original package files: LICENSE.txt
+
+ReactiveUI 26.0.1  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/ReactiveUI/26.0.1
+  SHA512 uVUsdurrlyeRWxqKQPLG5HQn6vByztIyjWD+XLQO0I0kanMrVl5tYcSWw+fnpLYsXU/ctrJCHqaH1Ffr4cve5Q==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Avalonia 12.1.6  |  release graph
+  MIT  |  ReactiveUI and Avalonia Teams, and Contributors
+  Copyright (c) 2019-2026 ReactiveUI and Avalonia Teams, and Contributors
+  https://www.nuget.org/packages/ReactiveUI.Avalonia/12.1.6
+  SHA512 fr1GqtCzvwvvkS/hvgkbbyhsW4azV1jfWkoRi0m9DIcHyGJFCfsuZroHnZ2YUj8of5MasTDT9cViLR8U/2vnIg==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Binding 9.1.0  |  release graph
+  MIT  |  Glenn Watson
+  Copyright (c) 2026 ReactiveUI Association Inc
+  https://www.nuget.org/packages/ReactiveUI.Binding/9.1.0
+  SHA512 Crg68KqYJtdgFxkg8Xj7wFE3l3+8/OtJ/gJ+sVtnA+khvn2l7H1mBaBMUVvF8I7zOFr7JA9Ts3z4px/vUdfeeg==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Binding.Avalonia 9.1.0  |  release graph
+  MIT  |  Glenn Watson
+  Copyright (c) 2026 ReactiveUI Association Inc
+  https://www.nuget.org/packages/ReactiveUI.Binding.Avalonia/9.1.0
+  SHA512 eEkUnq5R4RvFwz7Ggtqv9KRxMoE9Tiw5ZD4EykntQiCLWxZ74FcXTJrHBwKq0tZZk5j7XtCSSa0RkNZyRidT6A==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Core 26.0.1  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/ReactiveUI.Core/26.0.1
+  SHA512 9P0v61ahwudp9HxvxESibHWFSOxommVWp4pBGEyV/pW2CnreUp4dWUA74K5FU7TgIqwi1kurdKQJ5W9fIZ4eHA==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Disposables 9.0.0  |  release graph
+  MIT  |  ReactiveUI Association Inc
+  Copyright (c) ReactiveUI Association Inc 2026
+  https://www.nuget.org/packages/ReactiveUI.Disposables/9.0.0
+  SHA512 0WNW6r3We3tr9PwguTLS1mrW8vWPusaeteQKq9C//6trUKcwpZY9KBmBmIv46UyFXT0C0ILackdgIWFAr2r/cg==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Primitives 9.0.0  |  release graph
+  MIT  |  ReactiveUI Association Inc
+  Copyright (c) ReactiveUI Association Inc 2026
+  https://www.nuget.org/packages/ReactiveUI.Primitives/9.0.0
+  SHA512 3ll+Ov5wSD+3BMI9F8iZlPkOMaYKZExsFGdGgMp3T1JfyyPuKPgrY9Uh2keSvkv5OBiU1WMiVHH39tuhOJVtyw==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Primitives.Avalonia 9.0.0  |  release graph
+  MIT  |  ReactiveUI Association Inc
+  Copyright (c) ReactiveUI Association Inc 2026
+  https://www.nuget.org/packages/ReactiveUI.Primitives.Avalonia/9.0.0
+  SHA512 LlLuPqAw6aVKfQWXcwaEEIw208My7vbeQN60659xTYBe7uFLrE2J8T24ZJ9EfrWrSp7SG+2AHfauVRIECMBSgQ==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.Primitives.Core 9.0.0  |  release graph
+  MIT  |  ReactiveUI Association Inc
+  Copyright (c) ReactiveUI Association Inc 2026
+  https://www.nuget.org/packages/ReactiveUI.Primitives.Core/9.0.0
+  SHA512 5slslT9l6irwNS/K+Vi4vaGH75yDtcswQBpa+Rv2hPjVJgom3Nfb6V/yAtdrMA2heU4tsyPD3YDYELM17Dlxxw==
+  Original package files: LICENSE/LICENSE
+
+ReactiveUI.SourceGenerators 4.2.0  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/ReactiveUI.SourceGenerators/4.2.0
+  SHA512 7SM/aLtYjEyv66OSmFMiCIgNYUTCh/fmigniuwHY42E9Ht0Q8qpmOVLSMoQCiCGIraR6R8JJ3ive8gVt3Q72PA==
+  Original package files: LICENSE/LICENSE
+
+Repobot.SQLite.Unofficial 3.54.1  |  release graph
+  Unlicense  |  Repobot
+  https://www.nuget.org/packages/Repobot.SQLite.Unofficial/3.54.1
+  SHA512 9pSdUpve1JF25sR6VBmQj+OKb6AeLmC2Hr31RjjZ7PNb2GEoXjNYOqvyP2uuBzNRrCb7rrR50Tlz9caIhStXhA==
+
+Semi.Avalonia 12.1.0.1  |  release graph
+  MIT  |  IRIHI Technology Co., Ltd.
+  https://www.nuget.org/packages/Semi.Avalonia/12.1.0.1
+  SHA512 wnIh+m+Ywg2QHLaYLPkxudHjvzt3JQ1b43/P1nW6CUwdM/PkKCK/zDFMBkmRzq8bLf0OlWAfZiBNOhSQ5ye3tQ==
+  Original package files: LICENSE
+
+Semi.Avalonia.AvaloniaEdit 12.0.0  |  release graph
+  LICENSE  |  IRIHI Technology Co., Ltd.
+  https://www.nuget.org/packages/Semi.Avalonia.AvaloniaEdit/12.0.0
+  SHA512 rKkZ+LW2TadW45xISZScEFWNJUnMmQFJCPKPHLznhB9JUiYjmORcN1G6vHyWgIzxe2iB9Et23Cxih7brtIKZgA==
+  Original package files: LICENSE
+
+Semi.Avalonia.DataGrid 12.1.0.1  |  release graph
+  MIT  |  IRIHI Technology Co., Ltd.
+  https://www.nuget.org/packages/Semi.Avalonia.DataGrid/12.1.0.1
+  SHA512 SL/RJrp/5OFzVmer4ARe5qq3c4TwcXuErabl/vz76782NIpwprrXsRDa2HubvOO4Cc6DFG4wpFGqNA/YMp4E/A==
+  Original package files: LICENSE
+
+SkiaSharp 3.119.4  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/SkiaSharp/3.119.4
+  SHA512 cSkl+6zfvTTF18Brzlsq4ZxQYtz0AAqlfsLERrS2zWgnxYFTAn4cYJDsJk8Jl7NH9EWZlciMIdsJTE2SQMqVpQ==
+  Original package files: LICENSE.txt
+
+SkiaSharp.NativeAssets.Linux 3.119.4  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/SkiaSharp.NativeAssets.Linux/3.119.4
+  SHA512 +DnMNYJrhlrUUYBCehbi13l76DgZIzWq/PPc/aixEMoE188a6/XzAMStv4dUVGONR2/oxE6bMrOIViveDVWPcg==
+  Original package files: LICENSE.txt, THIRD-PARTY-NOTICES.txt
+
+SkiaSharp.NativeAssets.macOS 3.119.4  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/SkiaSharp.NativeAssets.macOS/3.119.4
+  SHA512 UYhxM3U3o/ogRTDXAmW4/cyBvinejIhxtqIFJpgjcsxPVuIY5VLgxs83ePuOBfNBu7t/WehTF+w4EL5sdiBkDg==
+  Original package files: LICENSE.txt, THIRD-PARTY-NOTICES.txt
+
+SkiaSharp.NativeAssets.WebAssembly 3.119.4  |  restore only
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/SkiaSharp.NativeAssets.WebAssembly/3.119.4
+  SHA512 cpCijt2WNGNa0JjPg5SY0a1dQ37zq2ayK29MsmFkA9Lj0Fe/DcPZZTvOQTO0mjOW9JPbTaNQ/4uMHBFd1W4oUQ==
+  Original package files: THIRD-PARTY-NOTICES.txt, LICENSE.txt
+
+SkiaSharp.NativeAssets.Win32 3.119.4  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/SkiaSharp.NativeAssets.Win32/3.119.4
+  SHA512 RFv9fJMFUi44URCmcqQ/Fay/s2tcmFxa9UDbU0+ZzrOn3fkzogWH7gUnsU7fGxnLmxZ+eBvqJ1yis7d9mgJZzw==
+  Original package files: LICENSE.txt, THIRD-PARTY-NOTICES.txt
+
+Splat 21.0.0  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/Splat/21.0.0
+  SHA512 4JS5AxW7Vnfm6plEUot0TpWB3tao2R2QqUFR3r3MC2aOyY3c9uUp3AocRgNBotI86IlzQfzu06WcUENxZ0X7uQ==
+  Original package files: LICENSE/LICENSE
+
+Splat.Builder 21.0.0  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/Splat.Builder/21.0.0
+  SHA512 mhB2KZIySvdn6KA2qmoXvk6fuOfImvPsuiAIxAOUQhOQ+ADruEZ+FFqpk26EgdwNsYi3R9B1xR4mLpLXWZbkRA==
+  Original package files: LICENSE/LICENSE
+
+Splat.Core 21.0.0  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/Splat.Core/21.0.0
+  SHA512 2kniy5wpaSQ22qlNjb39wPGtkue7OHImlON0xr+ky/4xCh5MWdXqPUoXaQWon/W2LYxEld5FKJwoOwD9D3GEqg==
+  Original package files: LICENSE/LICENSE
+
+Splat.Logging 21.0.0  |  release graph
+  MIT  |  .NET Foundation and Contributors
+  Copyright (c) .NET Foundation and Contributors
+  https://www.nuget.org/packages/Splat.Logging/21.0.0
+  SHA512 lyq7ISMMKp/c3coEeOmM/pNVBDzRv4y5kPK/ivE4pPFUX9ZaM8cSul9CA67CNbh0nVh1Bq3S4QeiTZosiFisyQ==
+  Original package files: LICENSE/LICENSE
+
+sqlite-net-e 1.11.285  |  release graph
+  LICENSE.txt  |  SQLite-net
+  https://www.nuget.org/packages/sqlite-net-e/1.11.285
+  SHA512 5R7LxwhYzPb4RAmNtzae/JAh0ejHkbuwRYV215aCXuJ8fGJByI49pTCMeEI8H2t5XXujbfyksRJIfEfxtZgxSg==
+  Original package files: LICENSE.txt
+
+SQLitePCLRaw.config.e_sqlite3 3.0.3  |  release graph
+  Apache-2.0  |  Eric Sink
+  Copyright 2014-2026 SourceGear, LLC
+  https://www.nuget.org/packages/SQLitePCLRaw.config.e_sqlite3/3.0.3
+  SHA512 XVOch7PLt63FOKsv4e5k7g65ZbT3KNRrfZeY2lE+h3gdjpo9jsv3uYa/gbGWHzHcBQWmKuf9MESWy3mfvRa7Dw==
+
+SQLitePCLRaw.core 3.0.3  |  release graph
+  Apache-2.0  |  Eric Sink
+  Copyright 2014-2025 SourceGear, LLC
+  https://www.nuget.org/packages/SQLitePCLRaw.core/3.0.3
+  SHA512 6XZEy8awVSZJgIbWfuQU6w1c4wpFHHKQaLEzPwF4YSKiz/k+0p6HyyW5Ne/B6ZSPPSIHxuKtVnMB0uhAUpYn6g==
+
+SQLitePCLRaw.provider.e_sqlite3 3.0.3  |  release graph
+  Apache-2.0  |  Eric Sink
+  Copyright 2014-2025 SourceGear, LLC
+  https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlite3/3.0.3
+  SHA512 jnR8C3rSp9K03UUhEzVokkufjCukmGJrSl15uKxnygBsX3N9RpaDFHvG8wWEukVaTI2j2ZV/49jV2QkTPKL+cw==
+
+System.Drawing.Common 6.0.0  |  release graph
+  MIT  |  Microsoft
+  © Microsoft Corporation. All rights reserved.
+  https://www.nuget.org/packages/System.Drawing.Common/6.0.0
+  SHA512 1h8KPgHD6sFfE/wboEosfOTqyVZACy+qNh/sq9ODbUnVvTRPOYXuPZTNw/anK44H5CPNspZbT1yiIitd4ymI5A==
+  Original package files: LICENSE.TXT, THIRD-PARTY-NOTICES.TXT
+
+Tmds.DBus.Protocol 0.94.1  |  release graph
+  MIT  |  Tom Deseyn
+  Tom Deseyn
+  https://www.nuget.org/packages/Tmds.DBus.Protocol/0.94.1
+  SHA512 l6HQm/Ny4TygH7dxUpTj9G9WoiIGCQuceI3zN2gXBrKhSz2Spb5Jlxb9pARJrSPbxySW65hIy9kq6u1XZGU5jA==
+
+WebDav.Client 2.9.0  |  release graph
+  MIT  |  skazantsev
+  Copyright © 2022 skazantsev
+  https://www.nuget.org/packages/WebDav.Client/2.9.0
+  SHA512 5gYqmWulVy5Ew4qChl0gdgnx2XCC0JaxEZAvWE2l/zrHthk0dTaZvw7vJsoENO2iJ3rmRI2DnV35t38uwM8PhA==
+  Original package files: LICENSE.txt
+
+YamlDotNet 18.1.0  |  release graph
+  MIT  |  Antoine Aubry
+  Copyright (c) Antoine Aubry and contributors
+  https://www.nuget.org/packages/YamlDotNet/18.1.0
+  SHA512 uexuIxt7kIGaWlp+Kj5VTtEAEiBflxLokLafpX9XDQKb2jaTddiolLlHbFcXZrmFxe6va0dLrpu51HtZQnSrzg==
+
+ZXing.Net 0.16.11  |  release graph
+  Apache-2.0  |  Michael Jahn
+  https://www.nuget.org/packages/ZXing.Net/0.16.11
+  SHA512 kHBBMH1ZKN4Y5IZY8Cq6iETXOr7k00ZrJ8Nbsow9QlTcJZvJVR26bX7VMR/oY1XOJuPzLyMu79WKdw+bKhechg==
+
+ZXing.Net.Bindings.SkiaSharp 0.16.22  |  release graph
+  Apache-2.0  |  Michael Jahn
+  https://www.nuget.org/packages/ZXing.Net.Bindings.SkiaSharp/0.16.22
+  SHA512 7yQ52a6bDx5+QVF7QTzj6/b2Nt3U634qCTkZ2ntYmHhPdKHYWEBEa1KeXelO8vjcdHS6ZeIFfywUCybMjHfMig==

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="TbDomesticDNS" xml:space="preserve"><value>DNS مسیر مستقیم</value></data>
+  <data name="TbDomesticDNSTips" xml:space="preserve"><value>برای دامنه‌های مسیر مستقیم و نام سرور پروکسی وقتی خودِ هسته آن را پیدا می‌کند، به کار می‌رود. با IP تنها، DNS عادی است. چند سرویس را با ویرگول انگلیسی جدا کن.</value></data>
+  <data name="TbRemoteDNS" xml:space="preserve"><value>DNS مقصدهای پشت پروکسی</value></data>
+  <data name="TbRemoteDNSTips" xml:space="preserve"><value>اگر برنامه برای سایت پشت پروکسی به IP نیاز داشته باشد، از این DNS می‌پرسد. نشانی HTTPS از DoH استفاده می‌کند. پرسش در sing-box از پروکسی و در Xray از مسیر قاعدهٔ نهایی می‌گذرد.</value></data>
+  <data name="TbBootstrapDNS" xml:space="preserve"><value>DNS برای یافتن خودِ سرویس DNS</value></data>
+  <data name="TbBootstrapDNSTips" xml:space="preserve"><value>اگر سرویس DNS را با نامی مثل dns.google وارد کنی، برنامه ابتدا IP آن سرویس را از اینجا می‌گیرد. IP یک سرور DNS را وارد کن یا برای استفاده از DNS سیستم، localhost را بنویس.</value></data>
+  <data name="DnsResolvers" xml:space="preserve"><value>سرورهای DNS</value></data>
+  <data name="DnsAddressSelection" xml:space="preserve"><value>تبدیل نام دامنه به IP</value></data>
+  <data name="DnsLookupTiming" xml:space="preserve"><value>زمان‌بندی پرسش و اتصال</value></data>
+  <data name="TbDirectResolveStrategy" xml:space="preserve"><value>انتخاب IP برای مقصد مستقیم</value></data>
+  <data name="TbDirectResolveStrategyTips" xml:space="preserve"><value>برای سایتی که مستقیم باز می‌کنی تعیین می‌کند IP چطور پیدا شود. در Xray، گزینهٔ AsIs جست‌وجو را به سیستم می‌سپارد و UseIP از DNS داخلی استفاده می‌کند. در sing-box گزینه‌های IP اولویت IPv4 یا IPv6 را تعیین می‌کنند.</value></data>
+  <data name="TbRemoteResolveStrategy" xml:space="preserve"><value>انتخاب IP برای سایت پشت پروکسی (Xray)</value></data>
+  <data name="TbRemoteResolveStrategyTips" xml:space="preserve"><value>با AsIs نام سایت برای پیدا کردن IP به سرور پروکسی فرستاده می‌شود. با UseIP همین دستگاه ابتدا IP را پیدا می‌کند. با UseIPv4 یا UseIPv6 نسخهٔ IP را مشخص می‌کنی.</value></data>
+  <data name="TbProxyDialResolveStrategy" xml:space="preserve"><value>انتخاب IP خودِ سرور پروکسی</value></data>
+  <data name="TbProxyDialResolveStrategyTip" xml:space="preserve"><value>وقتی آدرس سرور پروکسی یک نام دامنه است، این گزینه برای اتصال اولیه به همان سرور به کار می‌رود. در Xray، گزینهٔ AsIs از سیستم و UseIP از DNS داخلی کمک می‌گیرد. اگر آدرس سرور از اول IP باشد، جست‌وجویی لازم نیست.</value></data>
+  <data name="TbParallelQuery" xml:space="preserve"><value>پرسش هم‌زمان از چند سرور DNS</value></data>
+  <data name="ParallelHelp" xml:space="preserve"><value>وقتی چند سرویس برای یک پرسش قابل استفاده‌اند، هم‌زمان از آن‌ها می‌پرسد. پاسخ ممکن است زودتر برسد و چند سرویس نام دامنه را می‌بینند.</value></data>
+  <data name="TbServeStale" xml:space="preserve"><value>استفاده از پاسخ DNS منقضی‌شده</value></data>
+  <data name="StaleHelp" xml:space="preserve"><value>تا رسیدن پاسخ تازه، از IP ذخیره‌شده استفاده می‌کند. این کار انتظار را کوتاه می‌کند، اما ممکن است IP دامنه عوض شده باشد.</value></data>
+  <data name="TbEnableHappyEyeballs" xml:space="preserve"><value>امتحان کردن IPv4 و IPv6 برای اتصال</value></data>
+  <data name="TbEnableHappyEyeballsTip" xml:space="preserve"><value>اگر Xray هر دو نسخهٔ IP را پیدا کند، می‌تواند پیش از پایان مهلت تلاش اول، مسیر دیگر را امتحان کند. این گزینه وقتی یکی از دو مسیر کند است کاربرد دارد.</value></data>
+  <data name="TbSettingsUseSystemHosts" xml:space="preserve"><value>خواندن فایل hosts ویندوز</value></data>
+  <data name="SystemHostsHelp" xml:space="preserve"><value>نام‌ها و IPهای ثبت‌شده در فایل hosts ویندوز را می‌خواند تا پاسخ دامنه‌های آن فایل از روی همین دستگاه داده شود.</value></data>
+  <data name="TbAddCommonDNSHosts" xml:space="preserve"><value>استفاده از IPهای آمادهٔ سرویس‌های DNS</value></data>
+  <data name="CommonHostsHelp" xml:space="preserve"><value>برای نام‌هایی مثل dns.google از IPهای موجود در برنامه استفاده می‌کند. در این صورت پیدا کردن IP این سرویس‌ها به پرسش اولیه نیاز ندارد.</value></data>
+  <data name="TbFakeIP" xml:space="preserve"><value>IP مجازی برای IPv4 ‏(FakeIP)</value></data>
+  <data name="TbFakeIPTips" xml:space="preserve"><value>برای دامنه‌های مشمول، یک IP موقت می‌دهد تا هسته هنگام اتصال برنامه، نام دامنه را تشخیص دهد. کادر روبه‌رو محدودهٔ IPv4های قابل تخصیص را مشخص می‌کند.</value></data>
+  <data name="IPv4Range" xml:space="preserve"><value>محدودهٔ IPv4 مجازی</value></data>
+  <data name="TbFakeIPv6" xml:space="preserve"><value>IP مجازی برای IPv6</value></data>
+  <data name="TbFakeIPv6Tips" xml:space="preserve"><value>از محدوده‌ای که وارد می‌کنی IPv6 موقت هم می‌دهد. این گزینه وقتی فعال می‌شود که FakeIP روشن باشد و پرسش‌های IPv6 ‏(AAAA) مجاز باشند.</value></data>
+  <data name="IPv6Range" xml:space="preserve"><value>محدودهٔ IPv6 مجازی</value></data>
+  <data name="TbBlockSVCBHTTPSQueries" xml:space="preserve"><value>حذف اطلاعات سرویس از پاسخ DNS</value></data>
+  <data name="TbBlockSVCBHTTPSQueriesTips" xml:space="preserve"><value>در sing-box برای رکوردهای SVCB و HTTPS پاسخ خالی می‌دهد. برنامه‌ها از این رکوردها برای شناسایی امکاناتی مثل HTTP/3 استفاده می‌کنند. اتصال معمول HTTPS همچنان امکان‌پذیر است.</value></data>
+  <data name="TbBlockAAAAQueries" xml:space="preserve"><value>جلوگیری از جست‌وجوی IPv6 ‏(AAAA)</value></data>
+  <data name="TbBlockAAAAQueriesTips" xml:space="preserve"><value>باعث می‌شود برای پیدا کردن IP از IPv4 استفاده شود. دادن IPv6 مجازی هم غیرفعال می‌شود.</value></data>
+  <data name="TbValidateDirectExpectedIPs" xml:space="preserve"><value>IPهای مورد انتظار دامنه‌های منطقه‌ای</value></data>
+  <data name="TbValidateDirectExpectedIPsDesc" xml:space="preserve"><value>برای دامنه‌های فهرست منطقه‌ای در مسیر مستقیم، IP پاسخ را با منطقه‌ای مثل geoip:ir تطبیق می‌دهد. اگر کادر خالی باشد، این بررسی انجام نمی‌شود.</value></data>
+  <data name="TbDNSHostsConfig" xml:space="preserve"><value>تعیین دستی IP دامنه‌ها</value></data>
+  <data name="HostsHelp" xml:space="preserve"><value>در هر خط ابتدا نام دامنه و سپس یک یا چند IP را با فاصله بنویس. نمونه‌اش ⁦example.org 192.0.2.10⁩ است.</value></data>
+  <data name="TbCustomDNSEnabledPageInvalid" xml:space="preserve"><value>برای هر دو هسته DNS سفارشی روشن است. با خاموش کردن DNS سفارشیِ هر هسته، تنظیمات این صفحه برای همان هسته قابل استفاده می‌شود.</value></data>
+  <data name="TbCustomDnsRay" xml:space="preserve"><value>DNS سفارشی Xray</value></data>
+  <data name="TbCustomDnsSingbox" xml:space="preserve"><value>DNS سفارشی sing-box</value></data>
+  <data name="TbCustomDNSEnable" xml:space="preserve"><value>استفاده از DNS سفارشی برای این هسته</value></data>
+  <data name="CustomEnableHelp" xml:space="preserve"><value>وقتی روشن است، هسته از متن کادر مربوط به حالت فعال استفاده می‌کند. وقتی خاموش است، تنظیمات پایه و پیشرفته را به کار می‌برد.</value></data>
+  <data name="CustomNormal" xml:space="preserve"><value>با TUN خاموش (HTTP/SOCKS)</value></data>
+  <data name="CustomTun" xml:space="preserve"><value>با TUN روشن</value></data>
+  <data name="RayEditorsHelp" xml:space="preserve"><value>یک شیء DNS در قالب JSON با فهرست servers وارد کن، یا آدرس سرورها را با ویرگول انگلیسی جدا کن. دکمهٔ پیش‌فرض متن هر دو کادر را جایگزین می‌کند. تغییرات با تأیید ذخیره می‌شوند.</value></data>
+  <data name="SingEditorsHelp" xml:space="preserve"><value>یک شیء DNS در قالب JSON با فهرست servers وارد کن. هر سرور باید type داشته باشد. دکمهٔ پیش‌فرض متن هر دو کادر را جایگزین می‌کند. تغییرات با تأیید ذخیره می‌شوند.</value></data>
+  <data name="TbDnsObjectDoc" xml:space="preserve"><value>راهنمای قالب DNS در Xray</value></data>
+  <data name="TbDnsSingboxObjectDoc" xml:space="preserve"><value>راهنمای قالب DNS در sing-box</value></data>
+  <data name="TbSettingDnsImportDefConfig" xml:space="preserve"><value>درج پیش‌فرض در هر دو کادر</value></data>
+  <data name="CustomHostsHelp" xml:space="preserve"><value>نام‌ها و IPهای فایل hosts ویندوز را به بخش hosts موجود در تنظیمات Xray اضافه می‌کند. مقادیری که در آن بخش نوشته‌ای اولویت دارند.</value></data>
+  <data name="TbSettingsDomainStrategy4Freedom" xml:space="preserve"><value>انتخاب IP برای اتصال مستقیم</value></data>
+  <data name="CustomFreedomHelp" xml:space="preserve"><value>تعیین می‌کند Xray در اتصال مستقیم چگونه IP دامنه را پیدا کند. AsIs از سیستم و UseIP از تنظیمات DNS همین هسته استفاده می‌کند.</value></data>
+  <data name="TbSettingsDomainStrategy4Out" xml:space="preserve"><value>اولویت IP برای اتصال‌های خروجی</value></data>
+  <data name="CustomOutboundHelp" xml:space="preserve"><value>برای اتصال خروجی sing-box به یک نام دامنه، مشخص می‌کند IPv4 یا IPv6 در اولویت باشد یا فقط همان نسخه استفاده شود. مقدار خالی یعنی پیش‌فرض هسته.</value></data>
+  <data name="TbSettingsDomainDNSAddress" xml:space="preserve"><value>DNS برای نام سرور پروکسی</value></data>
+  <data name="RayEndpointHelp" xml:space="preserve"><value>برای نام سرورهای پروکسی که خودِ Xray باید پیدا کند، این DNS به تنظیمات اضافه می‌شود. IP یک سرویس DNS یا localhost برای DNS سیستم وارد کن.</value></data>
+  <data name="SingEndpointHelp" xml:space="preserve"><value>sing-box از این سرویس برای نام سرور پروکسی، جست‌وجوی پیش‌فرض اتصال‌های خروجی و حالت Direct استفاده می‌کند. IP یک سرویس DNS یا localhost برای DNS سیستم وارد کن.</value></data>
+  <data name="DefaultValue" xml:space="preserve"><value>پیش‌فرض هسته</value></data>
+  <data name="ThBasicDNSSettings" xml:space="preserve"><value>تنظیمات پایه</value></data>
+  <data name="ThAdvancedDNSSettings" xml:space="preserve"><value>تنظیمات پیشرفته</value></data>
+</root>

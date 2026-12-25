@@ -1,0 +1,142 @@
+V2rayF Beta 2 | Offline revision 9 | Routing data | 21 December 2026
+
+This product includes GeoLite Data created by MaxMind, available from
+https://www.maxmind.com/ . Retain all attributions and license files.
+The application license does not supersede the terms for individual data
+sets. No upstream endorsement is implied. See ENGINE-SOURCES.txt for
+the pinned distribution archive, upstream executables and build recipes.
+The source archive beside the binaries contains installer/cores.sha256,
+the verified digest of each of the 25 selected files as distributed.
+
+What changed in V2rayF on 21 December 2026
+
+V2rayF contributors replaced the complete CATEGORY-ADS-ALL group of
+bin/geosite.dat and regenerated bin/srss/geosite-category-ads-all.srs.
+The remaining 1,569 GeoSite groups are byte-identical to the input.
+The other 23 files in bin are unchanged. The two replacement files and
+their editable ad rules are distributed under GNU GPL version 3, subject
+also to the notices below for the component lists. The compiled files
+are offered without warranty. Existing user data and later downloads
+can differ from this snapshot.
+
+The original composite reject list included a feed with noncommercial
+terms. The replacement is built independently from the following two
+inputs. It has different coverage (56,598 records, formerly 217,168).
+No old composite ad list is needed at runtime.
+
+1. v2fly/domain-list-community contributors | MIT
+   domain-list-community-MIT.txt
+   https://github.com/v2fly/domain-list-community/tree/e94a158378ed32c15e3870bdee757fbfb4f4a62b
+   https://github.com/v2fly/domain-list-community/releases/download/20261221094014/dlc.dat
+   Use the entire CATEGORY-ADS-ALL group of that release (917 records).
+   dlc.dat SHA-256
+   618b981e18d85caeeadc52c2d85b1bfc52af34698859807c122baa38719db520
+
+2. The EasyList authors (https://easylist.to/) and EasyList China contributors
+   https://github.com/easylist/easylist
+   https://github.com/easylist/easylistchina
+   https://easylist.to/pages/licence.html
+   The two lists identify this license in their own headers. This release
+   uses the GPL version 3 option. See EasyList-GPL-3.0.txt.
+   EasyList China+EasyList version 202612211612, 21 December 2026 UTC
+   https://easylist-downloads.adblockplus.org/easylistchina+easylist.txt
+   Original response SHA-256
+   f38f782fe44015c71d7a3083c4cee4b7b09d4eb75411ee880d2d02e92df419cb
+   V2rayF extracted only plain host suffix rules without modifiers, sorted
+   and lowercased them and removed duplicates. The editable input is
+   installer/EasyList-domains.txt (55,773 suffixes, 92 already present).
+   No live download is needed for this step. installer/Rebuild-Rules.py
+   shows the extraction, merge, GeoSite encoding and SRS compilation.
+   The source README gives the commands. Automatic core recovery applies
+   the same group. A separate routing update can replace a user's files.
+
+Domain groups and conversions
+
+Loyalsoldier/v2ray-rules-dat contributors | GNU GPL version 3
+https://github.com/Loyalsoldier/v2ray-rules-dat/releases/tag/202612202206
+https://github.com/Loyalsoldier/v2ray-rules-dat/blob/186f503ea5b368a227e8d153bde51b20d39f8112/.github/workflows/run.yml
+GeoSite draws on v2fly/domain-list-community and these additional lists.
+The workflow merges lists, normalizes and deduplicates entries and compiles
+domain groups. The original geosite.dat input had SHA-256
+31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602
+The upstream reject inputs are superseded in the shipped group.
+
+GFWList maintainers and contributors | GNU LGPL version 2.1
+GFWList-LGPL-2.1.txt
+https://github.com/gfwlist/gfwlist/tree/a6a05373d52d1438605c48f715a0aa76a8701f22
+https://github.com/gfwlist/gfwlist/blob/a6a05373d52d1438605c48f715a0aa76a8701f22/gfwlist.txt
+The AutoProxy header identifies the LGPL and the 18 December 2026
+revision. The unmodified upstream list is installer/GFWList-upstream.txt
+(Base64-encoded as published). The upstream pipeline converts rules to
+domains, combines them with community entries and compiles GeoSite groups
+including GFW. Its converter is cokebar/gfwlist2dnsmasq, GPL version 3.
+https://github.com/cokebar/gfwlist2dnsmasq
+The exact 4,474 entries of the GFW group in this build are available in
+installer/GFW-domains.txt (UTF-8, numeric type 2, tab, domain suffix).
+Retain the original LGPL terms for the list and its derived data, including
+geosite-gfw.srs. The list is separate from application code. You may
+modify, replace and debug changes to it under its license.
+
+Loyalsoldier/domain-list-custom contributors | MIT | domain-list-custom-MIT.txt
+https://github.com/Loyalsoldier/domain-list-custom
+https://github.com/Loyalsoldier/domain-list-custom/tree/19b94cedb5bf6b2191001223ff764fc236b6ebec
+Direct and proxy entries combined into cn and geolocation-!cn.
+
+Felix Yan and dnsmasq-china-list contributors | WTFPL version 2
+dnsmasq-China-WTFPL.txt
+https://github.com/felixonmars/dnsmasq-china-list/tree/96305152fb56383b94faff21fe5c38002d0864d6
+China, Google China and Apple China entries extracted from DNS rules.
+
+CrazyMax / WindowsSpyBlocker contributors | MIT | WindowsSpyBlocker-MIT.txt
+https://github.com/crazy-max/WindowsSpyBlocker/tree/87266541e57a5f4332d8fd939f2a03675566e17c
+Spy, update and extra host lists converted to domain entries.
+
+Network and country data
+
+Loyalsoldier/geoip contributors | generator GPL version 3
+https://github.com/Loyalsoldier/geoip/tree/8ab0c3ed11e36face92230aebb10ef45c22c7df7
+https://github.com/Loyalsoldier/geoip/blob/e1c7dda900c2b269dfc40cf5f37ab83ee59614b8/config.json
+The 202612170015 data snapshot supplies Country.mmdb, geoip.dat and
+geoip-only-cn-private.dat. Upstream transforms GeoLite2 Country and ASN
+data, replaces China networks and adds selected provider groups.
+The customized database and adapted GeoLite data retain CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+See GeoLite-CC-BY-SA-4.0.txt and the GeoLite update and use conditions
+in ENGINE-SOURCES.txt. Replace obsolete data promptly and remove old
+copies within 30 days of a newer database release.
+https://www.maxmind.com/en/geolite/eula
+
+gaoyifan / china-operator-ip contributors | MIT | China-operator-MIT.txt
+https://github.com/gaoyifan/china-operator-ip/tree/99a2ece81d5ffc0178cdb9266a87fd4f04d920f7
+The upstream generator uses china46.txt and china-rir46.txt.
+Its configuration also identifies the following sources of factual
+network ranges. These endpoints are provenance references. The original
+feeds are not bundled individually or offered under a new license.
+Tor Project                  https://check.torproject.org/torbulkexitlist
+Cloudflare                   https://www.cloudflare.com/ips-v4
+                             https://www.cloudflare.com/ips-v6
+Telegram                     https://core.telegram.org/resources/cidr.txt
+Google                       https://www.gstatic.com/ipranges/goog.json
+                             https://www.gstatic.com/ipranges/cloud.json
+Fastly                       https://api.fastly.com/public-ip-list
+Amazon Web Services          https://ip-ranges.amazonaws.com/ip-ranges.json
+
+MetaCubeX/meta-rules-dat contributors | GPL version 3
+https://github.com/MetaCubeX/meta-rules-dat/blob/d5c07fe6e90ce163e73b52e74e03965cf03b9f3a/.github/workflows/run.yml
+https://github.com/MetaCubeX/meta-rules-converter
+The generator converts GeoIP to geoip.metadb. Keep the data attribution.
+
+2dust/sing-box-rules contributors and nekohasekai | GNU GPL v3 or later
+SRS-converters.txt and the GPL v3 text in ../LICENSE.txt
+https://github.com/2dust/sing-box-rules/tree/912f4f0723f7e2717f3734fac0949dd24da33582
+The upstream conversion emits GeoIP and GeoSite groups as SRS files.
+Eight IP and six site files are distributed unchanged. V2rayF compiles
+the seventh site file from the replacement rules above using sing-box
+1.14.3. To inspect any shipped SRS file, use the bundled sing-box.exe
+with rule-set decompile and an output path for the editable JSON.
+
+Some input feeds and generated branches are rolling snapshots. The
+pinned 2dust/v2rayN-core-bin archive and installer/cores.sha256 identify
+the exact bytes used here. Upstream links document sources, licenses and
+methods. A later run of a network-based generator may return newer data.
+For any new release, recheck the inputs, terms and data freshness.

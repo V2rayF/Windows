@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'">
+<title>Get started · V2rayF 1.0.0-beta.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e3edf6;background:#0d1620;font:16px/1.6 "Segoe UI",sans-serif}main{max-width:860px;margin:auto;padding:5vh 5% 7vh}
+header,section,footer{border-bottom:1px solid #2e4051;padding:24px 0}header{display:flex;align-items:center;gap:22px}
+header img{width:80px;height:80px}h1,h2,p{margin:0}h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.05em;line-height:1.2}
+h2{font-size:22px;margin-bottom:12px;letter-spacing:-.02em}h3{margin:0;font-size:16px}
+.tag,dt,a{color:#7ee1cb}a{text-underline-offset:3px}.tag{font-size:12px;font-weight:650;letter-spacing:.13em}
+p,dd,footer{color:#b4c6d6}p+p{margin-top:12px}strong,code{color:#f4f8fc}code{font: .93em Consolas,monospace;overflow-wrap:anywhere}
+ol{padding-left:1.35em;margin:0}li{padding-left:8px}li+li{margin-top:16px}li::marker{font-weight:bold;color:#7ee1cb}
+dl{display:grid;grid-template-columns:74px auto;gap:12px;margin:0}dt{font-weight:600}dd{margin:0}
+details{padding:14px 18px;margin-top:18px;background:#17283a;border-radius:10px}summary{cursor:pointer;font-weight:600}details p{margin-top:14px}
+footer{font-size:14px;border:0}footer a{white-space:nowrap}small{display:block;color:#ffcb86;margin-top:6px;font-size:14px}
+@media print{body{background:white}*{color:black!important}details{background:white}details>*{display:block}}
+</style>
+<main>
+<header><img src="v2rayN.png" alt=""><div><div class="tag">WINDOWS x64 &nbsp; / &nbsp; 1.0.0-BETA.2</div>
+<h1>V2rayF</h1><p>Offline edition · 21 December 2026</p></div></header>
+<section><h2>Before you start</h2>
+<p>V2rayF is an independent Windows client based on v2rayN. Bring your own trusted server profile or subscription. Both editions bundle .NET 10.0.14 for Windows x64.</p>
+<small>This beta is unsigned. Verify its origin and checksum before launch. Use a test PC and keep your usual client closed during testing. The app starts with ordinary permissions by default.</small>
+</section>
+<section><h2>Your first connection</h2><ol>
+<li><h3>Open the app</h3><p>For Setup, open V2rayF from Start. For Portable, extract the entire ZIP to a new writable folder and run <code>V2rayF.exe</code> there. Use Windows 10 or 11 x64 with the Windows .NET Framework 4.8 component for Setup and the optional network service.</p></li>
+<li><h3>Keep the bin folder in place</h3><p>Xray 26.11.9, sing-box 1.14.3, Mihomo 1.19.29 and the routing databases are already in <code>bin</code>. Nothing needs to be downloaded at first launch.</p></li>
+<li><h3>Import a trusted profile</h3><p>Copy a server link and use the clipboard import command, or add your subscription in subscription settings and update it. Choose a server and test its latency.</p></li>
+<li><h3>Choose a mode</h3><p>Start with <strong>Proxy</strong>. Check connectivity in an application that uses Windows proxy settings. The local mixed port defaults to <code>10808</code>.</p></li>
+</ol>
+<details><summary>If the app asks to download missing cores</summary>
+<p>Cancel the prompt and exit through the tray. Check that you extracted the entire Portable ZIP, including <code>bin</code>, or run the offline Setup again to restore missing files. Keep any existing profiles private. If security software removed a file, review its report before proceeding.</p>
+<p>The included components come from <a href="https://github.com/2dust/v2rayN-core-bin">2dust/v2rayN-core-bin</a>. Their source links and archive digest are in THIRD-PARTY-NOTICES.txt.</p>
+</details></section>
+<section><h2>Connection controls</h2><dl>
+<dt>Proxy</dt><dd>Replaces the current Windows proxy when selected. Some apps ignore this setting.</dd>
+<dt>TUN</dt><dd>Starts a virtual tunnel. Test it on a separate system before relying on its routing or DNS behavior.</dd>
+<dt>Off</dt><dd>Releases the app’s system proxy and leaves TUN. Local listeners can stay active.</dd>
+<dt>Stop</dt><dd>Stops the local core. Use this to disconnect or clear a network block after a failed switch.</dd>
+</dl><p style="margin-top:16px">Closing the window can leave the client running. Choose <strong>Exit</strong> in the tray to quit. After a crash, check Windows proxy settings manually. Restore points are held in memory.</p></section>
+<section><h2>What to try in Beta 2</h2>
+<p>Try the collapsible search field, persistent country selection and compact flags. With a saved group selected, <strong>Ctrl+Shift+G</strong> dissolves the entire group and keeps its proxies.</p>
+<p><strong>Install for me only</strong> uses your local Programs folder. TUN or Kill Switch can request administrator approval to install the optional network service later. TUN also offers a one-session administrator restart.</p>
+<p><strong>Install for all users</strong> uses Program Files and requests administrator approval once. The shared network service is selected by default. Clear it to skip it, or run Setup again to add it. Each user keeps profiles and working cores under <code>%LOCALAPPDATA%\V2rayF\Machine</code>.</p>
+<p><strong>Shared network service</strong> lets a signed-in user operate TUN and Kill Switch without another elevation prompt. These affect the entire computer. Stop the connection in the owning session before switching users. A crash block must be cleared from the same account. Kill Switch and automatic elevation remain off by default.</p>
+<p><strong>Quick Switch</strong> opens from the tray. Pin favorite countries and test latency. Download tests consume bandwidth.</p>
+<p><strong>Country filters</strong> work in List and Grid. Click the Country column to sort by country and latency. The toolbar globe groups rows independently. Inferred country labels can be inaccurate.</p>
+<p><strong>Session routes</strong> let you chain servers and test the full path. The app also includes English and Persian controls, light and dark themes and a live Windows proxy indicator.</p></section>
+<section><h2>Privacy, updates and beta limits</h2>
+<p>Exit from the tray before upgrading. Run Setup again to restore missing files and keep existing core updates. Before removing a personal or portable installation, disable Kill Switch, select Stop and remove its optional service under Settings. For an all-users installation, stop the connection and exit in every session. Its uninstaller removes the shared service. Uninstall through Windows Settings → Apps. This keeps your profiles, settings, logs and modified cores.</p>
+<p>Keep this folder private after first use. Settings, logs and generated configurations can include credentials. If the folder cannot be written to, the fallback is <code>%LOCALAPPDATA%\V2rayF\Beta</code>. Never share that data or an already-used program folder.</p>
+<p>Install client updates manually from a trusted V2rayF release. The update menu handles cores and routing files. Selected core checks, subscription refreshes, IP lookups and tests can contact external services.</p>
+<p>Live system proxy, TUN and DNS behavior require validation in your environment. Keep a backup before migrating data. For a bug report, include the Windows version, client version, mode and steps to reproduce. Redact server details, links, screenshots and logs.</p></section>
+<p>Includes <a href="https://www.maxmind.com/">MaxMind GeoLite data</a> under CC BY-SA 4.0. See <a href="licenses/ENGINE-SOURCES.txt">engine sources and update guidance</a> and <a href="licenses/ROUTING-SOURCES.txt">routing credits and changes</a>. The ad rules use the community list and EasyList. GFWList and other lists retain their own terms.</p><footer>Independent fork of <a href="https://github.com/2dust/v2rayN">v2rayN 7.25.6</a>. Modified by V2rayF contributors on 21 December 2026. Copyright © 2017–2026 2dust and contributors. Distributed under <a href="LICENSE.txt">GNU GPL v3</a> without warranty. See <a href="THIRD-PARTY-NOTICES.txt">third-party notices</a>. The application source archive is <code>V2rayF-1.0.0-beta.2-offline-source.zip</code>, supplied alongside the Windows ZIP.</footer>
+</main></html>

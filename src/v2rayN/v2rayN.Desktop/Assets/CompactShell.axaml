@@ -1,0 +1,206 @@
+<Styles xmlns:common="using:v2rayN.Desktop.Common" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <!-- Compact switches in the connection and activity toolbars. -->
+        <x:Double x:Key="ToggleSwitchDefaultWidth">24</x:Double>
+        <x:Double x:Key="ToggleSwitchDefaultHeight">14</x:Double>
+        <CornerRadius x:Key="ToggleSwitchDefaultCornerRadius">6</CornerRadius>
+        <x:Double x:Key="ToggleSwitchIndicatorDefaultWidth">10</x:Double>
+        <CornerRadius x:Key="ToggleSwitchIndicatorCornerRadius">5</CornerRadius>
+
+        <SolidColorBrush x:Key="DataGridCellCurrentBorderBrush">Transparent</SolidColorBrush>
+        <SolidColorBrush x:Key="DataGridCellFocusBorderBrush">Transparent</SolidColorBrush>
+        <ControlTheme x:Key="ShellMenuAction" TargetType="Button" BasedOn="{StaticResource DesktopButton}" />
+        <!-- Dim only the footer foreground so each item can brighten independently. -->
+        <SolidColorBrush x:Key="FooterText" Color="{Binding Color, Source={x:Static common:ShellPalette.Text}}" Opacity="0.15" />
+        <SolidColorBrush x:Key="FooterHover" Color="{Binding Color, Source={x:Static common:ShellPalette.Text}}" Opacity="0.70" />
+        <SolidColorBrush x:Key="FooterNotice" Color="{Binding Color, Source={x:Static common:ShellPalette.Text}}" Opacity="0.50" />
+        <SolidColorBrush x:Key="FooterNoticeIdle" Color="{Binding Color, Source={x:Static common:ShellPalette.Text}}" Opacity="0.30" />
+        <SolidColorBrush x:Key="FooterNoticeHover" Color="{Binding Color, Source={x:Static common:ShellPalette.Text}}" Opacity="0.80" />
+        <ControlTheme x:Key="ShellFooterButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Height" Value="NaN" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Padding" Value="0,2" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Name="PART_ContentPresenter" Background="Transparent"
+                        Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                        Padding="{TemplateBinding Padding}" VerticalContentAlignment="Center" />
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Foreground" Value="{StaticResource FooterText}" />
+        </ControlTheme>
+    </Styles.Resources>
+
+    <Style Selector="Button.shell">
+        <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+    </Style>
+    <Style Selector="Button.shell.primary">
+        <Setter Property="CornerRadius" Value="16" />
+    </Style>
+    <Style Selector="Button.shell.icon">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Label}" />
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.shell PathIcon">
+        <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+    </Style>
+    <Style Selector="TextBox.shell, ComboBox.shell">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Fill}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style Selector="MenuItem.deleteProxy, MenuItem.deleteProxy:pointerover">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Error}" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Secondary}" />
+    </Style>
+    <Style Selector="TextBlock.footerStatus">
+        <Setter Property="Foreground" Value="{StaticResource FooterText}" />
+    </Style>
+    <Style Selector="ComboBox.shell">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Label}" />
+    </Style>
+    <Style Selector="ComboBox.shell, DockPanel#tabDockPanel ComboBox">
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Padding" Value="8,0" />
+    </Style>
+    <Style Selector="DockPanel#tabDockPanel ToggleSwitch">
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ComboBox.shell /template/ Border#Background, DockPanel#tabDockPanel ComboBox /template/ Border#Background">
+        <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="ComboBox.shell /template/ TextBlock#PlaceholderTextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ComboBox.shell TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="TextBlock.hoverAddress">
+        <Setter Property="IsVisible" Value="False" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+        <Setter Property="Opacity" Value="0.65" />
+    </Style>
+    <Style Selector="DataGridRow:pointerover TextBlock.hoverAddress.hasAddress">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="TextBlock.serverName">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+    </Style>
+    <Style Selector="TextBlock.serverName, TextBlock.latency, TextBlock.connection">
+        <Setter Property="FontSize" Value="{DynamicResource ShellRowFontSize}" />
+    </Style>
+    <Style Selector="Button.shell.routeCard">
+        <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+    <Style Selector="Button.shell.routeCard /template/ Border#surface, Border.routeTile">
+        <Setter Property="BoxShadow" Value="0 1 4 #16000000" />
+    </Style>
+    <Style Selector="DataGrid.compact">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Panel}" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+        <Setter Property="RowBackground" Value="{x:Static common:ShellPalette.Panel}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{x:Static common:ShellPalette.Divider}" />
+        <Setter Property="RowHeight" Value="{DynamicResource ShellRowHeight}" />
+        <Setter Property="ColumnHeaderHeight" Value="34" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridColumnHeader">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Panel}" />
+        <Setter Property="FontSize" Value="{DynamicResource AppFontSize}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Secondary}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridColumnHeader:pointerover">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridColumnHeader /template/ Rectangle#VerticalSeparator">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="DataGrid.compact /template/ Rectangle#PART_ColumnHeadersAndRowsSeparator">
+        <Setter Property="Fill" Value="{x:Static common:ShellPalette.Divider}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridCell">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow.running TextBlock.serverName, DataGrid.compact DataGridRow.groupHeader TextBlock.serverName, TextBlock.groupName">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="DataGrid.compact ScrollBar[Orientation=Vertical]">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="MinWidth" Value="8" />
+    </Style>
+    <Style Selector="DataGrid.compact ScrollBar[Orientation=Horizontal]">
+        <Setter Property="Height" Value="8" />
+        <Setter Property="MinHeight" Value="8" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow:pointerover">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Hover}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow:selected">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Selected}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow:selected:pointerover">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.SelectedHover}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow.running:not(:selected):not(:pointerover) /template/ DataGridCellsPresenter">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.ActiveRow}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow.inlineGroupColor /template/ DataGridCellsPresenter">
+        <Setter Property="Background" Value="{DynamicResource InlineGroupRowTint}" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridRow /template/ Border#RowBorder, DataGrid.compact DataGridRow /template/ Border#BackgroundBorder">
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="DataGrid.compact DataGridCell:selected">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton.activity, Button.footerNotification">
+        <Setter Property="Theme" Value="{StaticResource ShellFooterButton}" />
+    </Style>
+    <Style Selector="Button.footerNotification">
+        <Setter Property="Foreground" Value="{StaticResource FooterNotice}" />
+    </Style>
+    <Style Selector="Button.footerNotification.idle">
+        <Setter Property="Foreground" Value="{StaticResource FooterNoticeIdle}" />
+    </Style>
+    <Style Selector="TextBlock.footerStatus.besideNotification">
+        <Setter Property="Grid.Column" Value="1" />
+        <Setter Property="Margin" Value="16,0,0,0" />
+        <Setter Property="MaxWidth" Value="240" />
+    </Style>
+    <Style Selector="TextBlock.footerStatus:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource FooterHover}" />
+    </Style>
+    <Style Selector="ToggleButton.activity:pointerover, ToggleButton.activity:focus-visible">
+        <Setter Property="Foreground" Value="{StaticResource FooterHover}" />
+    </Style>
+    <Style Selector="Button.footerNotification:pointerover, Button.footerNotification:focus-visible">
+        <Setter Property="Foreground" Value="{StaticResource FooterNoticeHover}" />
+    </Style>
+    <Style Selector="Button.footerNotification PathIcon">
+        <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+    </Style>
+    <Style Selector="ToggleButton.activity PathIcon">
+        <Setter Property="Foreground" Value="{Binding $parent[ToggleButton].Foreground}" />
+    </Style>
+    <Style Selector="ToggleButton.activity:checked PathIcon">
+        <Setter Property="RenderTransform" Value="rotate(90deg)" />
+    </Style>
+</Styles>

@@ -1,0 +1,102 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.StatusBarView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:v2rayN.Desktop.Common"
+    xmlns:conv="clr-namespace:v2rayN.Desktop.Converters"
+    xmlns:entities="clr-namespace:ServiceLib.Models.Entities;assembly=ServiceLib"
+    xmlns:shell="clr-namespace:v2rayN.Desktop.ViewModels"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:views="clr-namespace:v2rayN.Desktop.Views"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:StatusBarViewModel">
+    <UserControl.Resources>
+        <conv:SwitchStateConverter x:Key="SwitchStateConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="Ellipse.status">
+            <Setter Property="Fill" Value="{x:Static common:ShellPalette.Secondary}" />
+        </Style>
+        <Style Selector="Ellipse.status.running">
+            <Setter Property="Fill" Value="{x:Static common:ShellPalette.SwitchOn}" />
+        </Style>
+        <Style Selector="Ellipse.status.blocked">
+            <Setter Property="Fill" Value="{x:Static common:ShellPalette.Error}" />
+        </Style>
+        <Style Selector="TextBlock.connection.blocked">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Error}" />
+        </Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <Grid Width="16" VerticalAlignment="Center">
+                <Ellipse Width="16" Height="16" Opacity="0.16" Fill="{Binding Fill, ElementName=coreIndicator}" />
+                <Ellipse x:Name="coreIndicator" Width="9" Height="9" Classes="status"
+                    ToolTip.Tip="{Binding Status, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    Classes.running="{Binding IsRunning, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    Classes.blocked="{Binding IsBlocked, Source={x:Static shell:CompactShellViewModel.Instance}}" />
+            </Grid>
+            <StackPanel MaxWidth="176" VerticalAlignment="Center"
+                IsVisible="{Binding RunningGroupId, Source={x:Static shell:CompactShellViewModel.Instance}, Converter={x:Static StringConverters.IsNullOrEmpty}}">
+                <TextBlock Classes="connection" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                    Classes.blocked="{Binding IsBlocked, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    Text="{Binding Status, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    ToolTip.Tip="{x:Static common:ShellStrings.CoreStatusTip}" />
+                <TextBlock x:Name="txtRunningServerDisplay" Classes="muted" MaxLines="1" TextTrimming="CharacterEllipsis"
+                    Text="{Binding ServerName, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    ToolTip.Tip="{Binding ServerName, Source={x:Static shell:CompactShellViewModel.Instance}}" />
+            </StackPanel>
+            <StackPanel MaxWidth="176" VerticalAlignment="Center"
+                IsVisible="{Binding RunningGroupId, Source={x:Static shell:CompactShellViewModel.Instance}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock x:Name="txtConnectedGroup" Classes="connection" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                    Text="{Binding GroupHeading, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    ToolTip.Tip="{Binding GroupHeading, Source={x:Static shell:CompactShellViewModel.Instance}}" />
+                <TextBlock x:Name="txtGroupMember" Classes="muted" TextTrimming="CharacterEllipsis"
+                    Text="{Binding ServerName, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                    ToolTip.Tip="{Binding ServerName, Source={x:Static shell:CompactShellViewModel.Instance}}" />
+            </StackPanel>
+            <Button x:Name="btnToggleCore" Classes="shell connectionAction" CornerRadius="16" MinWidth="64" VerticalAlignment="Center" Click="ToggleCore_Click"
+                Classes.primary="{Binding ShowStart, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                Content="{Binding ToggleText, Source={x:Static shell:CompactShellViewModel.Instance}}"
+                IsEnabled="{Binding CanToggle, Source={x:Static shell:CompactShellViewModel.Instance}}" />
+        </StackPanel>
+        <WrapPanel Grid.Column="1" ItemSpacing="12" LineSpacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <views:ConnectionModeTabs x:Name="connectionMode" />
+        <StackPanel x:Name="legacyProxy" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Classes="muted" VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuSystemproxy}" />
+            <ComboBox x:Name="cmbSystemProxy" Classes="shell connectionAction" MinWidth="86" MaxWidth="140" VerticalContentAlignment="Stretch"
+                AutomationProperties.Name="{x:Static resx:ResUI.menuSystemproxy}">
+                <ComboBox.SelectionBoxItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <views:InkCenteredTextBlock Text="{Binding}" MaxLines="1" TextTrimming="CharacterEllipsis"
+                            TextOptions.BaselinePixelAlignment="Unaligned" TextOptions.TextHintingMode="None" />
+                    </DataTemplate>
+                </ComboBox.SelectionBoxItemTemplate>
+                <ComboBoxItem Content="{x:Static common:ShellStrings.Off}" ToolTip.Tip="{x:Static resx:ResUI.menuSystemProxyClear}" />
+                <ComboBoxItem Content="{x:Static common:ShellStrings.On}" ToolTip.Tip="{x:Static resx:ResUI.menuSystemProxySet}" />
+                <ComboBoxItem Content="{x:Static common:ShellStrings.Unchanged}" ToolTip.Tip="{x:Static resx:ResUI.menuSystemProxyNothing}" />
+                <ComboBoxItem Content="PAC" ToolTip.Tip="{x:Static resx:ResUI.menuSystemProxyPac}" />
+            </ComboBox>
+        </StackPanel>
+        <StackPanel x:Name="spEnableTun" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Classes="muted" VerticalAlignment="Center" Text="TUN" />
+            <ToggleSwitch x:Name="togEnableTun" Classes="connectionAction" Theme="{DynamicResource SimpleToggleSwitch}"
+                VerticalAlignment="Center" AutomationProperties.Name="{x:Static resx:ResUI.TbEnableTunAs}" ToolTip.Tip="{x:Static resx:ResUI.TbEnableTunAs}" />
+            <TextBlock Classes="muted" VerticalAlignment="Center"
+                Text="{Binding IsChecked, ElementName=togEnableTun, Converter={StaticResource SwitchStateConverter}}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Classes="muted" VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRouting}" />
+            <ComboBox x:Name="cmbRoutings2" Classes="shell connectionAction" Width="92" VerticalContentAlignment="Stretch"
+                PlaceholderText="—" AutomationProperties.Name="{x:Static resx:ResUI.menuRouting}">
+                <ComboBox.SelectionBoxItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <views:InkCenteredTextBlock Text="{Binding}" MaxLines="1" TextTrimming="CharacterEllipsis"
+                            TextOptions.BaselinePixelAlignment="Unaligned" TextOptions.TextHintingMode="None" />
+                    </DataTemplate>
+                </ComboBox.SelectionBoxItemTemplate>
+            </ComboBox>
+        </StackPanel>
+        </WrapPanel>
+    </Grid>
+</UserControl>

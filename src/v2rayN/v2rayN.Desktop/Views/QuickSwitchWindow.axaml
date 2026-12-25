@@ -1,0 +1,248 @@
+<Window x:Class="v2rayN.Desktop.Views.QuickSwitchWindow"
+    xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:v2rayN.Desktop.Views" xmlns:common="using:v2rayN.Desktop.Common"
+    Width="372" Height="332" Background="Transparent" TransparencyLevelHint="Transparent"
+    WindowDecorations="None" CanResize="False" CanMaximize="False" CanMinimize="False"
+    ShowInTaskbar="False" Topmost="True" WindowStartupLocation="Manual"
+    FontSize="14" FlowDirection="LeftToRight">
+    <Window.Resources>
+        <ControlTheme x:Key="CountryFlyout" TargetType="FlyoutPresenter">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+        <ControlTheme x:Key="QuickButton" TargetType="Button" BasedOn="{StaticResource DesktopButton}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+        </ControlTheme>
+        <!-- Tray switches can be populated while hidden. Keep the thumb position
+             tied directly to IsChecked, even before a window has a compositor. -->
+        <ControlTheme x:Key="ProxySwitch" TargetType="ToggleButton">
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent">
+                        <Border Name="rail" Background="{x:Static common:ShellPalette.SwitchOff}"
+                            Height="{StaticResource ToggleSwitchDefaultHeight}" Width="{StaticResource ToggleSwitchDefaultWidth}"
+                            CornerRadius="{StaticResource ToggleSwitchDefaultCornerRadius}">
+                            <Border Name="knob" Margin="2,0,0,0" HorizontalAlignment="Left"
+                                Width="{StaticResource ToggleSwitchIndicatorDefaultWidth}" Height="{StaticResource ToggleSwitchIndicatorDefaultWidth}"
+                                CornerRadius="{StaticResource ToggleSwitchIndicatorCornerRadius}" Background="White" BoxShadow="0 1 2 #30000000">
+                                <Border.Transitions>
+                                    <Transitions><ThicknessTransition Property="Margin" Duration="0:0:0.14" /></Transitions>
+                                </Border.Transitions>
+                            </Border>
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Border#rail">
+                <Setter Property="Background" Value="{x:Static common:ShellPalette.SwitchOn}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#knob"><Setter Property="Margin" Value="16,0,0,0" /></Style>
+            <Style Selector="^:pointerover /template/ Border#rail"><Setter Property="Opacity" Value="0.85" /></Style>
+        </ControlTheme>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="Button.quick">
+            <Setter Property="Theme" Value="{StaticResource QuickButton}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+        </Style>
+        <Style Selector="Button.segment">
+            <Setter Property="Width" Value="41"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Theme" Value="{StaticResource QuickButton}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Label}"/>
+        </Style>
+        <Style Selector="Button.segment.selected">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}"/>
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Segment}"/>
+        </Style>
+        <Style Selector="Path.icon">
+            <Setter Property="Stroke" Value="{x:Static common:ShellPalette.Label}"/>
+            <Setter Property="StrokeThickness" Value="1.55"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="15"/>
+            <Setter Property="Height" Value="15"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+        </Style>
+        <Style Selector="TextBlock.soft">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Secondary}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+    </Window.Styles>
+    <Border x:Name="surface" Margin="14" CornerRadius="25" Padding="1"
+        BoxShadow="0 5 13 #52000000, 0 1 3 #26000000">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="75%,100%">
+                <GradientStop Offset="0" Color="{Binding Color, Source={x:Static common:ShellPalette.Raised}}"/>
+                <GradientStop Offset="1" Color="{Binding Color, Source={x:Static common:ShellPalette.Panel}}"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+            <Grid x:Name="panel" RowDefinitions="66,30,27,126,*" Margin="11,0">
+                <Grid ColumnDefinitions="40,*,Auto,32" ColumnSpacing="7" Margin="4,0,0,0">
+                    <Border x:Name="avatar" Width="38" Height="38" CornerRadius="19" Background="{x:Static common:ShellPalette.Fill}">
+                        <local:CountryMark x:Name="activeFlag" Width="24" Height="17"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock x:Name="activeName" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <Grid ColumnDefinitions="7,*" ColumnSpacing="5">
+                            <Ellipse x:Name="dot" Width="7" Height="7" Fill="{x:Static common:ShellPalette.Success}"/>
+                            <TextBlock x:Name="activeStatus" Grid.Column="1" Classes="soft"/>
+                        </Grid>
+                    </StackPanel>
+                    <Button Grid.Column="2" x:Name="test" Classes="quick" Foreground="White" Background="{x:Static common:ShellPalette.Action}" Height="32"
+                            Padding="11,0" Click="TestClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Path Classes="icon" Stroke="White" Width="15" Height="14"
+                                Data="M0,8 L4,8 7,1 11,15 14,8 18,8"/>
+                            <TextBlock x:Name="testLabel" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="3" x:Name="pin" Classes="quick" Background="{x:Static common:ShellPalette.Fill}" Width="32" Height="32" Click="PinClick">
+                        <Path Classes="icon" Stroke="{Binding Foreground, ElementName=pin}" Data="M9,3 L17,11 M11,5 L6,9 3,9 11,17 11,14 15,9 M7,13 L2,18"/>
+                    </Button>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="3,0,1,0">
+                    <Border Background="{x:Static common:ShellPalette.Track}" CornerRadius="11" Padding="2">
+                        <Grid ColumnDefinitions="Auto,28">
+                            <UniformGrid x:Name="segments" Rows="1"/>
+                            <Button Grid.Column="1" x:Name="more" Classes="quick">
+                                <Grid>
+                                    <Path x:Name="countryArrow" Classes="icon" Width="10" Height="6" Data="M1,1 L6,6 11,1"/>
+                                    <TextBlock x:Name="outsideCode" IsVisible="False" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{x:Static common:ShellPalette.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                                <Button.Flyout>
+                                    <Flyout Placement="Bottom" FlyoutPresenterTheme="{StaticResource CountryFlyout}">
+                                        <Border Width="260" Background="{x:Static common:ShellPalette.Panel}" BorderBrush="{x:Static common:ShellPalette.Stroke}"
+                                            BorderThickness="1" Padding="6" CornerRadius="16">
+                                            <Grid RowDefinitions="Auto,Auto" FlowDirection="LeftToRight">
+                                                <Grid ColumnDefinitions="*,Auto" Margin="10,4,10,8">
+                                                    <TextBlock x:Name="pinHint" Foreground="{x:Static common:ShellPalette.Secondary}" FontSize="12"
+                                                        VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" x:Name="pinCount" Foreground="{x:Static common:ShellPalette.Accent}"
+                                                        FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <ScrollViewer Grid.Row="1" MaxHeight="252" HorizontalScrollBarVisibility="Disabled"
+                                                        VerticalScrollBarVisibility="Auto">
+                                                    <ItemsControl x:Name="countryList">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="local:CountryOption">
+                                                                <Grid ColumnDefinitions="*,36" Height="36" Margin="0,0,4,0">
+                                                                    <Button Theme="{StaticResource QuickButton}" HorizontalAlignment="Stretch"
+                                                                            HorizontalContentAlignment="Stretch" CornerRadius="10"
+                                                                            Tag="{Binding Code}" IsEnabled="{Binding Available}"
+                                                                            Click="CountryClick" ToolTip.Tip="{Binding Hint}"
+                                                                            AutomationProperties.Name="{Binding Hint}">
+                                                                        <Grid Margin="10,0,6,0" ColumnDefinitions="20,*,14" ColumnSpacing="9">
+                                                                            <local:CountryMark Width="20" Height="14" Country="{Binding Code}"/>
+                                                                            <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13"
+                                                                                TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                                            <Path Grid.Column="2" Data="M1,6 L5,10 13,1" IsVisible="{Binding Selected}"
+                                                                                Stroke="{x:Static common:ShellPalette.Success}" StrokeThickness="1.8" StrokeLineCap="Round"
+                                                                                StrokeJoin="Round" Stretch="Uniform" Width="13" Height="11"/>
+                                                                        </Grid>
+                                                                    </Button>
+                                                                    <Button Grid.Column="1" Theme="{StaticResource QuickButton}"
+                                                                            Width="32" Height="32" CornerRadius="16" Tag="{Binding Code}"
+                                                                            Background="{Binding PinBackground}" IsVisible="{Binding CanShowPin}"
+                                                                            IsEnabled="{Binding PinEnabled}" Click="CountryPinClick"
+                                                                            ToolTip.Tip="{Binding PinHint}" AutomationProperties.Name="{Binding PinHint}">
+                                                                        <Path Data="M9,3 L17,11 M11,5 L6,9 3,9 11,17 11,14 15,9 M7,13 L2,18"
+                                                                            Width="15" Height="15" Stretch="Uniform" Stroke="{Binding PinInk}"
+                                                                            StrokeThickness="1.55" StrokeLineCap="Round" StrokeJoin="Round"/>
+                                                                    </Button>
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </ScrollViewer>
+                                            </Grid>
+                                        </Border>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <Button x:Name="metric" Grid.Column="1" HorizontalAlignment="Right" Classes="quick" Padding="7,5" Click="MetricClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock x:Name="metricLabel" Classes="soft" Foreground="{x:Static common:ShellPalette.Accent}" FontWeight="Medium"/>
+                            <Path Classes="icon" Width="8" Height="5" Stroke="{x:Static common:ShellPalette.Accent}" Data="M1,1 L5,5 9,1"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock x:Name="summary" Grid.Row="2" Margin="10,0" Classes="soft"/>
+                <Border Grid.Row="3" CornerRadius="16" Background="{x:Static common:ShellPalette.Fill}">
+                    <Grid>
+                        <ItemsControl x:Name="results">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:QuickSwitchRow">
+                                    <Button Classes="quick" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                        CornerRadius="13" Height="42" Tag="{Binding Id}" ToolTip.Tip="{Binding Hint}"
+                                        AutomationProperties.Name="{Binding Hint}" Click="ServerClick">
+                                        <Grid ColumnDefinitions="24,*,Auto,Auto,14" ColumnSpacing="8" Margin="12,0">
+                                            <local:CountryMark Country="{Binding Country}" Width="21" Height="15"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" FontWeight="Medium"
+                                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <Border Grid.Column="2" IsVisible="{Binding Best}" CornerRadius="8" Padding="6,1"
+                                                    Background="{x:Static common:ShellPalette.SuccessFill}" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Badge}" Foreground="{x:Static common:ShellPalette.Success}" FontSize="11" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <TextBlock Grid.Column="3" Text="{Binding Value}" Foreground="{x:Static common:ShellPalette.Label}"
+                                                VerticalAlignment="Center" FontSize="13"/>
+                                            <Path Grid.Column="4" Classes="icon" Width="7" Height="11" Stroke="{x:Static common:ShellPalette.Secondary}"
+                                                Data="M1,1 L6,6 1,11" IsVisible="{Binding !Current}"/>
+                                            <Path Grid.Column="4" Classes="icon" Width="13" Height="11" Stroke="{x:Static common:ShellPalette.Success}"
+                                                Data="M1,6 L5,10 13,1" IsVisible="{Binding Current}"/>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="empty" Classes="soft" HorizontalAlignment="Center" TextAlignment="Center"
+                                   Margin="9" TextWrapping="Wrap"/>
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="4" ColumnDefinitions="32,*,Auto,Auto" Margin="3,0,4,0" ColumnSpacing="7">
+                    <Button x:Name="openMain" Classes="quick" Width="32" Height="32" Click="OpenClick">
+                        <Path Classes="icon" Data="M9,3 H4 Q2,3 2,5 V16 Q2,18 4,18 H15 Q17,18 17,16 V11 M12,2 H18 V8 M18,2 L9,11"/>
+                    </Button>
+                    <TextBlock Grid.Column="1" x:Name="proxyTitle" FontSize="13" FontWeight="Medium" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" x:Name="proxyState" Classes="soft"/>
+                    <ToggleButton Grid.Column="3" x:Name="proxy" Theme="{StaticResource ProxySwitch}" Click="ProxyClick"/>
+                </Grid>
+            </Grid>
+            <Grid x:Name="mini" ColumnDefinitions="20,*,Auto,Auto,30" ColumnSpacing="5" Margin="8,0" IsVisible="False">
+                <Border x:Name="drag" Background="Transparent" Cursor="SizeAll" PointerPressed="DragPressed">
+                    <Path Classes="icon" Width="7" Height="14" Stroke="{x:Static common:ShellPalette.Secondary}" StrokeThickness="2.4"
+                        Data="M1,1 h0.1 M6,1 h0.1 M1,6 h0.1 M6,6 h0.1 M1,11 h0.1 M6,11 h0.1"/>
+                </Border>
+                <Button Grid.Column="1" Classes="quick" Height="32" HorizontalContentAlignment="Stretch"
+                        HorizontalAlignment="Stretch" x:Name="expand" Click="ExpandClick">
+                    <Grid ColumnDefinitions="*,Auto,12" ColumnSpacing="6" Margin="4,0">
+                        <TextBlock x:Name="miniName" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="miniDelay" Grid.Column="1" Classes="soft"/>
+                        <Path Grid.Column="2" Classes="icon" Width="10" Height="6" Data="M1,6 L6,1 11,6"/>
+                    </Grid>
+                </Button>
+                <TextBlock Grid.Column="2" x:Name="miniProxyState" Classes="soft"/>
+                <ToggleButton Grid.Column="3" x:Name="miniProxy" Theme="{StaticResource ProxySwitch}" Click="ProxyClick"/>
+                <Button Grid.Column="4" Classes="quick" x:Name="unpin" Height="30" Width="30" Click="UnpinClick">
+                    <Path Classes="icon" Data="M9,3 L17,11 M11,5 L9,7 M6,9 L3,9 11,17 11,14 M7,13 L2,18 M2,2 L18,18"/>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

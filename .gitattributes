@@ -1,0 +1,2 @@
+# Preserve the released source archive byte for byte, including vendor notices.
+src/** -text

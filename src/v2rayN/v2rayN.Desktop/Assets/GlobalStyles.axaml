@@ -1,0 +1,203 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:v2rayN.Desktop.Common"
+    xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+    xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia">
+    <Styles.Resources>
+        <!-- The native thumb travels by its own diameter. For a two-unit inset,
+             use twice the diameter plus four for width and diameter plus four for height. -->
+        <x:Double x:Key="ToggleSwitchDefaultWidth">32</x:Double>
+        <x:Double x:Key="ToggleSwitchDefaultHeight">18</x:Double>
+        <CornerRadius x:Key="ToggleSwitchDefaultCornerRadius">9</CornerRadius>
+        <x:Double x:Key="ToggleSwitchIndicatorDefaultWidth">14</x:Double>
+        <CornerRadius x:Key="ToggleSwitchIndicatorCornerRadius">7</CornerRadius>
+        <Thickness x:Key="ToggleSwitchIndicatorDefaultMargin">1,0</Thickness>
+
+        <!-- Clip scrolling rows to the rounded surface without clipping the shadow. -->
+        <ControlTheme x:Key="ServerTable" TargetType="ContentControl">
+            <Setter Property="ClipToBounds" Value="False" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="tableShadow" CornerRadius="12" Background="{x:Static common:ShellPalette.Panel}"
+                        BoxShadow="0 1 3 #14000000, 0 3 10 -2 #16000000">
+                        <Border CornerRadius="12" ClipToBounds="True" Padding="2,0,2,2">
+                            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <!-- The interactive overlay preserves button fills and the selected segment on hover. -->
+        <ControlTheme x:Key="DesktopButton" TargetType="Button">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Fill}" />
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="13,4" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border x:Name="surface" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                            BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" />
+                        <Border x:Name="highlight" CornerRadius="{TemplateBinding CornerRadius}">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <BrushTransition Property="Background" Duration="0:0:0.1" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <ContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <Border x:Name="focusRing" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False"
+                            BorderThickness="2" />
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#highlight">
+                <Setter Property="Background" Value="{x:Static common:ShellPalette.Hover}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#highlight">
+                <Setter Property="Background" Value="{x:Static common:ShellPalette.Pressed}" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#focusRing">
+                <Setter Property="BorderBrush" Value="{x:Static common:ShellPalette.Accent}" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.48" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+
+    <Style Selector=":is(Window)">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Canvas}" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+    </Style>
+    <Style Selector="Button, TextBox, ComboBox, NumericUpDown, AutoCompleteBox">
+        <Setter Property="CornerRadius" Value="9" />
+    </Style>
+    <Style Selector="Button[IsDefault=True], Button[IsCancel=True]">
+        <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+        <Setter Property="MinWidth" Value="86" />
+    </Style>
+    <Style Selector="Button[IsDefault=True], Button.primary">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Action}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBox, ComboBox, NumericUpDown, AutoCompleteBox">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Raised}" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+        <Setter Property="BorderBrush" Value="{x:Static common:ShellPalette.Stroke}" />
+    </Style>
+    <Style Selector="StackPanel.actionList > Button">
+        <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="MinHeight" Value="28" />
+    </Style>
+    <Style Selector="Button.destructive">
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Error}" />
+    </Style>
+    <Style Selector="ToggleSwitch">
+        <Setter Property="MinHeight" Value="24" />
+    </Style>
+    <Style Selector="ToggleSwitch:not(:checked) /template/ Border#SwitchBackgroundBorder, ToggleSwitch:checked /template/ Border#SwitchBackgroundBorder">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.SwitchOff}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="ToggleSwitch:checked /template/ Border#SwitchBackgroundBorder">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.SwitchOn}" />
+    </Style>
+    <Style Selector="ToggleSwitch /template/ Border#SwitchKnobIndicator">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BoxShadow" Value="0 1 2 #30000000" />
+    </Style>
+    <Style Selector="ContextMenu, FlyoutPresenter, MenuFlyoutPresenter, ToolTip">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Panel}" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+        <Setter Property="BorderBrush" Value="{x:Static common:ShellPalette.Stroke}" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+    <Style Selector="MenuItem, ComboBoxItem, ListBoxItem">
+        <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="ContextMenu, MenuFlyoutPresenter">
+        <Setter Property="Padding" Value="5" />
+    </Style>
+    <Style Selector="DataGrid:not(.compact)">
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Panel}" />
+        <Setter Property="BorderBrush" Value="{x:Static common:ShellPalette.Stroke}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{x:Static common:ShellPalette.Divider}" />
+        <Setter Property="VerticalGridLinesBrush" Value="{x:Static common:ShellPalette.Divider}" />
+    </Style>
+
+    <Style Selector="DataGrid">
+        <Setter Property="RowHeight" Value="{DynamicResource DataGridRowHeight}" />
+        <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
+    </Style>
+
+    <Style Selector="PathIcon">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Foreground" Value="{DynamicResource ButtonDefaultTertiaryForeground}" />
+    </Style>
+
+    <Style Selector="TextBox">
+        <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
+    </Style>
+
+    <Style Selector="ScrollBar:not(:pointerover) /template/ RepeatButton">
+        <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="ScrollBar /template/ Thumb">
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <Style Selector="ScrollViewer">
+        <Setter Property="AllowAutoHide" Value="False" />
+    </Style>
+
+    <Style Selector="TabControl">
+        <Setter Property="Theme" Value="{StaticResource LineTabControl}" />
+    </Style>
+
+    <Style Selector="TabStrip">
+        <Setter Property="Theme" Value="{StaticResource LineTabStrip}" />
+    </Style>
+
+    <Style Selector="Button.IconButton">
+        <Setter Property="Width" Value="{StaticResource IconButtonWidth}" />
+        <Setter Property="Height" Value="{StaticResource IconButtonHeight}" />
+        <Setter Property="MinWidth" Value="{StaticResource IconButtonWidth}" />
+        <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    </Style>
+
+    <Style Selector="dialogHost|DialogHost">
+        <Setter Property="OverlayBackground" Value="{DynamicResource SemiColorOverlayBackground}" />
+        <Setter Property="Background" Value="{x:Static common:ShellPalette.Panel}" />
+
+        <Setter Property="dialogHost:DialogHostStyle.BoxShadow" Value="{DynamicResource SemiShadowElevated}" />
+        <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="16" />
+    </Style>
+
+    <Style Selector="TextBlock, TextBox, SelectableTextBlock, Button, ToggleButton, ListBoxItem, MenuItem, ComboBoxItem, TabItem, TabStripItem, DataGridCell, HeaderedContentControl, avaloniaEdit|TextEditor">
+        <Setter Property="TextElement.FontFamily" Value="{DynamicResource AppFontFamily}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource AppFontSize}" />
+    </Style>
+    <Style Selector="TextBlock.menuActionCaption">
+        <Setter Property="FontSize" Value="{DynamicResource ShellMenuCaptionSize}" />
+        <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Secondary}" />
+    </Style>
+    <StyleInclude Source="/Assets/Settings.axaml" />
+</Styles>

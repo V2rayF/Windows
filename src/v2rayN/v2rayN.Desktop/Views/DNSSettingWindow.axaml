@@ -1,0 +1,327 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.DNSSettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:v2rayN.Desktop.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:local="using:v2rayN.Desktop.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuDNSSetting}"
+    Width="800"
+    Height="600"
+    MinWidth="600"
+    MinHeight="380"
+    x:DataType="vms:DNSSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.DNSSetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Flyout x:Key="DnsFieldHelp">
+            <TextBlock TextWrapping="Wrap" MaxWidth="320" />
+        </Flyout>
+        <DataTemplate x:Key="DnsFieldCaption" x:DataType="x:String">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="7">
+                <TextBlock Text="{Binding .}" Foreground="{Binding $parent[Window].Foreground}"
+                    VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="1" Text="ⓘ" FontFamily="Segoe UI Symbol" Opacity="0.68"
+                    FlowDirection="LeftToRight" VerticalAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="DnsStrategyItem" x:DataType="x:String">
+            <Panel>
+                <TextBlock Text="{Binding .}" IsVisible="{Binding ., Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Text="{Binding $parent[ComboBox].PlaceholderText}" IsVisible="{Binding ., Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+            </Panel>
+        </DataTemplate>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="TextBlock.dnsLabel">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Button.dnsFieldLabel">
+            <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+            <Setter Property="ContentTemplate" Value="{StaticResource DnsFieldCaption}" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="MinHeight" Value="26" />
+        </Style>
+        <Style Selector="TextBlock.dnsSection">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="4,12,0,4" />
+        </Style>
+        <Style Selector="Grid.dnsRow">
+            <Setter Property="Margin" Value="0,2" />
+        </Style>
+        <Style Selector="ComboBox.dnsValue">
+            <Setter Property="FlowDirection" Value="LeftToRight" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="ComboBox.dnsStrategy">
+            <Setter Property="ItemTemplate" Value="{StaticResource DnsStrategyItem}" />
+        </Style>
+        <Style Selector="Border.dnsEditor">
+            <Setter Property="BorderBrush" Value="{DynamicResource SemiColorBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </Window.Styles>
+    <DockPanel Margin="14,14,14,8">
+        <StackPanel Classes="dialogActions" DockPanel.Dock="Bottom">
+            <Button x:Name="btnCancel" Content="{x:Static resx:ResUI.TbCancel}" IsCancel="True" />
+            <Button x:Name="btnSave" Content="{x:Static resx:ResUI.TbConfirm}" IsDefault="True" />
+        </StackPanel>
+
+        <TabControl Classes="settingsTabs" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <TabItem Header="{common:DnsText ThBasicDNSSettings}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="12,4,14,10">
+                    <StackPanel>
+                        <TextBlock x:Name="txtBasicDNSSettingsInvalid" Classes="dnsLabel" Margin="0,0,0,8" Text="{common:DnsText TbCustomDNSEnabledPageInvalid}" />
+                        <StackPanel x:Name="gridBasicDNSSettings">
+                            <TextBlock Classes="dnsSection" Text="{common:DnsText DnsResolvers}" />
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbDomesticDNS}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbDomesticDNSTips}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbDirectDNS" Classes="dnsValue" IsEditable="True"
+                                    AutomationProperties.Name="{common:DnsText TbDomesticDNS}" AutomationProperties.HelpText="{common:DnsText TbDomesticDNSTips}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbRemoteDNS}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbRemoteDNSTips}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbRemoteDNS" Classes="dnsValue" IsEditable="True"
+                                    AutomationProperties.Name="{common:DnsText TbRemoteDNS}" AutomationProperties.HelpText="{common:DnsText TbRemoteDNSTips}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbBootstrapDNS}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbBootstrapDNSTips}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbBootstrapDNS" Classes="dnsValue" IsEditable="True"
+                                    AutomationProperties.Name="{common:DnsText TbBootstrapDNS}" AutomationProperties.HelpText="{common:DnsText TbBootstrapDNSTips}" />
+                            </Grid>
+                            <TextBlock Classes="dnsSection" Text="{common:DnsText DnsAddressSelection}" />
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbDirectResolveStrategy}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbDirectResolveStrategyTips}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbDirectDNSStrategy" Classes="dnsValue dnsStrategy" PlaceholderText="{common:DnsText DefaultValue}"
+                                    AutomationProperties.Name="{common:DnsText TbDirectResolveStrategy}" AutomationProperties.HelpText="{common:DnsText TbDirectResolveStrategyTips}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbRemoteResolveStrategy}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbRemoteResolveStrategyTips}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbRemoteDNSStrategy" Classes="dnsValue dnsStrategy" PlaceholderText="{common:DnsText DefaultValue}"
+                                    AutomationProperties.Name="{common:DnsText TbRemoteResolveStrategy}" AutomationProperties.HelpText="{common:DnsText TbRemoteResolveStrategyTips}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbProxyDialResolveStrategy}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbProxyDialResolveStrategyTip}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbProxyDialDNSStrategy" Classes="dnsValue dnsStrategy" PlaceholderText="{common:DnsText DefaultValue}"
+                                    AutomationProperties.Name="{common:DnsText TbProxyDialResolveStrategy}" AutomationProperties.HelpText="{common:DnsText TbProxyDialResolveStrategyTip}" />
+                            </Grid>
+                            <TextBlock Classes="dnsSection" Text="{common:DnsText DnsLookupTiming}" />
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbParallelQuery}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText ParallelHelp}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togParallelQuery" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbParallelQuery}" AutomationProperties.HelpText="{common:DnsText ParallelHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbServeStale}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText StaleHelp}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togServeStale" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbServeStale}" AutomationProperties.HelpText="{common:DnsText StaleHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbEnableHappyEyeballs}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbEnableHappyEyeballsTip}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togEnableHappyEyeballs" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbEnableHappyEyeballs}" AutomationProperties.HelpText="{common:DnsText TbEnableHappyEyeballsTip}" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{common:DnsText ThAdvancedDNSSettings}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="12,4,14,10">
+                    <StackPanel>
+                        <TextBlock x:Name="txtAdvancedDNSSettingsInvalid" Classes="dnsLabel" Margin="0,0,0,8" Text="{common:DnsText TbCustomDNSEnabledPageInvalid}" />
+                        <StackPanel x:Name="gridAdvancedDNSSettings">
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbSettingsUseSystemHosts}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText SystemHostsHelp}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togUseSystemHosts" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbSettingsUseSystemHosts}" AutomationProperties.HelpText="{common:DnsText SystemHostsHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbAddCommonDNSHosts}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText CommonHostsHelp}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togAddCommonHosts" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbAddCommonDNSHosts}" AutomationProperties.HelpText="{common:DnsText CommonHostsHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbFakeIP}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbFakeIPTips}" />
+                                <Grid Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <ToggleSwitch x:Name="togFakeIP" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{common:DnsText TbFakeIP}" AutomationProperties.HelpText="{common:DnsText TbFakeIPTips}" />
+                                    <ComboBox x:Name="cmbFakeIPRange" Classes="dnsValue" IsEditable="True" Grid.Column="1"
+                                        AutomationProperties.Name="{common:DnsText IPv4Range}" AutomationProperties.HelpText="{common:DnsText TbFakeIPTips}" />
+                                </Grid>
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbFakeIPv6}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbFakeIPv6Tips}" />
+                                <Grid Grid.Column="1" x:Name="gridFakeIPv6" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <ToggleSwitch x:Name="togFakeIPv6" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{common:DnsText TbFakeIPv6}" AutomationProperties.HelpText="{common:DnsText TbFakeIPv6Tips}" />
+                                    <ComboBox x:Name="cmbFakeIPv6Range" Classes="dnsValue" IsEditable="True" Grid.Column="1"
+                                        AutomationProperties.Name="{common:DnsText IPv6Range}" AutomationProperties.HelpText="{common:DnsText TbFakeIPv6Tips}" />
+                                </Grid>
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbBlockSVCBHTTPSQueries}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbBlockSVCBHTTPSQueriesTips}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togBlockBindingQuery" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbBlockSVCBHTTPSQueries}" AutomationProperties.HelpText="{common:DnsText TbBlockSVCBHTTPSQueriesTips}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbBlockAAAAQueries}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbBlockAAAAQueriesTips}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togBlockAAAAQuery" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbBlockAAAAQueries}" AutomationProperties.HelpText="{common:DnsText TbBlockAAAAQueriesTips}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbValidateDirectExpectedIPs}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText TbValidateDirectExpectedIPsDesc}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbDirectExpectedIPs" Classes="dnsValue" IsEditable="True"
+                                    AutomationProperties.Name="{common:DnsText TbValidateDirectExpectedIPs}" AutomationProperties.HelpText="{common:DnsText TbValidateDirectExpectedIPsDesc}" />
+                            </Grid>
+                            <StackPanel Margin="0,8,0,0">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbDNSHostsConfig}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText HostsHelp}" />
+                                <TextBox x:Name="txtHosts" Classes="TextArea" MinHeight="105" Margin="0,6,0,0" AcceptsReturn="True"
+                                    FlowDirection="LeftToRight" TextWrapping="Wrap"
+                                    AutomationProperties.Name="{common:DnsText TbDNSHostsConfig}" AutomationProperties.HelpText="{common:DnsText HostsHelp}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{common:DnsText TbCustomDnsRay}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="12,4,14,10">
+                    <Grid RowDefinitions="Auto,Auto,*,Auto">
+                        <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                            <Button Classes="dnsFieldLabel" Content="{common:DnsText TbCustomDNSEnable}" Click="ShowFieldHelp"
+                                AutomationProperties.HelpText="{common:DnsText CustomEnableHelp}" />
+                            <ToggleSwitch Grid.Column="1" x:Name="togRayCustomDNSEnableCompatible" VerticalAlignment="Center"
+                                AutomationProperties.Name="{common:DnsText TbCustomDNSEnable}" AutomationProperties.HelpText="{common:DnsText CustomEnableHelp}" />
+                        </Grid>
+                        <WrapPanel Grid.Row="1" Margin="0,0,0,4">
+                            <HyperlinkButton Classes="WithIcon" Margin="0,2,10,2" Click="linkDnsObjectDoc_Click" Content="{common:DnsText TbDnsObjectDoc}" />
+                            <Button x:Name="btnImportDefConfig4V2rayCompatible" Margin="0,2"
+                                Content="{common:DnsText TbSettingDnsImportDefConfig}" />
+                        </WrapPanel>
+                        <Grid Grid.Row="2" ColumnDefinitions="*,10,*" MinHeight="200" Margin="0,10,0,4">
+                            <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="5">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText CustomNormal}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText RayEditorsHelp}" />
+                                <Border Grid.Row="1" Classes="dnsEditor">
+                                    <local:JsonEditor x:Name="txtnormalDNSCompatible" FlowDirection="LeftToRight"
+                                        AutomationProperties.Name="{common:DnsText CustomNormal}" AutomationProperties.HelpText="{common:DnsText RayEditorsHelp}" />
+                                </Border>
+                            </Grid>
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+                            <Grid Grid.Column="2" RowDefinitions="Auto,*" RowSpacing="5">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText CustomTun}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText RayEditorsHelp}" />
+                                <Border Grid.Row="1" Classes="dnsEditor">
+                                    <local:JsonEditor x:Name="txttunDNSCompatible" FlowDirection="LeftToRight"
+                                        AutomationProperties.Name="{common:DnsText CustomTun}" AutomationProperties.HelpText="{common:DnsText RayEditorsHelp}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <StackPanel Grid.Row="3">
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbSettingsUseSystemHosts}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText CustomHostsHelp}" />
+                                <ToggleSwitch Grid.Column="1" x:Name="togUseSystemHostsCompatible" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{common:DnsText TbSettingsUseSystemHosts}" AutomationProperties.HelpText="{common:DnsText CustomHostsHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbSettingsDomainStrategy4Freedom}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText CustomFreedomHelp}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbdomainStrategy4FreedomCompatible" Classes="dnsValue dnsStrategy" PlaceholderText="{common:DnsText DefaultValue}"
+                                    AutomationProperties.Name="{common:DnsText TbSettingsDomainStrategy4Freedom}" AutomationProperties.HelpText="{common:DnsText CustomFreedomHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbSettingsDomainDNSAddress}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText RayEndpointHelp}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbdomainDNSAddressCompatible" Classes="dnsValue" IsEditable="True"
+                                    AutomationProperties.Name="{common:DnsText TbSettingsDomainDNSAddress}" AutomationProperties.HelpText="{common:DnsText RayEndpointHelp}" />
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{common:DnsText TbCustomDnsSingbox}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="12,4,14,10">
+                    <Grid RowDefinitions="Auto,Auto,*,Auto">
+                        <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                            <Button Classes="dnsFieldLabel" Content="{common:DnsText TbCustomDNSEnable}" Click="ShowFieldHelp"
+                                AutomationProperties.HelpText="{common:DnsText CustomEnableHelp}" />
+                            <ToggleSwitch Grid.Column="1" x:Name="togSBCustomDNSEnableCompatible" VerticalAlignment="Center"
+                                AutomationProperties.Name="{common:DnsText TbCustomDNSEnable}" AutomationProperties.HelpText="{common:DnsText CustomEnableHelp}" />
+                        </Grid>
+                        <WrapPanel Grid.Row="1" Margin="0,0,0,4">
+                            <HyperlinkButton Classes="WithIcon" Margin="0,2,10,2" Click="linkDnsSingboxObjectDoc_Click" Content="{common:DnsText TbDnsSingboxObjectDoc}" />
+                            <Button x:Name="btnImportDefConfig4SingboxCompatible" Margin="0,2"
+                                Content="{common:DnsText TbSettingDnsImportDefConfig}" />
+                        </WrapPanel>
+                        <Grid Grid.Row="2" ColumnDefinitions="*,10,*" MinHeight="200" Margin="0,10,0,4">
+                            <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="5">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText CustomNormal}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText SingEditorsHelp}" />
+                                <Border Grid.Row="1" Classes="dnsEditor">
+                                    <local:JsonEditor x:Name="txtnormalDNS2Compatible" FlowDirection="LeftToRight"
+                                        AutomationProperties.Name="{common:DnsText CustomNormal}" AutomationProperties.HelpText="{common:DnsText SingEditorsHelp}" />
+                                </Border>
+                            </Grid>
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+                            <Grid Grid.Column="2" RowDefinitions="Auto,*" RowSpacing="5">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText CustomTun}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText SingEditorsHelp}" />
+                                <Border Grid.Row="1" Classes="dnsEditor">
+                                    <local:JsonEditor x:Name="txttunDNS2Compatible" FlowDirection="LeftToRight"
+                                        AutomationProperties.Name="{common:DnsText CustomTun}" AutomationProperties.HelpText="{common:DnsText SingEditorsHelp}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <StackPanel Grid.Row="3">
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbSettingsDomainStrategy4Out}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText CustomOutboundHelp}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbdomainStrategy4OutCompatible" Classes="dnsValue dnsStrategy" PlaceholderText="{common:DnsText DefaultValue}"
+                                    AutomationProperties.Name="{common:DnsText TbSettingsDomainStrategy4Out}" AutomationProperties.HelpText="{common:DnsText CustomOutboundHelp}" />
+                            </Grid>
+                            <Grid Classes="dnsRow" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+                                <Button Classes="dnsFieldLabel" Content="{common:DnsText TbSettingsDomainDNSAddress}" Click="ShowFieldHelp"
+                                    AutomationProperties.HelpText="{common:DnsText SingEndpointHelp}" />
+                                <ComboBox Grid.Column="1" x:Name="cmbdomainDNSAddress2Compatible" Classes="dnsValue" IsEditable="True"
+                                    AutomationProperties.Name="{common:DnsText TbSettingsDomainDNSAddress}" AutomationProperties.HelpText="{common:DnsText SingEndpointHelp}" />
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

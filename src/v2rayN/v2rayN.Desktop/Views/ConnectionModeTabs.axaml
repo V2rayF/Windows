@@ -1,0 +1,59 @@
+<UserControl x:Class="v2rayN.Desktop.Views.ConnectionModeTabs"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:v2rayN.Desktop.Common"
+    xmlns:views="using:v2rayN.Desktop.Views"
+    FlowDirection="LeftToRight" VerticalAlignment="Center">
+    <UserControl.Resources>
+        <ControlTheme x:Key="ModeTab" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="8" Margin="1,3"
+                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                        <views:InkCenteredTextBlock Text="{TemplateBinding Content}" FontSize="13"
+                            FontWeight="Medium" HorizontalAlignment="Center"
+                            Foreground="{x:Static common:ShellPalette.Label}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{x:Static common:ShellPalette.Hover}" />
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+    <StackPanel Orientation="Horizontal" Spacing="12">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="caption" FontSize="13" HorizontalAlignment="Right"
+                Foreground="{x:Static common:ShellPalette.Secondary}" />
+            <TextBlock x:Name="detail" FontSize="12" HorizontalAlignment="Right"
+                Foreground="{x:Static common:ShellPalette.Warning}" IsVisible="False" />
+        </StackPanel>
+        <Border Background="{x:Static common:ShellPalette.Track}" CornerRadius="11"
+            Height="32" Padding="2,0" VerticalAlignment="Center">
+            <Grid ColumnDefinitions="62,62,62" UseLayoutRounding="False">
+                <ToggleButton x:Name="tun" Theme="{StaticResource ModeTab}" Content="TUN" />
+                <ToggleButton x:Name="proxy" Grid.Column="1" Theme="{StaticResource ModeTab}" />
+                <ToggleButton x:Name="off" Grid.Column="2" Theme="{StaticResource ModeTab}" />
+                <Border x:Name="indicator" Grid.ColumnSpan="3" HorizontalAlignment="Left"
+                    Width="60" Height="26" CornerRadius="8" BoxShadow="0 1 3 #26000000"
+                    IsHitTestVisible="False" />
+                <Grid x:Name="ink" Grid.ColumnSpan="3" ColumnDefinitions="62,62,62"
+                    IsHitTestVisible="False" UseLayoutRounding="False">
+                    <Grid.Styles>
+                        <Style Selector="TextBlock">
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter Property="FontSize" Value="13" />
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                        </Style>
+                    </Grid.Styles>
+                    <views:InkCenteredTextBlock Text="TUN" />
+                    <views:InkCenteredTextBlock Grid.Column="1" x:Name="proxyInk" />
+                    <views:InkCenteredTextBlock Grid.Column="2" x:Name="offInk" />
+                </Grid>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

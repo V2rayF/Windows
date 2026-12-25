@@ -1,0 +1,708 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ProfilesView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:v2rayN.Desktop.Common"
+    xmlns:shell="clr-namespace:v2rayN.Desktop.ViewModels"
+    xmlns:views="clr-namespace:v2rayN.Desktop.Views"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:Name="Root"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:DataType="vms:ProfilesViewModel"
+    Design.DataContext="{x:Static dd:DesignData.Profiles}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <conv:LatencyBrushConverter x:Key="LatencyBrushConverter" />
+        <conv:LatencyConverter x:Key="LatencyConverter" />
+        <conv:ActiveProfileConverter x:Key="ActiveProfileConverter" />
+
+        <!-- Keep the whole connector clickable without painting the shell button's hover rectangle. -->
+        <ControlTheme x:Key="RouteConnector" TargetType="Button">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter x:Name="PART_ContentPresenter" Background="Transparent"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                        Content="{TemplateBinding Content}" />
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="LatencyHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+            <Setter Property="HorizontalContentAlignment" Value="Right" />
+        </ControlTheme>
+        <ControlTheme x:Key="CountrySortHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="ToolTip.Tip" Value="{x:Static common:InlineGroupStrings.SortByCountry}" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static common:InlineGroupStrings.SortByCountry}" />
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type DataGridColumnChooser}" TargetType="DataGridColumnChooser">
+            <Setter Property="ItemTemplate">
+                <Setter.Value>
+                    <DataTemplate x:DataType="DataGridColumnChooserItem">
+                        <CheckBox
+                            Margin="0,2"
+                            Content="{Binding Header}"
+                            IsChecked="{Binding IsVisible, Mode=TwoWay}"
+                            IsEnabled="{Binding CanUserHide}" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="4" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Button Classes="shell icon" ToolTip.Tip="{TemplateBinding ToolTip.Tip}">
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedLeft">
+                                    <Border
+                                        MaxWidth="260"
+                                        MaxHeight="360"
+                                        Padding="8">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Flyout>
+                            </Button.Flyout>
+                            <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                        </Button>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="DataGrid#lstProfiles DataGridColumnHeader">
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Height" Value="{DynamicResource ShellColumnHeaderHeight}" />
+        </Style>
+        <Style Selector="ToggleButton.countryGrouping">
+            <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Label}" />
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Track}" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="Padding" Value="10,0" />
+        </Style>
+        <Style Selector="ToggleButton.countryGrouping:checked">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Action}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="ToggleButton#btnCountryFilter">
+            <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Track}" />
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Label}" />
+        </Style>
+        <Style Selector="ToggleButton#btnCountryFilter:checked:not(:disabled)">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Selected}" />
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Accent}" />
+        </Style>
+        <Style Selector="ToggleButton#btnCountryFilter /template/ ContentPresenter#PART_ContentPresenter">
+            <!-- The count straddles the corner. Paint it over the keyboard focus ring. -->
+            <Setter Property="ZIndex" Value="1" />
+        </Style>
+        <Style Selector="ToggleButton.countryFilter">
+            <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Panel}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="ClipToBounds" Value="False" />
+        </Style>
+        <Style Selector="ToggleButton.countryFilter /template/ Border#surface">
+            <Setter Property="BoxShadow" Value="0 1 3 #18000000" />
+        </Style>
+        <Style Selector="ToggleButton.countryFilter:checked">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Selected}" />
+            <Setter Property="BorderBrush" Value="{x:Static common:ShellPalette.Accent}" />
+        </Style>
+        <Style Selector="ToggleButton.countryFilter:checked TextBlock.countryCode">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Accent}" />
+        </Style>
+        <Style Selector="Button.countryArrow">
+            <Setter Property="Theme" Value="{StaticResource DesktopButton}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+        <Style Selector="DataGridRow.countryHeader:not(:selected):not(:pointerover) /template/ DataGridCellsPresenter">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Hover}" />
+        </Style>
+        <Style Selector="StackPanel.allCountriesSelected Border.countrySelection">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Selected}" />
+        </Style>
+        <Style Selector="Grid.groupGutter">
+            <Setter Property="MinWidth" Value="16" />
+        </Style>
+        <Style Selector="Button.rowPin">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="Button.rowPin PathIcon">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Accent}" />
+        </Style>
+        <Style Selector="DataGridRow:pointerover Button.rowPin">
+            <Setter Property="Opacity" Value="0.72" />
+        </Style>
+        <Style Selector="Button.rowPin.groupPin">
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="ToolTip.Tip" Value="{x:Static common:InlineGroupStrings.PinGroup}" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static common:InlineGroupStrings.PinGroup}" />
+        </Style>
+        <Style Selector="DataGridRow.groupHeader:not(.countryHeader) Button.groupPin">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="DataGridRow.groupHeader Button.proxyPin, DataGridRow.groupHeader TextBlock.proxyDetail">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <!-- An open group has no result of its own; a collapsed one shows its representative's. -->
+        <Style Selector="DataGridRow.groupHeader:not(.collapsedGroup) TextBlock.latency">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Button.rowPin.proxyPin">
+            <Setter Property="ToolTip.Tip" Value="{x:Static common:InlineGroupStrings.PinProxy}" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static common:InlineGroupStrings.PinProxy}" />
+        </Style>
+        <Style Selector="DataGridRow.groupPinned Button.groupPin">
+            <Setter Property="ToolTip.Tip" Value="{x:Static common:InlineGroupStrings.UnpinGroup}" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static common:InlineGroupStrings.UnpinGroup}" />
+        </Style>
+        <Style Selector="DataGridRow.proxyPinned Button.proxyPin">
+            <Setter Property="ToolTip.Tip" Value="{x:Static common:InlineGroupStrings.UnpinProxy}" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static common:InlineGroupStrings.UnpinProxy}" />
+        </Style>
+        <Style Selector="DataGridRow.groupPinned Button.groupPin, DataGridRow.proxyPinned Button.proxyPin, Button.rowPin:focus-visible">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="Border.groupConnection">
+            <Setter Property="Background" Value="{x:Static common:ShellPalette.Fill}" />
+            <Setter Property="BorderBrush" Value="{x:Static common:ShellPalette.Secondary}" />
+        </Style>
+        <Style Selector="TextBlock.groupConnectionLabel">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Text}" />
+        </Style>
+        <Style Selector="DataGrid.countryGroups Grid.groupGutter">
+            <Setter Property="MinWidth" Value="24" />
+        </Style>
+        <!-- The header template already supplies 12 units of leading padding. -->
+        <Style Selector="TextBlock.proxyNameHeader">
+            <Setter Property="Margin" Value="4,0,0,0" />
+        </Style>
+        <Style Selector="DataGrid.countryGroups TextBlock.proxyNameHeader">
+            <Setter Property="Margin" Value="12,0,0,0" />
+        </Style>
+        <Style Selector="DataGrid.countryGroups DataGridRow:not(.countryHeader) Border.countryBadge">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="DataGridColumnHeader:pointerover TextBlock.countryDirection">
+            <Setter Property="Text" Value="↕" />
+        </Style>
+        <Style Selector="DataGrid.countryAsc TextBlock.countryDirection, DataGrid.countryDesc TextBlock.countryDirection">
+            <Setter Property="Foreground" Value="{x:Static common:ShellPalette.Accent}" />
+        </Style>
+        <Style Selector="DataGrid.countryAsc TextBlock.countryDirection">
+            <Setter Property="Text" Value="↑" />
+        </Style>
+        <Style Selector="DataGrid.countryDesc TextBlock.countryDirection">
+            <Setter Property="Text" Value="↓" />
+        </Style>
+    </UserControl.Styles>
+    <Grid>
+        <DockPanel>
+            <Grid x:Name="routeBar" DockPanel.Dock="Top" Background="{x:Static common:ShellPalette.Toolbar}" ColumnDefinitions="*,Auto,Auto" MinHeight="76">
+                <ScrollViewer x:Name="routeScroll" Margin="8,0" VerticalScrollBarVisibility="Disabled"
+                    HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Center">
+                    <StackPanel x:Name="routeLine" HorizontalAlignment="Center" Orientation="Horizontal" VerticalAlignment="Center" Height="68" />
+                </ScrollViewer>
+                <Button x:Name="routeHealth" Grid.Column="1" Classes="shell routeCard" IsVisible="False"
+                    Width="106" Height="48" Padding="0" Margin="0,0,8,0" CornerRadius="12" VerticalAlignment="Center"
+                    Background="{x:Static common:ShellPalette.Raised}" Click="RetestChain" />
+                <StackPanel x:Name="routeTools" Grid.Column="2" Margin="4,0,8,0" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" IsVisible="False" />
+            </Grid>
+            <Border x:Name="serverBar" DockPanel.Dock="Top" MinHeight="48" Padding="12,5"
+                Background="{x:Static common:ShellPalette.Canvas}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <TextBlock x:Name="txtServerHeading" FontSize="{DynamicResource ShellHeadingFontSize}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{x:Static common:ShellPalette.Text}" />
+                    <views:SubscriptionTabs x:Name="lstGroup" Grid.Column="1" ItemsSource="{Binding SubItems}" />
+                    <WrapPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" ItemSpacing="8" LineSpacing="4">
+                        <Grid x:Name="searchSlot" Width="32" ClipToBounds="True">
+                            <Button x:Name="btnSearch" Classes="shell icon search serverAction" Click="OpenSearch_Click"
+                                HorizontalAlignment="Left"
+                                ToolTip.Tip="{x:Static common:ShellStrings.SearchServers}" AutomationProperties.Name="{x:Static common:ShellStrings.SearchServers}">
+                                <Grid Width="24" Height="24">
+                                    <Path Width="14" Height="14" Stretch="Uniform" Stroke="{Binding Foreground, ElementName=btnSearch}"
+                                        StrokeThickness="1.5" Data="M6,1 A5,5 0 1 0 6,11 A5,5 0 1 0 6,1 M10,10 L14,14" />
+                                    <Ellipse x:Name="searchIndicator" Width="6" Height="6" IsVisible="False"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Fill="{x:Static common:ShellPalette.Action}" />
+                                </Grid>
+                            </Button>
+                            <TextBox x:Name="txtServerFilter" MinWidth="0" Classes="shell serverAction" IsVisible="False" LostFocus="ServerFilter_LostFocus"
+                                VerticalContentAlignment="Center" PlaceholderText="{x:Static common:ShellStrings.SearchServers}"
+                                AutomationProperties.Name="{x:Static common:ShellStrings.SearchServers}" />
+                        </Grid>
+                        <ToggleButton x:Name="btnGroupByCountry" Classes="countryGrouping" VerticalAlignment="Center"
+                            ToolTip.Tip="{x:Static common:InlineGroupStrings.GroupByCountry}"
+                            AutomationProperties.Name="{x:Static common:InlineGroupStrings.GroupByCountry}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Width="18" Height="18" StrokeThickness="1.4" StrokeLineCap="Round"
+                                    Stroke="{Binding Foreground, ElementName=btnGroupByCountry}"
+                                    Data="M9,1.5 A7.5,7.5 0 1 1 9,16.5 A7.5,7.5 0 1 1 9,1.5 M1.5,9 H16.5 M9,1.5 C4.5,6 4.5,12 9,16.5 M9,1.5 C13.5,6 13.5,12 9,16.5" />
+                                <Border x:Name="countryLabelSlot" ClipToBounds="True" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Static common:InlineGroupStrings.Country}" Margin="6,0,0,0" />
+                                </Border>
+                            </StackPanel>
+                        </ToggleButton>
+                        <!-- Keep this on the fixed side of Search and Country. The count overlays the same hit target. -->
+                        <ToggleButton x:Name="btnCountryFilter" Width="36" Height="32" Padding="0" CornerRadius="11"
+                            VerticalAlignment="Center" IsChecked="True" IsEnabled="False" ClipToBounds="False">
+                            <Grid Width="36" Height="32" IsHitTestVisible="False">
+                                <Path Width="16" Height="16" StrokeThickness="1.5" StrokeJoin="Round"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Stroke="{Binding Foreground, ElementName=btnCountryFilter}"
+                                    Data="M1,2 H15 L10,8 V13 L6,15 V8 Z" />
+                                <Border x:Name="countryFilterBadge" IsVisible="False" HorizontalAlignment="Right"
+                                    VerticalAlignment="Top" Margin="0,-3,-4,0" MinWidth="15" Height="15"
+                                    Padding="3,0" CornerRadius="8" Background="{x:Static common:ShellPalette.Action}">
+                                    <TextBlock x:Name="countryFilterCount" FontSize="10" FontWeight="SemiBold"
+                                        Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ToggleButton>
+                        <Border Background="{x:Static common:ShellPalette.Track}" CornerRadius="11" Padding="3" VerticalAlignment="Center">
+                            <StackPanel x:Name="viewModes" Orientation="Horizontal" Spacing="2" />
+                        </Border>
+                        <Button x:Name="btnTestLatency" Classes="shell primary serverAction" ToolTip.Tip="{x:Static resx:ResUI.menuFastRealPing}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Path Width="16" Height="16" Stretch="Uniform" Stroke="{Binding Foreground, ElementName=btnTestLatency}" StrokeThickness="1.55" StrokeLineCap="Round" StrokeJoin="Round" Data="M0,8 L4,8 L7,1 L11,15 L14,8 L18,8" />
+                                <TextBlock Text="{x:Static common:ShellStrings.TestLatency}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnAddServer" Classes="shell icon serverAction" Click="AddServer_Click"
+                            ToolTip.Tip="{x:Static common:ShellStrings.AddServer}" AutomationProperties.Name="{x:Static common:ShellStrings.AddServer}">
+                            <PathIcon Data="{StaticResource SemiIconPlus}" />
+                        </Button>
+                        <Button x:Name="btnServerActions" Classes="shell icon serverAction" ToolTip.Tip="{x:Static common:ShellStrings.MoreActions}" AutomationProperties.Name="{x:Static common:ShellStrings.MoreActions}">
+                            <PathIcon Data="{StaticResource SemiIconMore}" />
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedRight">
+                                    <StackPanel Classes="actionList" Spacing="2" MinWidth="240">
+                                        <Button x:Name="btnInlineGroups" Content="{x:Static common:InlineGroupStrings.Manage}" Click="ManageInlineGroups_Click" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="btnRoutes" HorizontalAlignment="Stretch" />
+                                        <Separator />
+                                        <Button x:Name="btnEditSub" Content="{x:Static resx:ResUI.menuSubEdit}" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="btnAddSub" Content="{x:Static resx:ResUI.menuSubAdd}" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="menuSubDelete" Classes="destructive" Content="{x:Static resx:ResUI.menuSubDelete}" HorizontalAlignment="Stretch" />
+                                        <Separator />
+                                        <Button x:Name="btnFastRealPing" Content="{x:Static resx:ResUI.menuFastRealPing}" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="menuMixedTestServer" Content="{x:Static resx:ResUI.menuMixedTestServer}" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="menuRemoveDuplicateServer" Content="{x:Static resx:ResUI.menuRemoveDuplicateServer}" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="menuRemoveInvalidServerResult" Content="{x:Static resx:ResUI.menuRemoveInvalidServerResult}" HorizontalAlignment="Stretch" />
+                                        <Button x:Name="btnAutofitColumnWidth" Content="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}" HorizontalAlignment="Stretch" />
+                                        <Separator />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{x:Static resx:ResUI.menuColumns}" VerticalAlignment="Center" />
+                                            <DataGridColumnChooser x:Name="columnChooser" ToolTip.Tip="{x:Static resx:ResUI.menuColumns}">
+                                                <DataGridColumnChooser.Header><PathIcon Data="{StaticResource SemiIconSetting}" /></DataGridColumnChooser.Header>
+                                            </DataGridColumnChooser>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+            <!-- Only the country choices scroll. All remains accessible at either end. -->
+            <Grid x:Name="countryBar" DockPanel.Dock="Top" ColumnDefinitions="Auto,*" RowDefinitions="36" Margin="12,0"
+                IsVisible="False" AutomationProperties.Name="{x:Static common:InlineGroupStrings.FilterByCountry}">
+                <ToggleButton x:Name="allCountries" Classes="countryFilter" VerticalAlignment="Top" Margin="0,2,2,0"
+                    Click="CountryFilter_Click" ToolTip.Tip="{x:Static common:InlineGroupStrings.AllCountries}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Classes="countryCode" Text="{x:Static common:InlineGroupStrings.All}" FontSize="12"
+                            FontWeight="Medium" VerticalAlignment="Center" />
+                        <TextBlock x:Name="allCountryCount" FontSize="12" Foreground="{x:Static common:ShellPalette.Secondary}"
+                            VerticalAlignment="Center" />
+                    </StackPanel>
+                </ToggleButton>
+                <Grid x:Name="countryRail" Grid.Column="1" ColumnDefinitions="Auto,*,Auto" Height="36">
+                    <Button x:Name="previousCountries" Classes="countryArrow" IsVisible="False">
+                        <Path Data="M6,1 L1,6 L6,11" Stroke="{x:Static common:ShellPalette.Label}"
+                            StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+                    </Button>
+                    <ScrollViewer x:Name="countryScroll" Grid.Column="1" HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Disabled" BringIntoViewOnFocusChange="False">
+                        <StackPanel x:Name="countryOptions" Orientation="Horizontal" Margin="4,2,4,4" Spacing="6" />
+                    </ScrollViewer>
+                    <Border x:Name="previousCountryFade" Grid.Column="1" Width="32" HorizontalAlignment="Left"
+                        Background="{x:Static common:ShellPalette.Canvas}" Opacity="0" IsHitTestVisible="False">
+                        <Border.OpacityMask>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Offset="0" Color="Black" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.OpacityMask>
+                    </Border>
+                    <Border x:Name="nextCountryFade" Grid.Column="1" Width="32" HorizontalAlignment="Right"
+                        Background="{x:Static common:ShellPalette.Canvas}" Opacity="0" IsHitTestVisible="False">
+                        <Border.OpacityMask>
+                            <LinearGradientBrush StartPoint="100%,0%" EndPoint="0%,0%">
+                                <GradientStop Offset="0" Color="Black" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.OpacityMask>
+                    </Border>
+                    <Button x:Name="nextCountries" Grid.Column="2" Classes="countryArrow" IsVisible="False">
+                        <Path Data="M1,1 L6,6 L1,11" Stroke="{x:Static common:ShellPalette.Label}"
+                            StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+                    </Button>
+                </Grid>
+            </Grid>
+            <Grid>
+            <ScrollViewer x:Name="tileScroll" IsVisible="False" Margin="1,0,0,1" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="tileRows" Margin="0,0,3,0" />
+            </ScrollViewer>
+            <ContentControl x:Name="serverTable" Theme="{StaticResource ServerTable}" Margin="4,0,4,4"
+                IsVisible="{Binding IsVisible, ElementName=lstProfiles}">
+            <DataGrid
+                x:Name="lstProfiles"
+                AutoGenerateColumns="False"
+                Classes="compact"
+                ColumnHeaderHeight="{DynamicResource ShellColumnHeaderHeight}"
+                CanUserAddRows="False"
+                CanUserDeleteRows="False"
+                CanUserHideColumns="True"
+                CanUserReorderColumns="True"
+                FrozenColumnCountRight="1"
+                CanUserResizeColumns="True"
+                Classes.InsetContent="True"
+                HorizontalScrollBarVisibility="Auto"
+                GridLinesVisibility="Horizontal"
+                HeadersVisibility="Column"
+                IsReadOnly="True"
+                ItemsSource="{Binding InlineVisibleRows, ElementName=Root}"
+                ShowRowNumbers="False">
+                <DataGrid.KeyBindings>
+                    <KeyBinding Command="{Binding Export2ShareUrlCmd}" Gesture="Ctrl+C" />
+                </DataGrid.KeyBindings>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <ContextMenu.Styles>
+                            <Style Selector="MenuItem /template/ TextBlock#PART_InputGestureText">
+                                <Setter Property="Opacity" Value="0.5" />
+                                <Setter Property="FontSize" Value="{DynamicResource ShellMenuShortcutSize}" />
+                            </Style>
+                        </ContextMenu.Styles>
+                        <MenuItem x:Name="menuQuickActions" Padding="0" Focusable="True" KeyDown="QuickActions_KeyDown">
+                            <MenuItem.Template>
+                                <ControlTemplate>
+                                    <ContentPresenter Content="{TemplateBinding Header}" />
+                                </ControlTemplate>
+                            </MenuItem.Template>
+                            <MenuItem.Header>
+                                <UniformGrid Rows="1" Columns="3" Margin="4,0,4,3">
+                                    <Button x:Name="menuSetDefaultServer" Theme="{DynamicResource ShellMenuAction}" Background="Transparent" MinWidth="64"
+                                        Padding="5,5" Click="QuickAction_Click" AutomationProperties.Name="{x:Static common:ShellStrings.MenuConnect}">
+                                        <ToolTip.Tip>
+                                            <TextBlock Text="Enter" Opacity="0.5" FontSize="{DynamicResource ShellMenuShortcutSize}" />
+                                        </ToolTip.Tip>
+                                        <StackPanel Spacing="6.5">
+                                            <Path Width="14" Height="14" HorizontalAlignment="Center" Stretch="Uniform" StrokeThickness="1.5"
+                                                Stroke="{Binding Foreground, ElementName=menuSetDefaultServer}" Data="M3,2 L13,8 3,14 Z" />
+                                            <TextBlock Classes="menuActionCaption" Text="{x:Static common:ShellStrings.MenuConnect}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="menuEditServer" Theme="{DynamicResource ShellMenuAction}" Background="Transparent" MinWidth="64"
+                                        Padding="5,5" Click="QuickAction_Click" AutomationProperties.Name="{x:Static common:ShellStrings.MenuEdit}">
+                                        <ToolTip.Tip>
+                                            <TextBlock Text="Ctrl+D" Opacity="0.5" FontSize="{DynamicResource ShellMenuShortcutSize}" />
+                                        </ToolTip.Tip>
+                                        <StackPanel Spacing="6.5">
+                                            <Path Width="14" Height="14" HorizontalAlignment="Center" Stretch="Uniform" StrokeThickness="1.5"
+                                                Stroke="{Binding Foreground, ElementName=menuEditServer}" Data="M2,11 L10,3 13,6 5,14 2,14 Z M9,4 L12,7" />
+                                            <TextBlock Classes="menuActionCaption" Text="{x:Static common:ShellStrings.MenuEdit}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="menuExport2ShareUrl" Theme="{DynamicResource ShellMenuAction}" Background="Transparent" MinWidth="64"
+                                        Padding="5,5" Click="QuickAction_Click" AutomationProperties.Name="{x:Static common:ShellStrings.CopyLink}">
+                                        <ToolTip.Tip>
+                                            <TextBlock Text="Ctrl+C" Opacity="0.5" FontSize="{DynamicResource ShellMenuShortcutSize}" />
+                                        </ToolTip.Tip>
+                                        <StackPanel Spacing="6.5">
+                                            <Path Width="14" Height="14" HorizontalAlignment="Center" Stretch="Uniform" StrokeThickness="1.5"
+                                                Stroke="{Binding Foreground, ElementName=menuExport2ShareUrl}" Data="M6,10 L10,6 M5.8,7.2 L4,9 A2.5,2.5 0 0 0 7.5,12.5 L9.5,10.5 M6.5,5.5 L8.5,3.5 A2.5,2.5 0 0 1 12,7 L10.3,8.7" />
+                                            <TextBlock Classes="menuActionCaption" Text="{x:Static common:ShellStrings.CopyLink}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </UniformGrid>
+                            </MenuItem.Header>
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem x:Name="menuConnectVia" Header="{x:Static common:ShellStrings.ConnectVia}" Click="ConnectVia_Click" />
+                        <MenuItem x:Name="menuOrganize" Header="{x:Static common:ShellStrings.Organize}">
+                            <MenuItem Header="{x:Static resx:ResUI.menuGenGroupServer}">
+                                <MenuItem x:Name="menuGenGroupAllServer" Header="{x:Static resx:ResUI.menuAllServers}" />
+                                <MenuItem x:Name="menuGenGroupRegionServer" Header="{x:Static resx:ResUI.menuGenRegionGroup}" />
+                            </MenuItem>
+                            <MenuItem x:Name="menuCopyServer" Header="{x:Static resx:ResUI.menuCopyServer}" />
+                            <MenuItem
+                                x:Name="menuMoveToGroup"
+                                Header="{x:Static common:ShellStrings.MoveToSubscription}"
+                                ItemsSource="{Binding DataContext.SubItems, ElementName=Root}">
+                                <MenuItem.ItemTemplate>
+                                    <DataTemplate>
+                                        <MenuItem
+                                            Command="{Binding DataContext.MoveToGroupCmd, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Header="{Binding Remarks}" />
+                                    </DataTemplate>
+                                </MenuItem.ItemTemplate>
+                            </MenuItem>
+                            <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
+                                <MenuItem
+                                    x:Name="menuMoveTop"
+                                    Header="{x:Static resx:ResUI.menuMoveTop}"
+                                    InputGesture="T" />
+                                <MenuItem
+                                    x:Name="menuMoveUp"
+                                    Header="{x:Static resx:ResUI.menuMoveUp}"
+                                    InputGesture="U" />
+                                <MenuItem
+                                    x:Name="menuMoveDown"
+                                    Header="{x:Static resx:ResUI.menuMoveDown}"
+                                    InputGesture="D" />
+                                <MenuItem
+                                    x:Name="menuMoveBottom"
+                                    Header="{x:Static resx:ResUI.menuMoveBottom}"
+                                    InputGesture="B" />
+                            </MenuItem>
+                            <MenuItem
+                                x:Name="menuSelectAll"
+                                Header="{x:Static resx:ResUI.menuSelectAll}"
+                                InputGesture="Ctrl+A" />
+                        </MenuItem>
+                        <MenuItem Header="{x:Static common:ShellStrings.ShareExport}">
+                            <MenuItem
+                                x:Name="menuShareServer"
+                                Header="{x:Static resx:ResUI.menuShareServer}"
+                                InputGesture="Ctrl+F" />
+                            <MenuItem x:Name="menuExport2ClientConfig" Header="{x:Static resx:ResUI.menuExport2ClientConfig}" />
+                            <MenuItem x:Name="menuExport2ClientConfigClipboard" Header="{x:Static resx:ResUI.menuExport2ClientConfigClipboard}" />
+                            <MenuItem x:Name="menuExport2ShareUrlBase64" Header="{x:Static resx:ResUI.menuExport2ShareUrlBase64}" />
+                            <MenuItem x:Name="menuExport2InnerUri" Header="{x:Static resx:ResUI.menuExport2InnerUri}" />
+                        </MenuItem>
+                        <MenuItem x:Name="menuTests" Header="{x:Static common:ShellStrings.Tests}">
+                            <MenuItem x:Name="menuTcpingServer" Header="{x:Static resx:ResUI.menuTcpingServer}" InputGesture="Ctrl+O" />
+                            <MenuItem x:Name="menuRealPingServer" Header="{x:Static resx:ResUI.menuRealPingServer}" InputGesture="Ctrl+R" />
+                            <MenuItem x:Name="menuSpeedServer" Header="{x:Static resx:ResUI.menuSpeedServer}" InputGesture="Ctrl+T" />
+                            <MenuItem x:Name="menuUdpTestServer" Header="{x:Static resx:ResUI.menuUdpTestServer}" />
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem
+                            Classes="deleteProxy" x:Name="menuRemoveServer"
+                            Header="{x:Static common:ShellStrings.DeleteProxy}"
+                            InputGesture="Back" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="44" CanUserResize="False" CanUserHide="False" HeaderTheme="{StaticResource CountrySortHeader}"
+                        Header="{x:Static common:InlineGroupStrings.Country}" SortMemberPath="IpInfo" Tag="Country">
+                        <DataGridTemplateColumn.HeaderTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Classes="countryDirection" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.HeaderTemplate>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Classes="countryBadge" HorizontalAlignment="Center">
+                                    <views:ProxyCountry />
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn IsVisible="False"
+                        Width="80"
+                        SortMemberPath="ConfigType"
+                        Header="{x:Static resx:ResUI.LvServiceType}"
+                        IsReadOnly="True"
+                        Tag="ConfigType">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBlock Classes="proxyDetail" Margin="12,0" VerticalAlignment="Center" Text="{Binding ConfigType}" /></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Width="*" MinWidth="160" CanUserHide="False"
+                        Header="{x:Static common:ShellStrings.Name}" SortMemberPath="Remarks" Tag="Remarks">
+                        <DataGridTemplateColumn.HeaderTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Classes="proxyNameHeader" Text="{Binding}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.HeaderTemplate>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <views:InlineGroupNameCell />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn IsVisible="False"
+                        Width="120"
+                        Binding="{Binding Address}"
+                        Header="{x:Static resx:ResUI.LvAddress}"
+                        IsReadOnly="True"
+                        Tag="Address" />
+                    <DataGridTemplateColumn IsVisible="False"
+                        Width="60"
+                        SortMemberPath="Port"
+                        Header="{x:Static resx:ResUI.LvPort}"
+                        IsReadOnly="True"
+                        Tag="Port">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBlock Classes="proxyDetail" Margin="12,0" VerticalAlignment="Center" Text="{Binding Port}" /></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding Network}"
+                        Header="{x:Static resx:ResUI.LvTransportProtocol}"
+                        IsReadOnly="True"
+                        Tag="Network" />
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding StreamSecurity}"
+                        Header="{x:Static resx:ResUI.LvTLS}"
+                        IsReadOnly="True"
+                        Tag="StreamSecurity" />
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding SubRemarks}"
+                        Header="{x:Static resx:ResUI.LvSubscription}"
+                        IsReadOnly="True"
+                        Tag="SubRemarks" />
+                    <DataGridTemplateColumn
+                        Width="100"
+                        MinWidth="88"
+                        Header="{x:Static common:ShellStrings.Latency}"
+                        HeaderTheme="{StaticResource LatencyHeader}"
+                        SortMemberPath="Delay"
+                        Tag="DelayVal">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    Classes="latency"
+                                    Margin="12,0"
+                                    HorizontalAlignment="Right"
+                                    TextAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Foreground="{Binding DelayVal, Converter={StaticResource LatencyBrushConverter}}"
+                                    Text="{Binding DelayVal, Converter={StaticResource LatencyConverter}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding SpeedVal}"
+                        Header="{x:Static resx:ResUI.LvTestSpeed}"
+                        IsReadOnly="True"
+                        Tag="SpeedVal" />
+
+                    <DataGridTemplateColumn
+                        IsVisible="False"
+                        Header="{x:Static resx:ResUI.LvTestIpInfo}"
+                        SortMemberPath="IpInfo"
+                        Tag="IpInfo">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    Margin="{StaticResource MarginLr8}"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Path=IpInfo, Mode=OneWay}">
+                                    <TextBlock.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem
+                                                Click="CopyIpInfo_Click"
+                                                CommandParameter="{Binding IpInfo}"
+                                                Header="{x:Static resx:ResUI.menuEditCopy}" />
+                                        </ContextMenu>
+                                    </TextBlock.ContextMenu>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding TodayUp}"
+                        Header="{x:Static resx:ResUI.LvTodayUploadDataAmount}"
+                        IsReadOnly="True"
+                        Tag="TodayUp" />
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding TodayDown}"
+                        Header="{x:Static resx:ResUI.LvTodayDownloadDataAmount}"
+                        IsReadOnly="True"
+                        Tag="TodayDown" />
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding TotalUp}"
+                        Header="{x:Static resx:ResUI.LvTotalUploadDataAmount}"
+                        IsReadOnly="True"
+                        Tag="TotalUp" />
+                    <DataGridTextColumn IsVisible="False"
+                        Width="100"
+                        Binding="{Binding TotalDown}"
+                        Header="{x:Static resx:ResUI.LvTotalDownloadDataAmount}"
+                        IsReadOnly="True"
+                        Tag="TotalDown" />
+                    <DataGridTemplateColumn Width="32" CanUserHide="False" CanUserReorder="False"
+                        CanUserResize="False" CanUserSort="False" IsReadOnly="True" Header="{x:Static common:InlineGroupStrings.Pins}">
+                        <DataGridTemplateColumn.HeaderTemplate>
+                            <DataTemplate><Border /></DataTemplate>
+                        </DataGridTemplateColumn.HeaderTemplate>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0">
+                                    <Button Classes="rowPin groupPin" Click="Pin_Click">
+                                        <PathIcon Width="17" Height="16" Data="M2,4 H9 L11,6 H21 V9 H19 V8 H10 L8,6 H4 V18 H11 V20 H2 Z M13,10 H21 V12 H20 V15 L22,17 V18 H18 V22 L17,24 L16,22 V18 H12 V17 L14,15 V12 H13 Z" />
+                                    </Button>
+                                    <Button Classes="rowPin proxyPin" Click="Pin_Click">
+                                        <PathIcon Width="14" Height="15" Data="M6,2 H18 V4 H16 V10 L19,13 V15 H13 V21 L12,23 L11,21 V15 H5 V13 L8,10 V4 H6 Z" />
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            </ContentControl>
+            <TextBlock x:Name="txtEmptyState" Margin="30" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Classes="muted" TextWrapping="Wrap" IsHitTestVisible="False" IsVisible="False" />
+            </Grid>
+        </DockPanel>
+        <Canvas x:Name="routeOverlay" IsHitTestVisible="False" ClipToBounds="True" />
+    </Grid>
+</UserControl>

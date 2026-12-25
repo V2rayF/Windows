@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="StartAsAdministrator" xml:space="preserve"><value>Always run as administrator</value></data>
+  <data name="AdministratorHint" xml:space="preserve"><value>Applies next launch. Optional when the network service is installed.</value></data>
+  <data name="KillSwitch" xml:space="preserve"><value>Kill Switch</value></data>
+  <data name="KillHint" xml:space="preserve"><value>Block traffic if the core, tunnel or app stops unexpectedly. Stop or Exit releases the block.</value></data>
+  <data name="ServiceTitle" xml:space="preserve"><value>V2rayF Network Service</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>Another session controls the network. Stop the connection in that session first.</value></data>
+  <data name="ServiceManaged" xml:space="preserve"><value>Installed for all users</value></data>
+  <data name="ServiceSetup" xml:space="preserve"><value>Run V2rayF Setup and enable the network service under Install for all users.</value></data>
+  <data name="ServiceInstalled" xml:space="preserve"><value>Installed</value></data>
+  <data name="ServiceMissing" xml:space="preserve"><value>Not installed</value></data>
+  <data name="RemoveService" xml:space="preserve"><value>Remove service</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>Remove the V2rayF network service from Windows? TUN will require administrator access again.</value></data>
+  <data name="StopFirst" xml:space="preserve"><value>Turn off Kill Switch, save and stop the connection before removing the service.</value></data>
+  <data name="InstallTun" xml:space="preserve"><value>Install the optional V2rayF network service and enable TUN? Windows will ask for permission. The service starts with Windows and lets you use TUN and Kill Switch without restarting V2rayF. Your connection will pause briefly.</value></data>
+  <data name="InstallKill" xml:space="preserve"><value>Install the optional V2rayF network service and enable Kill Switch? Windows will ask for permission. The service starts with Windows and blocks traffic if the app, tunnel or core stops unexpectedly. Reconnect or select Stop to unblock.</value></data>
+  <data name="InstallEnable" xml:space="preserve"><value>Install and enable</value></data>
+  <data name="UseAdminOnce" xml:space="preserve"><value>Restart as admin this time</value></data>
+  <data name="WithoutService" xml:space="preserve"><value>Use without installing</value></data>
+  <data name="ServiceUnavailable" xml:space="preserve"><value>Network service unavailable. Check the service and reopen V2rayF.</value></data>
+  <data name="BundleMismatch" xml:space="preserve"><value>Installation cancelled. Restore the bundled sing-box files and try again.</value></data>
+  <data name="CrashBlocked" xml:space="preserve"><value>Network blocked. Reconnect or select Stop to release it.</value></data>
+  <data name="RestartForTun" xml:space="preserve"><value>TUN needs administrator access. Restart V2rayF as administrator and enable TUN for this session? Your connection will pause briefly. Windows will ask for permission.</value></data>
+  <data name="RestartAndEnable" xml:space="preserve"><value>Restart and enable TUN</value></data>
+  <data name="RestartFailed" xml:space="preserve"><value>V2rayF could not restart as administrator. Use the same Windows account and try again.</value></data>
+  <data name="StartedInProxy" xml:space="preserve"><value>Started in Proxy mode. Select TUN to install the service or restart as administrator.</value></data>
+  <data name="CoreRunning" xml:space="preserve"><value>Core running</value></data>
+  <data name="CoreStopped" xml:space="preserve"><value>Core stopped</value></data>
+  <data name="Starting" xml:space="preserve"><value>Starting…</value></data>
+  <data name="Stopping" xml:space="preserve"><value>Stopping…</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="CoreStatusTip" xml:space="preserve"><value>Shows the local proxy core process. Internet access is checked separately; click the server name to test it.</value></data>
+  <data name="Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="ActivityLog" xml:space="preserve"><value>Activity log</value></data>
+  <data name="PreviousGroups" xml:space="preserve"><value>Previous groups</value></data>
+  <data name="NextGroups" xml:space="preserve"><value>Next groups</value></data>
+  <data name="SearchServers" xml:space="preserve"><value>Search servers</value></data>
+  <data name="ServerCountOne" xml:space="preserve"><value>{0} Server</value></data>
+  <data name="ServerCountOther" xml:space="preserve"><value>{0} Servers</value></data>
+  <data name="TestLatency" xml:space="preserve"><value>Test latency</value></data>
+  <data name="MenuRename" xml:space="preserve"><value>Rename</value></data>
+  <data name="MenuAddMembers" xml:space="preserve"><value>Add members</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Connect</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Edit</value></data>
+  <data name="CopyLink" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Organize" xml:space="preserve"><value>Organize</value></data>
+  <data name="ShareExport" xml:space="preserve"><value>Share &amp; export</value></data>
+  <data name="MoveToSubscription" xml:space="preserve"><value>Move to subscription</value></data>
+  <data name="DeleteProxy" xml:space="preserve"><value>Delete proxy</value></data>
+  <data name="DeleteProxies" xml:space="preserve"><value>Delete proxies</value></data>
+  <data name="Tests" xml:space="preserve"><value>Tests</value></data>
+  <data name="AddServer" xml:space="preserve"><value>Add server</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Latency" xml:space="preserve"><value>Latency</value></data>
+  <data name="NoServers" xml:space="preserve"><value>No servers yet. Add a server or import from the clipboard.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>No servers match this search or group.</value></data>
+  <data name="NoActiveServer" xml:space="preserve"><value>No active server</value></data>
+  <data name="MoreActions" xml:space="preserve"><value>More actions</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Unchanged" xml:space="preserve"><value>Unchanged</value></data>
+  <data name="Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="DefaultServer" xml:space="preserve"><value>Default</value></data>
+  <data name="ConnectVia" xml:space="preserve"><value>Connect via…</value></data>
+  <data name="SaveAndConnect" xml:space="preserve"><value>Save &amp; connect</value></data>
+  <data name="EntryProxy" xml:space="preserve"><value>1. Entry proxy</value></data>
+  <data name="ExitProxy" xml:space="preserve"><value>2. Exit proxy</value></data>
+  <data name="ChooseEntry" xml:space="preserve"><value>Choose the proxy to connect through</value></data>
+  <data name="SwapProxies" xml:space="preserve"><value>Swap</value></data>
+  <data name="ChainName" xml:space="preserve"><value>Chain name</value></data>
+  <data name="ChainDescription" xml:space="preserve"><value>Create a separate connection through two existing proxies. The entry proxy connects to the exit proxy.</value></data>
+  <data name="ThisDevice" xml:space="preserve"><value>This device</value></data>
+  <data name="Internet" xml:space="preserve"><value>Internet</value></data>
+  <data name="ChainCore" xml:space="preserve"><value>Core: {0}</value></data>
+  <data name="ChainSameMember" xml:space="preserve"><value>Choose two different proxies.</value></data>
+  <data name="ChainOrdinaryOnly" xml:space="preserve"><value>Choose individual server profiles. Use the advanced Proxy Chain editor for groups and custom outbounds.</value></data>
+  <data name="ChainNoCompatibleCore" xml:space="preserve"><value>These proxies cannot share a supported core. Choose another entry proxy.</value></data>
+  <data name="ChainUdpThroughHttp" xml:space="preserve"><value>This exit proxy needs a UDP connection, which an HTTP entry proxy cannot carry. Choose another entry proxy.</value></data>
+  <data name="ChainMembersChanged" xml:space="preserve"><value>A selected proxy was removed or replaced. Close this dialog and choose the proxies again.</value></data>
+  <data name="ChainNeedsTwo" xml:space="preserve"><value>Add another individual server profile before creating a chain.</value></data>
+  <data name="ChainNoEntriesInGroup" xml:space="preserve"><value>No other entry proxies in this group. Choose another group.</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="RouteEntry" xml:space="preserve"><value>Entry</value></data>
+  <data name="RouteExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="RouteChoose" xml:space="preserve"><value>Choose below</value></data>
+  <data name="ChainNameRequired" xml:space="preserve"><value>Enter a chain name in Advanced.</value></data>
+</root>

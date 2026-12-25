@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="TbDomesticDNS" xml:space="preserve"><value>Direct DNS</value></data>
+  <data name="TbDomesticDNSTips" xml:space="preserve"><value>Resolves direct-route domains, including the proxy hostname when the core looks it up. Enter an IP for plain DNS. Separate multiple servers with commas.</value></data>
+  <data name="TbRemoteDNS" xml:space="preserve"><value>Proxied DNS</value></data>
+  <data name="TbRemoteDNSTips" xml:space="preserve"><value>Resolves proxied sites when the client needs an IP. An HTTPS URL such as https://dns.google/dns-query uses DoH. Queries follow the proxy in sing-box and the final route in Xray.</value></data>
+  <data name="TbBootstrapDNS" xml:space="preserve"><value>DNS server lookup (bootstrap)</value></data>
+  <data name="TbBootstrapDNSTips" xml:space="preserve"><value>Finds the IP of a DNS provider such as dns.google before the first query. Enter a resolver IP, or localhost for system DNS.</value></data>
+  <data name="DnsResolvers" xml:space="preserve"><value>DNS servers</value></data>
+  <data name="DnsAddressSelection" xml:space="preserve"><value>IP address selection</value></data>
+  <data name="DnsLookupTiming" xml:space="preserve"><value>Connection options</value></data>
+  <data name="TbDirectResolveStrategy" xml:space="preserve"><value>Direct destinations</value></data>
+  <data name="TbDirectResolveStrategyTips" xml:space="preserve"><value>In Xray, AsIs uses system DNS and UseIP uses the built-in resolver. In sing-box, the IP options set which address family to prefer.</value></data>
+  <data name="TbRemoteResolveStrategy" xml:space="preserve"><value>Proxied destinations (Xray)</value></data>
+  <data name="TbRemoteResolveStrategyTips" xml:space="preserve"><value>AsIs sends the site name to the proxy for lookup. UseIP resolves it on this device first. UseIPv4 or UseIPv6 selects one address family.</value></data>
+  <data name="TbProxyDialResolveStrategy" xml:space="preserve"><value>Proxy server hostname</value></data>
+  <data name="TbProxyDialResolveStrategyTip" xml:space="preserve"><value>Applies to the first connection to a named proxy server. In Xray, AsIs uses system DNS and UseIP uses the built-in resolver. A literal IP skips lookup.</value></data>
+  <data name="TbParallelQuery" xml:space="preserve"><value>Query resolvers in parallel</value></data>
+  <data name="ParallelHelp" xml:space="preserve"><value>Ask matching resolvers at the same time. This can shorten the wait and shares the query with multiple servers.</value></data>
+  <data name="TbServeStale" xml:space="preserve"><value>Reuse expired answers</value></data>
+  <data name="StaleHelp" xml:space="preserve"><value>Use the cached IP while refreshing it. A site that recently moved may still resolve to its old address.</value></data>
+  <data name="TbEnableHappyEyeballs" xml:space="preserve"><value>Race IPv4 and IPv6 (Happy Eyeballs)</value></data>
+  <data name="TbEnableHappyEyeballsTip" xml:space="preserve"><value>When Xray has both address families, it can try the second path while the first is still connecting.</value></data>
+  <data name="TbSettingsUseSystemHosts" xml:space="preserve"><value>Use Windows hosts file</value></data>
+  <data name="SystemHostsHelp" xml:space="preserve"><value>Answer matching names locally using domain-to-IP entries from the Windows hosts file.</value></data>
+  <data name="TbAddCommonDNSHosts" xml:space="preserve"><value>Use built-in DNS provider IPs</value></data>
+  <data name="CommonHostsHelp" xml:space="preserve"><value>Use the app’s saved IPs for providers such as dns.google to skip their initial lookup.</value></data>
+  <data name="TbFakeIP" xml:space="preserve"><value>Synthetic IPv4 (FakeIP)</value></data>
+  <data name="TbFakeIPTips" xml:space="preserve"><value>Assign a temporary IPv4 address to a matching domain so the core can recognize it later. The adjacent range sets the address pool.</value></data>
+  <data name="IPv4Range" xml:space="preserve"><value>Synthetic IPv4 address range</value></data>
+  <data name="TbFakeIPv6" xml:space="preserve"><value>Synthetic IPv6</value></data>
+  <data name="TbFakeIPv6Tips" xml:space="preserve"><value>Assign temporary IPv6 addresses from this range. Requires FakeIP and allowed IPv6 (AAAA) queries.</value></data>
+  <data name="IPv6Range" xml:space="preserve"><value>Synthetic IPv6 address range</value></data>
+  <data name="TbBlockSVCBHTTPSQueries" xml:space="preserve"><value>Suppress SVCB / HTTPS records</value></data>
+  <data name="TbBlockSVCBHTTPSQueriesTips" xml:space="preserve"><value>In sing-box, return empty service-hint records. Apps may lose automatic discovery of features such as HTTP/3. HTTPS connections still work.</value></data>
+  <data name="TbBlockAAAAQueries" xml:space="preserve"><value>Suppress IPv6 lookups (AAAA)</value></data>
+  <data name="TbBlockAAAAQueriesTips" xml:space="preserve"><value>Limit DNS address lookups to IPv4. Synthetic IPv6 addresses are also disabled.</value></data>
+  <data name="TbValidateDirectExpectedIPs" xml:space="preserve"><value>Expected regional IPs</value></data>
+  <data name="TbValidateDirectExpectedIPsDesc" xml:space="preserve"><value>For matching regional routing lists, check direct DNS answers against a region such as geoip:ir. Leave blank to skip.</value></data>
+  <data name="TbDNSHostsConfig" xml:space="preserve"><value>Custom host mappings</value></data>
+  <data name="HostsHelp" xml:space="preserve"><value>Enter one domain per line, followed by its IPs separated by spaces. For example, example.org 192.0.2.10.</value></data>
+  <data name="TbCustomDNSEnabledPageInvalid" xml:space="preserve"><value>Both cores use custom DNS. Turn off custom DNS for a core to use these settings with it.</value></data>
+  <data name="TbCustomDnsRay" xml:space="preserve"><value>Xray custom DNS</value></data>
+  <data name="TbCustomDnsSingbox" xml:space="preserve"><value>sing-box custom DNS</value></data>
+  <data name="TbCustomDNSEnable" xml:space="preserve"><value>Use custom DNS</value></data>
+  <data name="CustomEnableHelp" xml:space="preserve"><value>This core uses the editor for the active mode. Switch off to use Basic and Advanced DNS.</value></data>
+  <data name="CustomNormal" xml:space="preserve"><value>Without TUN (HTTP/SOCKS)</value></data>
+  <data name="CustomTun" xml:space="preserve"><value>With TUN</value></data>
+  <data name="RayEditorsHelp" xml:space="preserve"><value>Enter an Xray DNS object with a servers list, or DNS addresses separated by commas. Confirm saves both editors.</value></data>
+  <data name="SingEditorsHelp" xml:space="preserve"><value>Enter a sing-box DNS object with a servers list and a type for each server. Confirm saves both editors.</value></data>
+  <data name="TbDnsObjectDoc" xml:space="preserve"><value>Xray DNS format</value></data>
+  <data name="TbDnsSingboxObjectDoc" xml:space="preserve"><value>sing-box DNS format</value></data>
+  <data name="TbSettingDnsImportDefConfig" xml:space="preserve"><value>Load defaults into both editors</value></data>
+  <data name="CustomHostsHelp" xml:space="preserve"><value>Add Windows hosts entries to the hosts object in your Xray DNS configuration. Existing entries in that object take priority.</value></data>
+  <data name="TbSettingsDomainStrategy4Freedom" xml:space="preserve"><value>Direct connection IP selection</value></data>
+  <data name="CustomFreedomHelp" xml:space="preserve"><value>For direct connections, AsIs uses the system resolver and UseIP uses Xray DNS.</value></data>
+  <data name="TbSettingsDomainStrategy4Out" xml:space="preserve"><value>Outbound IP preference</value></data>
+  <data name="CustomOutboundHelp" xml:space="preserve"><value>Choose the preferred or required address family for sing-box outbound connections. Leave blank for the core default.</value></data>
+  <data name="TbSettingsDomainDNSAddress" xml:space="preserve"><value>Proxy hostname DNS</value></data>
+  <data name="RayEndpointHelp" xml:space="preserve"><value>Xray uses this resolver when it looks up proxy hostnames internally. Enter a resolver IP or localhost for system DNS.</value></data>
+  <data name="SingEndpointHelp" xml:space="preserve"><value>sing-box uses this for proxy hostnames, default outbound lookups, and Direct mode. Enter a resolver IP or localhost for system DNS.</value></data>
+  <data name="DefaultValue" xml:space="preserve"><value>Core default</value></data>
+  <data name="ThBasicDNSSettings" xml:space="preserve"><value>Basic DNS</value></data>
+  <data name="ThAdvancedDNSSettings" xml:space="preserve"><value>Advanced DNS</value></data>
+</root>

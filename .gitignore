@@ -1,0 +1,24 @@
+# Private data, local tools and release output
+.local/
+.vs/
+bin/
+obj/
+guiConfigs/
+binConfigs/
+guiTemps/
+guiLogs/
+guiBackups/
+Releases/
+V2rayF-Next/
+*.zip
+*.7z
+*.exe
+*.dll
+*.pdb
+*.db
+*.db-*
+*.log
+*.pfx
+*.key
+.env
+.env.*

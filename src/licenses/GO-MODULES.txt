@@ -1,0 +1,1466 @@
+V2rayF | Windows x64 | Dependency index for the three external engines
+
+Module names, versions and h1 digests were read from the exact distributed
+programs. A version used in more than one executable appears once. Distinct
+versions are separate entries. Resolved replacements are shown here. In
+Mihomo the protobuf module is supplied by the MetaCubeX fork.
+The 268 public source archives below matched their respective Go h1 values.
+Download a module from the URL below its name. For its full notices, find
+the indicated N number in GO-NOTICES.txt. Keep both files together.
+For the language runtime, see GO-RUNTIME.txt. Engine sources and native
+components are listed in ENGINE-SOURCES.txt.
+
+001  filippo.io/edwards25519 v1.2.0  [sing-box]
+  h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
+  https://proxy.golang.org/filippo.io/edwards25519/@v/v1.2.0.zip
+  N001  LICENSE
+
+002  github.com/RyuaNerin/go-krypto v1.3.0  [mihomo, sing-box]
+  h1:smavTzSMAx8iuVlGb4pEwl9MD2qicqMzuXR2QWp2/Pg=
+  https://proxy.golang.org/github.com/!ryua!nerin/go-krypto/@v/v1.3.0.zip
+  N002  LICENSE
+
+003  github.com/Yawning/aez v0.0.0-20211027044916-e49e68abd344  [mihomo]
+  h1:cDVUiFo+npB0ZASqnw4q90ylaVAbnYyx0JYqK4YcGok=
+  https://proxy.golang.org/github.com/!yawning/aez/@v/v0.0.0-20211027044916-e49e68abd344.zip
+  N003  LICENSE
+
+004  github.com/ajg/form v1.5.1  [sing-box]
+  h1:t9c7v8JUKu/XxOGBU0yjNpaMloxGEJhUkqFRq0ibGeU=
+  https://proxy.golang.org/github.com/ajg/form/@v/v1.5.1.zip
+  N004  LICENSE
+
+005  github.com/ajg/form v1.7.1  [mihomo]
+  h1:OsnBDzTkrWdrxvEnO68I72ZVGJGNaMwPhoAm0V+llgc=
+  https://proxy.golang.org/github.com/ajg/form/@v/v1.7.1.zip
+  N004  LICENSE
+
+006  github.com/alexbrainman/sspi v0.0.0-20231016080023-1a75b4708caa  [sing-box]
+  h1:LHTHcTQiSGT7VVbI0o4wBRNQIgn917usHWOd6VAffYI=
+  https://proxy.golang.org/github.com/alexbrainman/sspi/@v/v0.0.0-20231016080023-1a75b4708caa.zip
+  N005  LICENSE
+
+007  github.com/anchore/go-lzo v0.1.0  [sing-box]
+  h1:NgAacnzqPeGH49Ky19QKLBZEuFRqtTG9cdaucc3Vncs=
+  https://proxy.golang.org/github.com/anchore/go-lzo/@v/v0.1.0.zip
+  N006  LICENSE
+
+008  github.com/andybalholm/brotli v1.1.0  [sing-box]
+  h1:eLKJA0d02Lf0mVpIDgYnqXcUn0GqVmEFny3VuID1U3M=
+  https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.1.0.zip
+  N007  LICENSE
+
+009  github.com/andybalholm/brotli v1.1.1  [mihomo]
+  h1:PR2pgnyFznKEugtsUo0xLdDop5SKXd5Qf5ysW+7XdTA=
+  https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.1.1.zip
+  N007  LICENSE
+
+010  github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be  [sing-box]
+  h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
+  https://proxy.golang.org/github.com/anmitsu/go-shlex/@v/v0.0.0-20200514113438-38f4b401e2be.zip
+  N008  LICENSE
+
+011  github.com/anthropics/anthropic-sdk-go v1.26.0  [sing-box]
+  h1:oUTzFaUpAevfuELAP1sjL6CQJ9HHAfT7CoSYSac11PY=
+  https://proxy.golang.org/github.com/anthropics/anthropic-sdk-go/@v/v1.26.0.zip
+  N009  LICENSE
+
+012  github.com/anytls/sing-anytls v0.0.11  [sing-box]
+  h1:w8e9Uj1oP3m4zxkyZDewPk0EcQbvVxb7Nn+rapEx4fc=
+  https://proxy.golang.org/github.com/anytls/sing-anytls/@v/v0.0.11.zip
+  N010  LICENSE
+
+013  github.com/apernet/quic-go v0.61.1-0.20260806010916-184d081eef3e  [xray]
+  h1:5mgtR5gwIgBKMiGI1QdXldZZ+SNor06Nbu1wCBulQBg=
+  https://proxy.golang.org/github.com/apernet/quic-go/@v/v0.61.1-0.20260806010916-184d081eef3e.zip
+  N011  LICENSE
+  N012  assets/LICENSE.md
+
+014  github.com/axiomhq/hyperloglog v0.0.0-20240319100328-84253e514e02  [sing-box]
+  h1:bXAPYSbdYbS5VTy92NIUbeDI1qyggi+JYh5op9IFlcQ=
+  https://proxy.golang.org/github.com/axiomhq/hyperloglog/@v/v0.0.0-20240319100328-84253e514e02.zip
+  N013  LICENSE
+
+015  github.com/bahlo/generic-list-go v0.2.0  [mihomo]
+  h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+  https://proxy.golang.org/github.com/bahlo/generic-list-go/@v/v0.2.0.zip
+  N001  LICENSE
+
+016  github.com/bodgit/plumbing v1.3.0  [mihomo]
+  h1:pf9Itz1JOQgn7vEOE7v7nlEfBykYqvUYioC61TwWCFU=
+  https://proxy.golang.org/github.com/bodgit/plumbing/@v/v1.3.0.zip
+  N014  LICENSE
+
+017  github.com/bodgit/windows v1.0.1  [mihomo]
+  h1:tF7K6KOluPYygXa3Z2594zxlkbKPAOvqr97etrGNIz4=
+  https://proxy.golang.org/github.com/bodgit/windows/@v/v1.0.1.zip
+  N015  LICENSE
+
+018  github.com/caddyserver/certmagic v0.25.3-0.20260421143802-60d9d8b415d6  [sing-box]
+  h1:LYSB6VgWzKtNrcxElw3c97BP40Oc7bizKxA9K1Vi/5k=
+  https://proxy.golang.org/github.com/caddyserver/certmagic/@v/v0.25.3-0.20260421143802-60d9d8b415d6.zip
+  N016  LICENSE.txt
+
+019  github.com/caddyserver/zerossl v0.1.5  [sing-box]
+  h1:dkvOjBAEEtY6LIGAHei7sw2UgqSD6TrWweXpV7lvEvE=
+  https://proxy.golang.org/github.com/caddyserver/zerossl/@v/v0.1.5.zip
+  N017  LICENSE
+
+020  github.com/clipperhouse/uax29/v2 v2.2.0  [sing-box]
+  h1:ChwIKnQN3kcZteTXMgb1wztSgaU+ZemkgWdohwgs8tY=
+  https://proxy.golang.org/github.com/clipperhouse/uax29/v2/@v/v2.2.0.zip
+  N018  LICENSE
+
+021  github.com/coder/websocket v1.8.14  [sing-box]
+  h1:9L0p0iKiNOibykf283eHkKUHHrpG7f65OE3BhhO7v9g=
+  https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.14.zip
+  N019  LICENSE.txt
+
+022  github.com/coreos/go-oidc/v3 v3.17.0  [sing-box]
+  h1:hWBGaQfbi0iVviX4ibC7bk8OKT5qNr4klBaCHVNvehc=
+  https://proxy.golang.org/github.com/coreos/go-oidc/v3/@v/v3.17.0.zip
+  N020  LICENSE
+  N021  NOTICE
+
+023  github.com/cretz/bine v0.2.0  [sing-box]
+  h1:8GiDRGlTgz+o8H9DSnsl+5MeBK4HsExxgl6WgzOCuZo=
+  https://proxy.golang.org/github.com/cretz/bine/@v/v0.2.0.zip
+  N022  LICENSE
+
+024  github.com/database64128/netx-go v0.1.1  [sing-box]
+  h1:dT5LG7Gs7zFZBthFBbzWE6K8wAHjSNAaK7wCYZT7NzM=
+  https://proxy.golang.org/github.com/database64128/netx-go/@v/v0.1.1.zip
+  N023  LICENSE
+
+025  github.com/database64128/tfo-go/v2 v2.3.2  [sing-box]
+  h1:UhZMKiMq3swZGUiETkLBDzQnZBPSAeBMClpJGlnJ5Fw=
+  https://proxy.golang.org/github.com/database64128/tfo-go/v2/@v/v2.3.2.zip
+  N024  LICENSE
+
+026  github.com/dblohm7/wingoes v0.0.0-20240119213807-a09d6be7affa  [sing-box]
+  h1:h8TfIT1xc8FWbwwpmHn1J5i43Y0uZP97GqasGCzSRJk=
+  https://proxy.golang.org/github.com/dblohm7/wingoes/@v/v0.0.0-20240119213807-a09d6be7affa.zip
+  N025  LICENSE
+
+027  github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d  [sing-box]
+  h1:CPqTNIigGweVPT4CYb+OO2E6XyRKFOmvTHwWRLgCAlE=
+  https://proxy.golang.org/github.com/dgryski/go-camellia/@v/v0.0.0-20191119043421-69a8a13fb23d.zip
+  N026  LICENSE
+
+028  github.com/dgryski/go-metro v0.0.0-20180109044635-280f6062b5bc  [sing-box]
+  h1:8WFBn63wegobsYAX0YjD+8suexZDga5CctH4CCTx2+8=
+  https://proxy.golang.org/github.com/dgryski/go-metro/@v/v0.0.0-20180109044635-280f6062b5bc.zip
+  N027  LICENSE
+
+029  github.com/dlclark/regexp2 v1.12.0  [mihomo]
+  h1:0j4c5qQmnC6XOWNjP3PIXURXN2gWx76rd3KvgdPkCz8=
+  https://proxy.golang.org/github.com/dlclark/regexp2/@v/v1.12.0.zip
+  N028  LICENSE
+
+030  github.com/dunglas/httpsfv v1.0.2  [mihomo]
+  h1:iERDp/YAfnojSDJ7PW3dj1AReJz4MrwbECSSE59JWL0=
+  https://proxy.golang.org/github.com/dunglas/httpsfv/@v/v1.0.2.zip
+  N029  LICENSE
+
+031  github.com/ebitengine/purego v0.10.0  [sing-box]
+  h1:QIw4xfpWT6GWTzaW5XEKy3HXoqrJGx1ijYHzTF0/ISU=
+  https://proxy.golang.org/github.com/ebitengine/purego/@v/v0.10.0.zip
+  N016  LICENSE
+
+032  github.com/enfein/mieru/v3 v3.34.0  [mihomo]
+  h1:8yeaPORvfSQtdfEH+Arw9wttDyFxkik8My4zFdGu79Y=
+  https://proxy.golang.org/github.com/enfein/mieru/v3/@v/v3.34.0.zip
+  N030  LICENSE
+  N031  build/package/mieru/amd64/debian/DEBIAN/copyright
+  N031  build/package/mieru/arm64/debian/DEBIAN/copyright
+  N031  build/package/mita/amd64/debian/DEBIAN/copyright
+  N031  build/package/mita/arm64/debian/DEBIAN/copyright
+  N032  pkg/deque/LICENSE
+  N033  pkg/log/LICENSE
+  N034  pkg/socks5/LICENSE
+
+033  github.com/ericlagergren/aegis v0.0.0-20250325060835-cd0defd64358  [mihomo]
+  h1:kXYqH/sL8dS/FdoFjr12ePjnLPorPo2FsnrHNuXSDyo=
+  https://proxy.golang.org/github.com/ericlagergren/aegis/@v/v0.0.0-20250325060835-cd0defd64358.zip
+  N035  LICENSE
+
+034  github.com/ericlagergren/polyval v0.0.0-20220411101811-e25bc10ba391  [mihomo]
+  h1:8j2RH289RJplhA6WfdaPqzg1MjH2K8wX5e0uhAxrw2g=
+  https://proxy.golang.org/github.com/ericlagergren/polyval/@v/v0.0.0-20220411101811-e25bc10ba391.zip
+  N036  LICENSE
+
+035  github.com/ericlagergren/siv v0.0.0-20220507050439-0b757b3aa5f1  [mihomo]
+  h1:tlDMEdcPRQKBEz5nGDMvswiajqh7k8ogWRlhRwKy5mY=
+  https://proxy.golang.org/github.com/ericlagergren/siv/@v/v0.0.0-20220507050439-0b757b3aa5f1.zip
+  N037  LICENSE
+
+036  github.com/ericlagergren/subtle v0.0.0-20220507045147-890d697da010  [mihomo]
+  h1:fuGucgPk5dN6wzfnxl3D0D3rVLw4v2SbBT9jb4VnxzA=
+  https://proxy.golang.org/github.com/ericlagergren/subtle/@v/v0.0.0-20220507045147-890d697da010.zip
+  N037  LICENSE
+
+037  github.com/fsnotify/fsnotify v1.9.0  [mihomo, sing-box]
+  h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
+  https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.9.0.zip
+  N038  LICENSE
+
+038  github.com/fxamacker/cbor/v2 v2.9.0  [mihomo, sing-box]
+  h1:NpKPmjDBgUfBms6tr6JZkTHtfFGcMKsw3eGcmD/sapM=
+  https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.9.0.zip
+  N039  LICENSE
+
+039  github.com/gaissmai/bart v0.26.1  [sing-box]
+  h1:+w4rnLGNlA2GDVn382Tfe3jOsK5vOr5n4KmigJ9lbTo=
+  https://proxy.golang.org/github.com/gaissmai/bart/@v/v0.26.1.zip
+  N040  LICENSE
+
+040  github.com/gaukas/godicttls v0.0.4  [mihomo]
+  h1:NlRaXb3J6hAnTmWdsEKb9bcSBD6BvcIjdGdeb0zfXbk=
+  https://proxy.golang.org/github.com/gaukas/godicttls/@v/v0.0.4.zip
+  N041  LICENSE
+
+041  github.com/ghodss/yaml v1.0.1-0.20220118164431-d8423dcdf344  [xray]
+  h1:Arcl6UOIS/kgO2nW3A65HN+7CMjSDP/gofXL4CZt1V4=
+  https://proxy.golang.org/github.com/ghodss/yaml/@v/v1.0.1-0.20220118164431-d8423dcdf344.zip
+  N042  LICENSE
+
+042  github.com/go-chi/chi/v5 v5.2.5  [sing-box]
+  h1:Eg4myHZBjyvJmAFjFvWgrqDTXFyOzjj7YIm3L3mu6Ug=
+  https://proxy.golang.org/github.com/go-chi/chi/v5/@v/v5.2.5.zip
+  N043  LICENSE
+
+043  github.com/go-chi/render v1.0.3  [sing-box]
+  h1:AsXqd2a1/INaIfUSKq3G5uA8weYx20FOsM7uSoCyyt4=
+  https://proxy.golang.org/github.com/go-chi/render/@v/v1.0.3.zip
+  N044  LICENSE
+
+044  github.com/go-jose/go-jose/v4 v4.1.3  [sing-box]
+  h1:CVLmWDhDVRa6Mi/IgCgaopNosCaHz7zrMeF9MlZRkrs=
+  https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.3.zip
+  N045  LICENSE
+  N005  json/LICENSE
+
+045  github.com/go-ole/go-ole v1.3.0  [mihomo, sing-box]
+  h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=
+  https://proxy.golang.org/github.com/go-ole/go-ole/@v/v1.3.0.zip
+  N046  LICENSE
+
+046  github.com/go4org/hashtriemap v0.0.0-20251130024219-545ba229f689  [sing-box]
+  h1:0psnKZ+N2IP43/SZC8SKx6OpFJwLmQb9m9QyV9BC2f8=
+  https://proxy.golang.org/github.com/go4org/hashtriemap/@v/v0.0.0-20251130024219-545ba229f689.zip
+  N023  LICENSE
+
+047  github.com/gobwas/httphead v0.1.0  [mihomo, sing-box]
+  h1:exrUm0f4YX0L7EBwZHuCF4GDp8aJfVeBrlLQrs6NqWU=
+  https://proxy.golang.org/github.com/gobwas/httphead/@v/v0.1.0.zip
+  N047  LICENSE
+
+048  github.com/gobwas/pool v0.2.1  [mihomo, sing-box]
+  h1:xfeeEhW7pwmX8nuLVlqbzVc7udMDrwetjEv+TZIz1og=
+  https://proxy.golang.org/github.com/gobwas/pool/@v/v0.2.1.zip
+  N048  LICENSE
+
+049  github.com/gobwas/ws v1.4.0  [mihomo]
+  h1:CTaoG1tojrh4ucGPcoJFiAQUAsEWekEWvLy7GsVNqGs=
+  https://proxy.golang.org/github.com/gobwas/ws/@v/v1.4.0.zip
+  N049  LICENSE
+
+050  github.com/gofrs/uuid/v5 v5.4.0  [mihomo]
+  h1:EfbpCTjqMuGyq5ZJwxqzn3Cbr2d0rUZU7v5ycAk/e/0=
+  https://proxy.golang.org/github.com/gofrs/uuid/v5/@v/v5.4.0.zip
+  N050  LICENSE
+
+051  github.com/gofrs/uuid/v5 v5.5.1  [sing-box]
+  h1:z1Ce19/JwNidXpy3tOQc3241lnJLKdKyq/xlNvlD4Ng=
+  https://proxy.golang.org/github.com/gofrs/uuid/v5/@v/v5.5.1.zip
+  N050  LICENSE
+
+052  github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8  [mihomo, sing-box]
+  h1:f+oWsMOmNPc8JmEHVZIycC7hBoQxHH9pNKQORJNozsQ=
+  https://proxy.golang.org/github.com/golang/groupcache/@v/v0.0.0-20241129210726-2c02b8208cf8.zip
+  N051  LICENSE
+
+053  github.com/golang/snappy v1.0.0  [mihomo]
+  h1:Oy607GVXHs7RtbggtPBnr2RmDArIsAefDwvrdWvRhGs=
+  https://proxy.golang.org/github.com/golang/snappy/@v/v1.0.0.zip
+  N052  AUTHORS
+  N053  LICENSE
+
+054  github.com/google/btree v1.1.3  [mihomo, sing-box]
+  h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=
+  https://proxy.golang.org/github.com/google/btree/@v/v1.1.3.zip
+  N045  LICENSE
+
+055  github.com/google/certificate-transparency-go v1.3.2  [sing-box]
+  h1:9ahSNZF2o7SYMaKaXhAumVEzXB2QaayzII9C8rv7v+A=
+  https://proxy.golang.org/github.com/google/certificate-transparency-go/@v/v1.3.2.zip
+  N054  AUTHORS
+  N045  LICENSE
+  N055  third_party/prometheus/LICENSE
+
+056  github.com/google/gopacket v1.1.19  [sing-box, xray]
+  h1:ves8RnFZPGiFnTS0uPQStjwru6uO6h+nlr9j6fL7kF8=
+  https://proxy.golang.org/github.com/google/gopacket/@v/v1.1.19.zip
+  N056  AUTHORS
+  N057  LICENSE
+
+057  github.com/google/pprof v0.0.0-20240727154555-813a5fbdbec8  [mihomo]
+  h1:FKHo8hFI3A+7w0aUQuYXQ+6EN5stWmeY/AZqtM8xk9k=
+  https://proxy.golang.org/github.com/google/pprof/@v/v0.0.0-20240727154555-813a5fbdbec8.zip
+  N058  AUTHORS
+  N045  LICENSE
+  N059  third_party/svgpan/LICENSE
+
+058  github.com/google/uuid v1.6.0  [sing-box, xray]
+  h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+  https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.zip
+  N060  LICENSE
+
+059  github.com/gorilla/websocket v1.5.3  [xray]
+  h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=
+  https://proxy.golang.org/github.com/gorilla/websocket/@v/v1.5.3.zip
+  N061  AUTHORS
+  N062  LICENSE
+
+060  github.com/hashicorp/golang-lru/v2 v2.0.7  [mihomo]
+  h1:a+bsQ5rvGLjzHuww6tVxozPZFVghXaHOwFs4luLUK2k=
+  https://proxy.golang.org/github.com/hashicorp/golang-lru/v2/@v/v2.0.7.zip
+  N063  LICENSE
+  N064  simplelru/LICENSE_list
+
+061  github.com/hashicorp/yamux v0.1.2  [sing-box]
+  h1:XtB8kyFOyHXYVFnwT5C3+Bdo8gArse7j2AQ0DA0Uey8=
+  https://proxy.golang.org/github.com/hashicorp/yamux/@v/v0.1.2.zip
+  N063  LICENSE
+
+062  github.com/hdevalence/ed25519consensus v0.2.0  [sing-box]
+  h1:37ICyZqdyj0lAZ8P4D1d1id3HqbbG1N3iBb1Tb4rdcU=
+  https://proxy.golang.org/github.com/hdevalence/ed25519consensus/@v/v0.2.0.zip
+  N065  LICENSE
+
+063  github.com/huin/goupnp v1.2.0  [xray]
+  h1:uOKW26NG1hsSSbXIZ1IR7XP9Gjd1U8pnLaCMgntmkmY=
+  https://proxy.golang.org/github.com/huin/goupnp/@v/v1.2.0.zip
+  N066  LICENSE
+
+064  github.com/huin/goupnp v1.3.0  [mihomo, sing-box]
+  h1:UvLUlWDNpoUdYzb2TCn+MuTWtcjXKSza2n6CBdQ0xXc=
+  https://proxy.golang.org/github.com/huin/goupnp/@v/v1.3.0.zip
+  N066  LICENSE
+
+065  github.com/inconshreveable/mousetrap v1.1.0  [sing-box]
+  h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+  https://proxy.golang.org/github.com/inconshreveable/mousetrap/@v/v1.1.0.zip
+  N067  LICENSE
+
+066  github.com/insomniacslk/dhcp v0.0.0-20250109001534-8abf58130905  [mihomo]
+  h1:q3OEI9RaN/wwcx+qgGo6ZaoJkCiDYe/gjDLfq7lQQF4=
+  https://proxy.golang.org/github.com/insomniacslk/dhcp/@v/v0.0.0-20250109001534-8abf58130905.zip
+  N068  LICENSE
+
+067  github.com/insomniacslk/dhcp v0.0.0-20260220084031-5adc3eb26f91  [sing-box]
+  h1:u9i04mGE3iliBh0EFuWaKsmcwrLacqGmq1G3XoaM7gY=
+  https://proxy.golang.org/github.com/insomniacslk/dhcp/@v/v0.0.0-20260220084031-5adc3eb26f91.zip
+  N068  LICENSE
+
+068  github.com/jackpal/go-nat-pmp v1.0.2  [sing-box, xray]
+  h1:KzKSgb7qkJvOUTqYl9/Hg/me3pWgBmERKrTGD7BdWus=
+  https://proxy.golang.org/github.com/jackpal/go-nat-pmp/@v/v1.0.2.zip
+  N069  LICENSE
+
+069  github.com/josharian/native v1.1.0  [mihomo]
+  h1:uuaP0hAbW7Y4l0ZRQ6C9zfb7Mg1mbFKry/xzDAfmtLA=
+  https://proxy.golang.org/github.com/josharian/native/@v/v1.1.0.zip
+  N070  license
+
+070  github.com/juju/ratelimit v1.0.2  [xray]
+  h1:sRxmtRiajbvrcLQT7S+JbqU0ntsb9W2yhSdNN8tWfaI=
+  https://proxy.golang.org/github.com/juju/ratelimit/@v/v1.0.2.zip
+  N071  LICENSE
+
+071  github.com/klauspost/compress v1.17.9  [mihomo]
+  h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=
+  https://proxy.golang.org/github.com/klauspost/compress/@v/v1.17.9.zip
+  N072  LICENSE
+  N073  gzhttp/LICENSE
+  N074  internal/lz4ref/LICENSE
+  N053  internal/snapref/LICENSE
+  N075  s2/LICENSE
+  N076  s2/cmd/internal/filepathx/LICENSE
+  N077  s2/cmd/internal/readahead/LICENSE
+  N052  snappy/AUTHORS
+  N053  snappy/LICENSE
+  N078  snappy/xerial/LICENSE
+  N079  zstd/internal/xxhash/LICENSE.txt
+
+072  github.com/klauspost/compress v1.19.1  [sing-box]
+  h1:VsB4HPswih7mmZ8WleSFQ75c/Ui1M4trX5oAsJnhSlk=
+  https://proxy.golang.org/github.com/klauspost/compress/@v/v1.19.1.zip
+  N072  LICENSE
+  N073  gzhttp/LICENSE
+  N074  internal/lz4ref/LICENSE
+  N053  internal/snapref/LICENSE
+  N075  s2/LICENSE
+  N076  s2/cmd/internal/filepathx/LICENSE
+  N077  s2/cmd/internal/readahead/LICENSE
+  N052  snappy/AUTHORS
+  N053  snappy/LICENSE
+  N078  snappy/xerial/LICENSE
+  N079  zstd/internal/xxhash/LICENSE.txt
+
+073  github.com/klauspost/compress v1.20.1  [xray]
+  h1:T7kKElXUMXrUJ2E9QhQhxFtcK5rPyLdsGZvdbLMPdiQ=
+  https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.1.zip
+  N072  LICENSE
+  N073  gzhttp/LICENSE
+  N074  internal/lz4ref/LICENSE
+  N053  internal/snapref/LICENSE
+  N075  s2/LICENSE
+  N076  s2/cmd/internal/filepathx/LICENSE
+  N077  s2/cmd/internal/readahead/LICENSE
+  N052  snappy/AUTHORS
+  N053  snappy/LICENSE
+  N078  snappy/xerial/LICENSE
+  N079  zstd/internal/xxhash/LICENSE.txt
+
+074  github.com/klauspost/cpuid/v2 v2.2.6  [mihomo]
+  h1:ndNyv040zDGIDh8thGkXYjnFtiN02M1PVVF+JE/48xc=
+  https://proxy.golang.org/github.com/klauspost/cpuid/v2/@v/v2.2.6.zip
+  N077  LICENSE
+
+075  github.com/klauspost/cpuid/v2 v2.3.0  [sing-box]
+  h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=
+  https://proxy.golang.org/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip
+  N077  LICENSE
+
+076  github.com/klauspost/cpuid/v2 v2.4.2  [xray]
+  h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
+  https://proxy.golang.org/github.com/klauspost/cpuid/v2/@v/v2.4.2.zip
+  N077  LICENSE
+
+077  github.com/klauspost/reedsolomon v1.12.3  [mihomo]
+  h1:tzUznbfc3OFwJaTebv/QdhnFf2Xvb7gZ24XaHLBPmdc=
+  https://proxy.golang.org/github.com/klauspost/reedsolomon/@v/v1.12.3.zip
+  N080  LICENSE
+
+078  github.com/koron/go-ssdp v0.0.4  [sing-box, xray]
+  h1:1IDwrghSKYM7yLf7XCzbByg2sJ/JcNOZRXS2jczTwz0=
+  https://proxy.golang.org/github.com/koron/go-ssdp/@v/v0.0.4.zip
+  N081  LICENSE
+
+079  github.com/kr/fs v0.1.0  [sing-box]
+  h1:Jskdu9ieNAYnjxsi0LbQp1ulIKZV1LAFgK1tWhpZgl8=
+  https://proxy.golang.org/github.com/kr/fs/@v/v0.1.0.zip
+  N005  LICENSE
+
+080  github.com/libdns/acmedns v0.5.0  [sing-box]
+  h1:5pRtmUj4Lb/QkNJSl1xgOGBUJTWW7RjpNaIhjpDXjPE=
+  https://proxy.golang.org/github.com/libdns/acmedns/@v/v0.5.0.zip
+  N082  LICENSE
+
+081  github.com/libdns/alidns v1.0.6  [sing-box]
+  h1:/Ii428ty6WHFJmE24rZxq2taq++gh7rf9jhgLfp8PmM=
+  https://proxy.golang.org/github.com/libdns/alidns/@v/v1.0.6.zip
+  N083  LICENSE
+
+082  github.com/libdns/cloudflare v0.2.2  [sing-box]
+  h1:XWHv+C1dDcApqazlh08Q6pjytYLgR2a+Y3xrXFu0vsI=
+  https://proxy.golang.org/github.com/libdns/cloudflare/@v/v0.2.2.zip
+  N084  LICENSE
+
+083  github.com/libdns/libdns v1.1.1  [sing-box]
+  h1:wPrHrXILoSHKWJKGd0EiAVmiJbFShguILTg9leS/P/U=
+  https://proxy.golang.org/github.com/libdns/libdns/@v/v1.1.1.zip
+  N084  LICENSE
+
+084  github.com/libp2p/go-nat v1.0.1-0.20250821073202-01afc089f138  [sing-box, xray]
+  h1:YohuNPT/1k3VcThCQlBZ43PCPWPfMRS1zcxWBF2SLK8=
+  https://proxy.golang.org/github.com/libp2p/go-nat/@v/v1.0.1-0.20250821073202-01afc089f138.zip
+  N051  LICENSE
+
+085  github.com/libp2p/go-netroute v0.2.1  [sing-box, xray]
+  h1:V8kVrpD8GK0Riv15/7VN6RbUQ3URNZVosw7H2v9tksU=
+  https://proxy.golang.org/github.com/libp2p/go-netroute/@v/v0.2.1.zip
+  N085  LICENSE
+
+086  github.com/logrusorgru/aurora v2.0.3+incompatible  [sing-box]
+  h1:tOpm7WcpBTn4fjmVfgpQq0EfczGlG91VSDkswnjF5A8=
+  https://proxy.golang.org/github.com/logrusorgru/aurora/@v/v2.0.3+incompatible.zip
+  N086  AUTHORS.md
+  N087  LICENSE
+
+087  github.com/mattn/go-runewidth v0.0.27  [sing-box]
+  h1:Feg/Oou5zI/wnpgDF6omIU0OokC9GxLC/WRknhVlIR0=
+  https://proxy.golang.org/github.com/mattn/go-runewidth/@v/v0.0.27.zip
+  N088  LICENSE
+
+088  github.com/metacubex/age v0.0.0-20260603010618-28d156b4ea78  [mihomo]
+  h1:LqWr0vb9zDNuQS+jJd4fnRYk/SEI7KJ7TDe/L4WFK48=
+  https://proxy.golang.org/github.com/metacubex/age/@v/v0.0.0-20260603010618-28d156b4ea78.zip
+  N089  .github/workflows/LICENSE.suffix.txt
+  N090  LICENSE
+
+089  github.com/metacubex/amneziawg-go v0.0.0-20260612143004-19b4f1cdd5ec  [mihomo]
+  h1:nRHevF7PmvDKjkYPjQCU7NUfVrr3Sry4QOPxpqoyo8U=
+  https://proxy.golang.org/github.com/metacubex/amneziawg-go/@v/v0.0.0-20260612143004-19b4f1cdd5ec.zip
+  N091  LICENSE
+
+090  github.com/metacubex/ascon v0.1.0  [mihomo]
+  h1:6ZWxmXYszT1XXtwkf6nxfFhc/OTtQ9R3Vyj1jN32lGM=
+  https://proxy.golang.org/github.com/metacubex/ascon/@v/v0.1.0.zip
+  N092  LICENSE
+
+091  github.com/metacubex/bart v0.26.0  [mihomo]
+  h1:d/bBTvVatfVWGfQbiDpYKI1bXUJgjaabB2KpK1Tnk6w=
+  https://proxy.golang.org/github.com/metacubex/bart/@v/v0.26.0.zip
+  N040  LICENSE
+
+092  github.com/metacubex/bbolt v0.0.0-20260706163408-d4ec34ad7c48  [mihomo]
+  h1:D+AoQ7g/ZeZAHAapelrZB0xUNRcDGuoNLcGmHCnC9Ss=
+  https://proxy.golang.org/github.com/metacubex/bbolt/@v/v0.0.0-20260706163408-d4ec34ad7c48.zip
+  N093  LICENSE
+
+093  github.com/metacubex/blake3 v0.1.0  [mihomo]
+  h1:KGnjh/56REO7U+cgZA8dnBhxdP7jByrG7hTP+bu6cqY=
+  https://proxy.golang.org/github.com/metacubex/blake3/@v/v0.1.0.zip
+  N094  LICENSE
+
+094  github.com/metacubex/chacha v0.1.5  [mihomo]
+  h1:fKWMb/5c7ZrY8Uoqi79PPFxl+qwR7X/q0OrsAubyX2M=
+  https://proxy.golang.org/github.com/metacubex/chacha/@v/v0.1.5.zip
+  N095  chachapoly1305/LICENSE
+  N096  poly1305/LICENSE
+
+095  github.com/metacubex/chi v0.1.1  [mihomo]
+  h1:GajmCIXSIPAZNxqTTYpkCrkY9suBz9wjIdgPcoQ5K1A=
+  https://proxy.golang.org/github.com/metacubex/chi/@v/v0.1.1.zip
+  N043  LICENSE
+
+096  github.com/metacubex/connect-ip-go v0.0.0-20260412152424-e1625567920a  [mihomo]
+  h1:Ph5UfTWDsGruZ+v95Df1ycTflQFmpZBFg2LUvj2kx/M=
+  https://proxy.golang.org/github.com/metacubex/connect-ip-go/@v/v0.0.0-20260412152424-e1625567920a.zip
+  N097  LICENSE
+
+097  github.com/metacubex/cpu v0.1.1  [mihomo]
+  h1:rRV5HGmeuGzjiKI3hYbL0dCd0qGwM7VUtk4ICXD06mI=
+  https://proxy.golang.org/github.com/metacubex/cpu/@v/v0.1.1.zip
+  N023  LICENSE
+
+098  github.com/metacubex/edwards25519 v1.2.0  [mihomo]
+  h1:pIQZLBsjQgg3Nl/c86YYFEUAbL5qQRnPq4LrgIw0KK4=
+  https://proxy.golang.org/github.com/metacubex/edwards25519/@v/v1.2.0.zip
+  N001  LICENSE
+
+099  github.com/metacubex/fswatch v0.1.1  [mihomo]
+  h1:jqU7C/v+g0qc2RUFgmAOPoVvfl2BXXUXEumn6oQuxhU=
+  https://proxy.golang.org/github.com/metacubex/fswatch/@v/v0.1.1.zip
+  N098  LICENSE
+
+100  github.com/metacubex/gvisor v0.0.0-20251227095601-261ec1326fe8  [mihomo]
+  h1:hUL81H0Ic/XIDkvtn9M1pmfDdfid7JzYQToY4Ps1TvQ=
+  https://proxy.golang.org/github.com/metacubex/gvisor/@v/v0.0.0-20251227095601-261ec1326fe8.zip
+  N099  AUTHORS
+  N100  LICENSE
+
+101  github.com/metacubex/hkdf v0.1.0  [mihomo]
+  h1:fPA6VzXK8cU1foc/TOmGCDmSa7pZbxlnqhl3RNsthaA=
+  https://proxy.golang.org/github.com/metacubex/hkdf/@v/v0.1.0.zip
+  N023  LICENSE
+
+102  github.com/metacubex/hpke v0.1.0  [mihomo]
+  h1:gu2jUNhraehWi0P/z5HX2md3d7L1FhPQE6/Q0E9r9xQ=
+  https://proxy.golang.org/github.com/metacubex/hpke/@v/v0.1.0.zip
+  N023  LICENSE
+
+103  github.com/metacubex/http v0.1.6  [mihomo]
+  h1:xvXuvXMCMxCWMF5nEJF4yiKvXL+p2atWMzs37e80m1I=
+  https://proxy.golang.org/github.com/metacubex/http/@v/v0.1.6.zip
+  N023  LICENSE
+
+104  github.com/metacubex/jls-quic-go v0.0.0-20260717074316-85a8decdd355  [mihomo]
+  h1:DD4qraoIY3IbkHxaBbpJR68sWNzrdKHfFRfFhT6m1W8=
+  https://proxy.golang.org/github.com/metacubex/jls-quic-go/@v/v0.0.0-20260717074316-85a8decdd355.zip
+  N011  LICENSE
+  N012  assets/LICENSE.md
+
+105  github.com/metacubex/jls-tls v0.0.0-20260716145614-4bf88db633e2  [mihomo]
+  h1:n+qiR8opOJEerewq/S92zGoHBDXZb+dKmyYq0aKJtis=
+  https://proxy.golang.org/github.com/metacubex/jls-tls/@v/v0.0.0-20260716145614-4bf88db633e2.zip
+  N023  LICENSE
+
+106  github.com/metacubex/jsonv2 v0.0.0-20260518173308-f4597c22f1df  [mihomo]
+  h1:S0vBzqjXok24VopstOgPd1JdgglW9tXehrqvwpQWbQ8=
+  https://proxy.golang.org/github.com/metacubex/jsonv2/@v/v0.0.0-20260518173308-f4597c22f1df.zip
+  N101  AUTHORS
+  N102  LICENSE
+
+107  github.com/metacubex/kcp-go v0.0.0-20260105040817-550693377604  [mihomo]
+  h1:hJwCVlE3ojViC35MGHB+FBr8TuIf3BUFn2EQ1VIamsI=
+  https://proxy.golang.org/github.com/metacubex/kcp-go/@v/v0.0.0-20260105040817-550693377604.zip
+  N103  LICENSE
+
+108  github.com/metacubex/mhurl v0.1.0  [mihomo]
+  h1:ZdW4Zxe3j3uJ89gNytOazHu6kbHn5owutN/VfXOI8GE=
+  https://proxy.golang.org/github.com/metacubex/mhurl/@v/v0.1.0.zip
+  N023  LICENSE
+
+109  github.com/metacubex/mlkem v0.1.0  [mihomo]
+  h1:wFClitonSFcmipzzQvax75beLQU+D7JuC+VK1RzSL8I=
+  https://proxy.golang.org/github.com/metacubex/mlkem/@v/v0.1.0.zip
+  N023  LICENSE
+
+110  github.com/metacubex/protobuf-go v0.0.0-20260306035419-7ceee0674686  [mihomo]
+  h1:PIXmYT2anQt9V8vdmwixtbIJxOpoPXJfIACHPjXEgnE=
+  https://proxy.golang.org/github.com/metacubex/protobuf-go/@v/v0.0.0-20260306035419-7ceee0674686.zip
+  N104  LICENSE
+  N105  PATENTS
+
+111  github.com/metacubex/qpack v0.6.0  [mihomo]
+  h1:YqClGIMOpiRYLjV1qOs483Od08MdPgRnHjt90FuaAKw=
+  https://proxy.golang.org/github.com/metacubex/qpack/@v/v0.6.0.zip
+  N106  LICENSE.md
+
+112  github.com/metacubex/quic-go v0.59.1-0.20260606115121-0662b57ad5bf  [mihomo]
+  h1:WvIp5pF+LLZwg0I6555eMVlKFrLrqQqPKob6XW6niyo=
+  https://proxy.golang.org/github.com/metacubex/quic-go/@v/v0.59.1-0.20260606115121-0662b57ad5bf.zip
+  N011  LICENSE
+  N012  assets/LICENSE.md
+
+113  github.com/metacubex/randv2 v0.2.0  [mihomo]
+  h1:uP38uBvV2SxYfLj53kuvAjbND4RUDfFJjwr4UigMiLs=
+  https://proxy.golang.org/github.com/metacubex/randv2/@v/v0.2.0.zip
+  N030  LICENSE
+
+114  github.com/metacubex/restls-client-go v0.1.8  [mihomo]
+  h1:0kQ699TWnbK3bWLhCPE0oIiBJLN+errOLQ9Z3/P1lbA=
+  https://proxy.golang.org/github.com/metacubex/restls-client-go/@v/v0.1.8.zip
+  N001  LICENSE
+  N107  LICENSE-RESTLS
+
+115  github.com/metacubex/sevenzip v1.6.4  [mihomo]
+  h1:OIL+DeOeSAbKNsjqxcYUMiarRmX6Kaxakb0GT7E9Oik=
+  https://proxy.golang.org/github.com/metacubex/sevenzip/@v/v1.6.4.zip
+  N015  LICENSE
+
+116  github.com/metacubex/sing v0.5.7  [mihomo]
+  h1:8OC+fhKFSv/l9ehEhJRaZZAOuthfZo68SteBVLe8QqM=
+  https://proxy.golang.org/github.com/metacubex/sing/@v/v0.5.7.zip
+  N098  LICENSE
+
+117  github.com/metacubex/sing-mux v0.3.10  [mihomo]
+  h1:r5CuZ/KuwFsEcRRwpLvzLncW4fDzNfmSEcBEWcy/+94=
+  https://proxy.golang.org/github.com/metacubex/sing-mux/@v/v0.3.10.zip
+  N098  LICENSE
+
+118  github.com/metacubex/sing-quic v0.0.0-20260527143057-68e10a6afdc3  [mihomo]
+  h1:PnMby5+kZXTl/CFDHfxMbMTaSRD+uMKMsrDYVQyAmX8=
+  https://proxy.golang.org/github.com/metacubex/sing-quic/@v/v0.0.0-20260527143057-68e10a6afdc3.zip
+  N098  LICENSE
+
+119  github.com/metacubex/sing-shadowsocks v0.2.12  [mihomo]
+  h1:Wqzo8bYXrK5aWqxu/TjlTnYZzAKtKsaFQBdr6IHFaBE=
+  https://proxy.golang.org/github.com/metacubex/sing-shadowsocks/@v/v0.2.12.zip
+  N098  LICENSE
+
+120  github.com/metacubex/sing-shadowsocks2 v0.2.7  [mihomo]
+  h1:hSuuc0YpsfiqYqt1o+fP4m34BQz4e6wVj3PPBVhor3A=
+  https://proxy.golang.org/github.com/metacubex/sing-shadowsocks2/@v/v0.2.7.zip
+  N098  LICENSE
+
+121  github.com/metacubex/sing-tun v0.4.21  [mihomo]
+  h1:MjbPYytM240VH70lO182v2Sg/JthMmx6R6z6E2fCR2I=
+  https://proxy.golang.org/github.com/metacubex/sing-tun/@v/v0.4.21.zip
+  N098  LICENSE
+
+122  github.com/metacubex/sing-vmess v0.2.5  [mihomo]
+  h1:m9Zt5I27lB9fmLMZfism9sH2LcnAfShZfwSkf6/KJoE=
+  https://proxy.golang.org/github.com/metacubex/sing-vmess/@v/v0.2.5.zip
+  N098  LICENSE
+
+123  github.com/metacubex/sing-wireguard v0.0.0-20260520151737-7e7c7c1b854c  [mihomo]
+  h1:tH9FuQW357zp2xAGzkoZTGpNGMVmEFZov0iV5M2S5ew=
+  https://proxy.golang.org/github.com/metacubex/sing-wireguard/@v/v0.0.0-20260520151737-7e7c7c1b854c.zip
+  N030  LICENSE
+
+124  github.com/metacubex/smux v0.0.0-20260105030934-d0c8756d3141  [mihomo]
+  h1:DK2l6m2Fc85H2BhiAPgbJygiWhesPlfGmF+9Vw6ARdk=
+  https://proxy.golang.org/github.com/metacubex/smux/@v/v0.0.0-20260105030934-d0c8756d3141.zip
+  N108  LICENSE
+
+125  github.com/metacubex/ssh v0.1.0  [mihomo]
+  h1:iGfr99qk/eMHzUnQ/0bTxXT8+8SWqLSHBWDHoAhngzw=
+  https://proxy.golang.org/github.com/metacubex/ssh/@v/v0.1.0.zip
+  N023  LICENSE
+
+126  github.com/metacubex/tailscale v0.0.0-20260711142031-e2257fe61058  [mihomo]
+  h1:TFM/yl2XvyMDQY16GHDxXtuJMa8DGz7roRpY6plxLMk=
+  https://proxy.golang.org/github.com/metacubex/tailscale/@v/v0.0.0-20260711142031-e2257fe61058.zip
+  N109  .github/licenses.tmpl
+  N110  LICENSE
+  N111  PATENTS
+  N112  derp/xdp/headers/LICENSE.BSD-2-Clause
+  N113  tempfork/spf13/cobra/LICENSE.txt
+  N114  tstest/tailmac/LICENSE/LICENSE.txt
+
+127  github.com/metacubex/tailscale-wireguard-go v0.0.0-20260623093519-06ea214022e4  [mihomo]
+  h1:ui12xOUPsCAYwzI7+7Hw2mVhrAbWDGNQZcrBiELhGk0=
+  https://proxy.golang.org/github.com/metacubex/tailscale-wireguard-go/@v/v0.0.0-20260623093519-06ea214022e4.zip
+  N091  LICENSE
+
+128  github.com/metacubex/tfo-go v0.0.0-20260623020846-376a77860b8c  [mihomo]
+  h1:+2C1UshSLzaogLY/IDz1XhOLxjhs3rkhVHB4eCN9Zto=
+  https://proxy.golang.org/github.com/metacubex/tfo-go/@v/v0.0.0-20260623020846-376a77860b8c.zip
+  N024  LICENSE
+
+129  github.com/metacubex/tls v0.1.7  [mihomo]
+  h1:7YW+7z2xGH1bozSg04q3gKNd7GBSiTSXIrQY2SMnfoE=
+  https://proxy.golang.org/github.com/metacubex/tls/@v/v0.1.7.zip
+  N023  LICENSE
+
+130  github.com/metacubex/utls v1.8.7  [mihomo, sing-box]
+  h1:Cp+yWkNTFkSihETgGWq34hlVFds5HpYWVOR1xovUVTs=
+  https://proxy.golang.org/github.com/metacubex/utls/@v/v1.8.7.zip
+  N001  LICENSE
+  N041  dicttls/LICENSE
+
+131  github.com/metacubex/wireguard-go v0.0.0-20250820062549-a6cecdd7f57f  [mihomo]
+  h1:FGBPRb1zUabhPhDrlKEjQ9lgIwQ6cHL4x8M9lrERhbk=
+  https://proxy.golang.org/github.com/metacubex/wireguard-go/@v/v0.0.0-20250820062549-a6cecdd7f57f.zip
+  N091  LICENSE
+
+132  github.com/metacubex/yamux v0.0.0-20250918083631-dd5f17c0be49  [mihomo]
+  h1:lhlqpYHopuTLx9xQt22kSA9HtnyTDmk5XjjQVCGHe2E=
+  https://proxy.golang.org/github.com/metacubex/yamux/@v/v0.0.0-20250918083631-dd5f17c0be49.zip
+  N115  LICENSE
+  N001  LICENSE-BSD
+
+133  github.com/mholt/acmez/v3 v3.1.6  [sing-box]
+  h1:eGVQNObP0pBN4sxqrXeg7MYqTOWyoiYpQqITVWlrevk=
+  https://proxy.golang.org/github.com/mholt/acmez/v3/@v/v3.1.6.zip
+  N055  LICENSE
+
+134  github.com/miekg/dns v1.1.63  [mihomo]
+  h1:8M5aAw6OMZfFXTT7K5V0Eu5YiiL8l7nUAkyN6C9YwaY=
+  https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.63.zip
+  N116  AUTHORS
+  N117  COPYRIGHT
+  N118  LICENSE
+
+135  github.com/miekg/dns v1.1.72  [sing-box]
+  h1:vhmr+TF2A3tuoGNkLDFK9zi36F2LS+hKTRW0Uf8kbzI=
+  https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.72.zip
+  N116  AUTHORS
+  N117  COPYRIGHT
+  N118  LICENSE
+
+136  github.com/miekg/dns v1.1.73  [xray]
+  h1:uhT8nJxmTrPJYClxVxTCX+CVn6qnzSiybRk72Z6DgrE=
+  https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.73.zip
+  N116  AUTHORS
+  N117  COPYRIGHT
+  N118  LICENSE
+
+137  github.com/mitchellh/go-ps v1.0.0  [mihomo, sing-box]
+  h1:i6ampVEEF4wQFF+bkYfwYgY+F/uYJDktmvLPf7qIgjc=
+  https://proxy.golang.org/github.com/mitchellh/go-ps/@v/v1.0.0.zip
+  N119  LICENSE.md
+
+138  github.com/molecule-man/go-brrr v1.2.0  [xray]
+  h1:dOJU45BC3Gc2WXoxAW0rgCAgVuu2gruAOGncfieA0Jw=
+  https://proxy.golang.org/github.com/molecule-man/go-brrr/@v/v1.2.0.zip
+  N120  LICENSE
+
+139  github.com/mroth/weightedrand/v2 v2.1.0  [mihomo]
+  h1:o1ascnB1CIVzsqlfArQQjeMy1U0NcIbBO5rfd5E/OeU=
+  https://proxy.golang.org/github.com/mroth/weightedrand/v2/@v/v2.1.0.zip
+  N121  LICENSE.txt
+
+140  github.com/oasisprotocol/deoxysii v0.0.0-20220228165953-2091330c22b7  [mihomo]
+  h1:1102pQc2SEPp5+xrS26wEaeb26sZy6k9/ZXlZN+eXE4=
+  https://proxy.golang.org/github.com/oasisprotocol/deoxysii/@v/v0.0.0-20220228165953-2091330c22b7.zip
+  N122  LICENSE
+
+141  github.com/openacid/low v0.1.21  [mihomo]
+  h1:Tr2GNu4N/+rGRYdOsEHOE89cxUIaDViZbVmKz29uKGo=
+  https://proxy.golang.org/github.com/openacid/low/@v/v0.1.21.zip
+  N123  LICENSE
+
+142  github.com/openai/openai-go/v3 v3.26.0  [sing-box]
+  h1:bRt6H/ozMNt/dDkN4gobnLqaEGrRGBzmbVs0xxJEnQE=
+  https://proxy.golang.org/github.com/openai/openai-go/v3/@v/v3.26.0.zip
+  N124  LICENSE
+
+143  github.com/oschwald/maxminddb-golang v1.12.0  [mihomo]
+  h1:9FnTOD0YOhP7DGxGsq4glzpGy5+w7pq50AS6wALUMYs=
+  https://proxy.golang.org/github.com/oschwald/maxminddb-golang/@v/v1.12.0.zip
+  N125  LICENSE
+
+144  github.com/oschwald/maxminddb-golang v1.13.1  [sing-box]
+  h1:G3wwjdN9JmIK2o/ermkHM+98oX5fS+k5MbwsmL4MRQE=
+  https://proxy.golang.org/github.com/oschwald/maxminddb-golang/@v/v1.13.1.zip
+  N125  LICENSE
+
+145  github.com/pelletier/go-toml v1.9.5  [xray]
+  h1:4yBQzkHv+7BHq2PQUZF3Mx0IYxG7LsP222s7Agd3ve8=
+  https://proxy.golang.org/github.com/pelletier/go-toml/@v/v1.9.5.zip
+  N126  LICENSE
+
+146  github.com/pierrec/lz4/v4 v4.1.26  [sing-box]
+  h1:GrpZw1gZttORinvzBdXPUXATeqlJjqUG/D87TKMnhjY=
+  https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.26.zip
+  N074  LICENSE
+
+147  github.com/pierrec/lz4/v4 v4.1.27  [mihomo]
+  h1:+PhzhWDrjRj89TH2sw43nE3+4+W8lSxIuQadEHZyjUk=
+  https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.27.zip
+  N074  LICENSE
+
+148  github.com/pion/dtls/v3 v3.1.5  [sing-box, xray]
+  h1:9xJtVsHwMYeSjPp5Hh1FTis4DchnQWtnOa5o+6ygqfc=
+  https://proxy.golang.org/github.com/pion/dtls/v3/@v/v3.1.5.zip
+  N127  LICENSE
+
+149  github.com/pion/logging v0.2.4  [sing-box, xray]
+  h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8=
+  https://proxy.golang.org/github.com/pion/logging/@v/v0.2.4.zip
+  N128  LICENSE
+
+150  github.com/pion/stun/v3 v3.1.7  [xray]
+  h1:uRXMTlGLf89WgItGNyZ6aR5jMTX0NBbybXADpQCzn+E=
+  https://proxy.golang.org/github.com/pion/stun/v3/@v/v3.1.7.zip
+  N127  LICENSE
+
+151  github.com/pion/transport/v4 v4.0.2  [sing-box]
+  h1:ifYlPqNwsy6aKQ9y8yzxXlHae5431ZrH2avkD/Rn6Tk=
+  https://proxy.golang.org/github.com/pion/transport/v4/@v/v4.0.2.zip
+  N127  LICENSE
+
+152  github.com/pion/transport/v4 v4.1.0  [xray]
+  h1:8S+nF2reM2cJuqC6g78OVy2BBgmbdns+acx3jA97BvQ=
+  https://proxy.golang.org/github.com/pion/transport/v4/@v/v4.1.0.zip
+  N127  LICENSE
+
+153  github.com/pires/go-proxyproto v0.16.0  [xray]
+  h1:9KYT/fM3wpjT8bdMEj/7FBcoiUG1KyzEjRYnPu+vz7A=
+  https://proxy.golang.org/github.com/pires/go-proxyproto/@v/v0.16.0.zip
+  N129  LICENSE
+
+154  github.com/pires/go-proxyproto v0.8.0  [mihomo]
+  h1:5unRmEAPbHXHuLjDg01CxJWf91cw3lKHc/0xzKpXEe0=
+  https://proxy.golang.org/github.com/pires/go-proxyproto/@v/v0.8.0.zip
+  N129  LICENSE
+
+155  github.com/pires/go-proxyproto v0.8.1  [sing-box]
+  h1:9KEixbdJfhrbtjpz/ZwCdWDD2Xem0NZ38qMYaASJgp0=
+  https://proxy.golang.org/github.com/pires/go-proxyproto/@v/v0.8.1.zip
+  N129  LICENSE
+
+156  github.com/pkg/sftp v1.13.10  [sing-box]
+  h1:+5FbKNTe5Z9aspU88DPIKJ9z2KZoaGCu6Sr6kKR/5mU=
+  https://proxy.golang.org/github.com/pkg/sftp/@v/v1.13.10.zip
+  N130  LICENSE
+
+157  github.com/quic-go/qpack v0.6.0  [sing-box, xray]
+  h1:g7W+BMYynC1LbYLSqRt8PBg5Tgwxn214ZZR34VIOjz8=
+  https://proxy.golang.org/github.com/quic-go/qpack/@v/v0.6.0.zip
+  N106  LICENSE.md
+
+158  github.com/rasky/go-lzo v0.0.0-20200203143853-96a758eda86e  [mihomo]
+  h1:dCWirM5F3wMY+cmRda/B1BiPsFtmzXqV9b0hLWtVBMs=
+  https://proxy.golang.org/github.com/rasky/go-lzo/@v/v0.0.0-20200203143853-96a758eda86e.zip
+  N131  LICENSE.gpl
+
+159  github.com/refraction-networking/utls v1.8.3-0.20261108164504-a13c59ffe98b  [xray]
+  h1:Mi/DuaTxHeNIQ9g1ylZicAqa6Cb9wkHRiNtQH9uZ7Ts=
+  https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.3-0.20261108164504-a13c59ffe98b.zip
+  N001  LICENSE
+  N041  dicttls/LICENSE
+
+160  github.com/robfig/cron/v3 v3.0.1  [xray]
+  h1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=
+  https://proxy.golang.org/github.com/robfig/cron/v3/@v/v3.0.1.zip
+  N132  LICENSE
+
+161  github.com/sagernet/bbolt v0.0.0-20260915102804-500ee1e84832  [sing-box]
+  h1:KDXMGbzqLmDdKcld0T3wuMuqf1iezZq+DemgtZ/vhtQ=
+  https://proxy.golang.org/github.com/sagernet/bbolt/@v/v0.0.0-20260915102804-500ee1e84832.zip
+  N093  LICENSE
+
+162  github.com/sagernet/cors v1.2.1  [sing-box]
+  h1:Cv5Z8y9YSD6Gm+qSpNrL3LO4lD3eQVvbFYJSG7JCMHQ=
+  https://proxy.golang.org/github.com/sagernet/cors/@v/v1.2.1.zip
+  N133  LICENSE
+
+163  github.com/sagernet/cronet-go v0.0.0-20260912104727-0d28acc44093  [sing-box]
+  h1:CsvsLVIli53L6nzgEpyRjjWnRRhTds4D3eh5sEnF5Sw=
+  https://proxy.golang.org/github.com/sagernet/cronet-go/@v/v0.0.0-20260912104727-0d28acc44093.zip
+  N098  LICENSE
+
+164  github.com/sagernet/cronet-go/all v0.0.0-20260912104727-0d28acc44093  [sing-box]
+  h1:1lRUqrLcBz0Q0r/xvyiXS5hZwH5pOq6Lwb4dqbSqJfs=
+  https://proxy.golang.org/github.com/sagernet/cronet-go/all/@v/v0.0.0-20260912104727-0d28acc44093.zip
+  N098  LICENSE
+
+165  github.com/sagernet/cronet-go/lib/windows_amd64 v0.0.0-20260912104006-c10c03c318db  [sing-box]
+  h1:fKs7KaruaDhStaiYpaqMQXDCmAc4YmNLI/pBkPYvwH8=
+  https://proxy.golang.org/github.com/sagernet/cronet-go/lib/windows_amd64/@v/v0.0.0-20260912104006-c10c03c318db.zip
+  N098  LICENSE
+
+166  github.com/sagernet/fswatch v0.1.2  [sing-box]
+  h1:/TT7k4mkce1qFPxamLO842WjqBgbTBiXP2mlUjp9PFk=
+  https://proxy.golang.org/github.com/sagernet/fswatch/@v/v0.1.2.zip
+  N098  LICENSE
+
+167  github.com/sagernet/gliderssh v0.3.4-0.20260531100337-2194faca5648  [sing-box]
+  h1:IWVjKBARzVjdmH0VUaeTBOBli1qkwKmTG4XfbkpSS20=
+  https://proxy.golang.org/github.com/sagernet/gliderssh/@v/v0.3.4-0.20260531100337-2194faca5648.zip
+  N134  LICENSE
+
+168  github.com/sagernet/gvisor v0.0.0-20260727.0-sing-box-mod.1  [sing-box]
+  h1:IdQ7yTKkB2wv8txwshxUroPlO4npOYAV71xb7xQ7Lys=
+  https://proxy.golang.org/github.com/sagernet/gvisor/@v/v0.0.0-20260727.0-sing-box-mod.1.zip
+  N099  AUTHORS
+  N100  LICENSE
+
+169  github.com/sagernet/quic-go v0.61.0-sing-box-mod.9  [sing-box]
+  h1:Lojx77uC63TxZO38Z1OSo6aOoBSXY+ueH0/IKKeTZuI=
+  https://proxy.golang.org/github.com/sagernet/quic-go/@v/v0.61.0-sing-box-mod.9.zip
+  N011  LICENSE
+  N012  assets/LICENSE.md
+
+170  github.com/sagernet/sing v0.9.7-0.20260929150544-0ad23b637bd4  [sing-box]
+  h1:d4WT3KO4zhp9qzPHUZCKqCP+ZmP1GXBsAmReqlnE4zA=
+  https://proxy.golang.org/github.com/sagernet/sing/@v/v0.9.7-0.20260929150544-0ad23b637bd4.zip
+  N098  LICENSE
+  N055  contrab/freelru/LICENSE
+  N135  contrab/freelru/NOTICE
+
+171  github.com/sagernet/sing-cloudflared v0.1.4-0.20261002084126-c1255ae368f2  [sing-box]
+  h1:+AfbAXGEV8tezIYHeShzwHm7IMUE5kYGVFLo0ly7W24=
+  https://proxy.golang.org/github.com/sagernet/sing-cloudflared/@v/v0.1.4-0.20261002084126-c1255ae368f2.zip
+  N098  LICENSE
+
+172  github.com/sagernet/sing-mux v0.3.10-0.20260929204512-caf09fe32475  [sing-box]
+  h1:aG0DqHEOjax7DyfE1GTAXZotOg3QGVCz3/8rCSua2kg=
+  https://proxy.golang.org/github.com/sagernet/sing-mux/@v/v0.3.10-0.20260929204512-caf09fe32475.zip
+  N098  LICENSE
+
+173  github.com/sagernet/sing-openconnect v0.1.1-0.20260929151225-cbd68c45de58  [sing-box]
+  h1:WOPVlvbw3zGl4IzpRcfqB901blgDKuiplVrpptf/TOY=
+  https://proxy.golang.org/github.com/sagernet/sing-openconnect/@v/v0.1.1-0.20260929151225-cbd68c45de58.zip
+  N098  LICENSE
+
+174  github.com/sagernet/sing-openvpn v0.1.1-0.20260929151220-7c3045dbddce  [sing-box]
+  h1:uB2DkIJLZ9waR/ZLBO9IF/ws5BWg0FEegLi90ibhX5I=
+  https://proxy.golang.org/github.com/sagernet/sing-openvpn/@v/v0.1.1-0.20260929151220-7c3045dbddce.zip
+  N098  LICENSE
+
+175  github.com/sagernet/sing-quic v0.7.2-0.20261002084117-75c3ac4fa12b  [sing-box]
+  h1:2Jx/URJAPt32MEbLmAR5nzH87tO6NQZLRfRFvFqBWuk=
+  https://proxy.golang.org/github.com/sagernet/sing-quic/@v/v0.7.2-0.20261002084117-75c3ac4fa12b.zip
+  N098  LICENSE
+
+176  github.com/sagernet/sing-shadowsocks v0.2.9-0.20260929204512-65740e0f0e3e  [sing-box]
+  h1:LKgE/uuqp/D2kgxYViOz8vf4slaCUfpFywXjtuwD5gU=
+  https://proxy.golang.org/github.com/sagernet/sing-shadowsocks/@v/v0.2.9-0.20260929204512-65740e0f0e3e.zip
+  N098  LICENSE
+
+177  github.com/sagernet/sing-shadowsocks2 v0.2.2-0.20260929152114-a69d1086332b  [sing-box]
+  h1:VH65QNqSHat2b+N3Rlzo5Qe44gRmQGwzY5atuy3D0A8=
+  https://proxy.golang.org/github.com/sagernet/sing-shadowsocks2/@v/v0.2.2-0.20260929152114-a69d1086332b.zip
+  N098  LICENSE
+
+178  github.com/sagernet/sing-shadowtls v0.2.2-0.20260928201441-a9c0127d5c99  [sing-box]
+  h1:l/tdZjaoDp3iqEG4NVrFHtphy1+Qjt9bpWAgNbF8iGg=
+  https://proxy.golang.org/github.com/sagernet/sing-shadowtls/@v/v0.2.2-0.20260928201441-a9c0127d5c99.zip
+  N098  LICENSE
+
+179  github.com/sagernet/sing-snell v0.0.0-20260904135315-bc5a12ac736f  [sing-box]
+  h1:tbTCI+iis5sTmua7a6Q7vebcSRURok/LGgnEafnQAsc=
+  https://proxy.golang.org/github.com/sagernet/sing-snell/@v/v0.0.0-20260904135315-bc5a12ac736f.zip
+  N098  LICENSE
+
+180  github.com/sagernet/sing-tun v0.9.7-0.20261009020158-bca4bf029237  [sing-box]
+  h1:B9tUcRf1FAatPyzN8sKEvIHMvKNkFMBZikeIOL4gqtQ=
+  https://proxy.golang.org/github.com/sagernet/sing-tun/@v/v0.9.7-0.20261009020158-bca4bf029237.zip
+  N098  LICENSE
+
+181  github.com/sagernet/sing-usbip v0.0.0-20260817040617-28bd42667eca  [sing-box]
+  h1:5wA+IE0Fq1CGVLOgSpm0gKKZ03HzugcJ2JyhmDqeX6A=
+  https://proxy.golang.org/github.com/sagernet/sing-usbip/@v/v0.0.0-20260817040617-28bd42667eca.zip
+  N098  LICENSE
+  N136  internal/usbipvhci/assets/LICENSE.txt
+
+182  github.com/sagernet/sing-vmess v0.2.9-0.20260929152519-9b95ab8c9478  [sing-box]
+  h1:q2eQn4nq8oWGxRm9zXesXSlPr9GEgPrOGzf4iPtzG9A=
+  https://proxy.golang.org/github.com/sagernet/sing-vmess/@v/v0.2.9-0.20260929152519-9b95ab8c9478.zip
+  N098  LICENSE
+
+183  github.com/sagernet/smux v1.5.50-sing-box-mod.1  [sing-box]
+  h1:XkJcivBC9V4wBjiGXIXZ229aZCU1hzcbp6kSkkyQ478=
+  https://proxy.golang.org/github.com/sagernet/smux/@v/v1.5.50-sing-box-mod.1.zip
+  N108  LICENSE
+
+184  github.com/sagernet/tailscale v1.102.1-sing-box-1.14-mod.5  [sing-box]
+  h1:mGLWVgj2Pl2NlgE1+sEUIDIMB42JdWEPwYmxTnVWg44=
+  https://proxy.golang.org/github.com/sagernet/tailscale/@v/v1.102.1-sing-box-1.14-mod.5.zip
+  N110  LICENSE
+  N111  PATENTS
+  N112  derp/xdp/headers/LICENSE.BSD-2-Clause
+  N101  internal/godown/github.com/go-json-experiment/json/AUTHORS
+  N102  internal/godown/github.com/go-json-experiment/json/LICENSE
+  N113  tempfork/spf13/cobra/LICENSE.txt
+
+185  github.com/sagernet/wireguard-go v0.0.8-0.20260929150556-6731c7387c81  [sing-box]
+  h1:VsrjoaljEz7jQ1LWbrNyf/scQSQIkVVp7v4nSDrPJ+I=
+  https://proxy.golang.org/github.com/sagernet/wireguard-go/@v/v0.0.8-0.20260929150556-6731c7387c81.zip
+  N091  LICENSE
+
+186  github.com/sagernet/ws v0.0.0-20231204124109-acfe8907c854  [sing-box]
+  h1:6uUiZcDRnZSAegryaUGwPC/Fj13JSHwiTftrXhMmYOc=
+  https://proxy.golang.org/github.com/sagernet/ws/@v/v0.0.0-20231204124109-acfe8907c854.zip
+  N049  LICENSE
+
+187  github.com/samber/lo v1.53.0  [mihomo]
+  h1:t975lj2py4kJPQ6haz1QMgtId2gtmfktACxIXArw3HM=
+  https://proxy.golang.org/github.com/samber/lo/@v/v1.53.0.zip
+  N137  LICENSE
+
+188  github.com/sina-ghaderi/poly1305 v0.0.0-20220724002748-c5926b03988b  [mihomo]
+  h1:rXHg9GrUEtWZhEkrykicdND3VPjlVbYiLdX9J7gimS8=
+  https://proxy.golang.org/github.com/sina-ghaderi/poly1305/@v/v0.0.0-20220724002748-c5926b03988b.zip
+  N030  LICENSE
+
+189  github.com/sina-ghaderi/rabaead v0.0.0-20220730151906-ab6e06b96e8c  [mihomo]
+  h1:DjKMC30y6yjG3IxDaeAj3PCoRr+IsO+bzyT+Se2m2Hk=
+  https://proxy.golang.org/github.com/sina-ghaderi/rabaead/@v/v0.0.0-20220730151906-ab6e06b96e8c.zip
+  N030  LICENSE
+
+190  github.com/sina-ghaderi/rabbitio v0.0.0-20220730151941-9ce26f4f872e  [mihomo]
+  h1:ur8uMsPIFG3i4Gi093BQITvwH9znsz2VUZmnmwHvpIo=
+  https://proxy.golang.org/github.com/sina-ghaderi/rabbitio/@v/v0.0.0-20220730151941-9ce26f4f872e.zip
+  N055  LICENSE
+
+191  github.com/sirupsen/logrus v1.9.4  [mihomo]
+  h1:TsZE7l11zFCLZnZ+teH4Umoq5BhEIfIzfRDZ1Uzql2w=
+  https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.9.4.zip
+  N033  LICENSE
+
+192  github.com/smallstep/pkcs7 v0.1.1  [sing-box]
+  h1:x+rPdt2W088V9Vkjho4KtoggyktZJlMduZAtRHm68LU=
+  https://proxy.golang.org/github.com/smallstep/pkcs7/@v/v0.1.1.zip
+  N138  LICENSE
+
+193  github.com/spf13/cobra v1.10.2  [sing-box]
+  h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
+  https://proxy.golang.org/github.com/spf13/cobra/@v/v1.10.2.zip
+  N113  LICENSE.txt
+
+194  github.com/spf13/pflag v1.0.10  [sing-box]
+  h1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=
+  https://proxy.golang.org/github.com/spf13/pflag/@v/v1.0.10.zip
+  N139  LICENSE
+
+195  github.com/stangelandcl/ppmd v0.1.1  [mihomo]
+  h1:c25QazhlWUn5nmR1QOzafKhQxBicAr7GGCKER2aJ8H8=
+  https://proxy.golang.org/github.com/stangelandcl/ppmd/@v/v0.1.1.zip
+  N140  LICENSE
+
+196  github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d  [mihomo, sing-box]
+  h1:JcGKBZAL7ePLwOhUdN8qGQZlP5GueEiIZwY7R62pejE=
+  https://proxy.golang.org/github.com/tailscale/certstore/@v/v0.1.1-0.20260409135935-3638fb84b77d.zip
+  N141  LICENSE.md
+
+197  github.com/tailscale/go-winio v0.0.0-20231025203758-c4f33415bf55  [mihomo, sing-box]
+  h1:Gzfnfk2TWrk8Jj4P4c1a3CtQyMaTVCznlkLZI++hok4=
+  https://proxy.golang.org/github.com/tailscale/go-winio/@v/v0.0.0-20231025203758-c4f33415bf55.zip
+  N142  LICENSE
+
+198  github.com/tailscale/hujson v0.0.0-20221223112325-20486734a56a  [mihomo]
+  h1:SJy1Pu0eH1C29XwJucQo73FrleVK6t4kYz4NVhp34Yw=
+  https://proxy.golang.org/github.com/tailscale/hujson/@v/v0.0.0-20221223112325-20486734a56a.zip
+  N143  LICENSE
+
+199  github.com/tailscale/hujson v0.0.0-20260302212456-ecc657c15afd  [sing-box]
+  h1:Rf9uhF1+VJ7ZHqxrG8pJ6YacmHvVCmByDmGbAWCc/gA=
+  https://proxy.golang.org/github.com/tailscale/hujson/@v/v0.0.0-20260302212456-ecc657c15afd.zip
+  N143  LICENSE
+
+200  github.com/tailscale/web-client-prebuilt v0.0.0-20250124233751-d4cd19a26976  [sing-box]
+  h1:UBPHPtv8+nEAy2PD8RyAhOYvau1ek0HDJqLS/Pysi14=
+  https://proxy.golang.org/github.com/tailscale/web-client-prebuilt/@v/v0.0.0-20250124233751-d4cd19a26976.zip
+  N144  LICENSE
+
+201  github.com/tidwall/gjson v1.18.0  [sing-box]
+  h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
+  https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.18.0.zip
+  N145  LICENSE
+
+202  github.com/tidwall/match v1.1.1  [sing-box]
+  h1:+Ho715JplO36QYgwN9PGYNhgZvoUSc9X2c80KVTi+GA=
+  https://proxy.golang.org/github.com/tidwall/match/@v/v1.1.1.zip
+  N145  LICENSE
+
+203  github.com/tidwall/pretty v1.2.1  [sing-box]
+  h1:qjsOFOWWQl+N3RsoF5/ssm1pHmJJwhjlSbZ51I6wMl4=
+  https://proxy.golang.org/github.com/tidwall/pretty/@v/v1.2.1.zip
+  N146  LICENSE
+
+204  github.com/tidwall/sjson v1.2.5  [sing-box]
+  h1:kLy8mja+1c9jlljvWTlSazM7cKDRfJuR/bOJhcY5NcY=
+  https://proxy.golang.org/github.com/tidwall/sjson/@v/v1.2.5.zip
+  N145  LICENSE
+
+205  github.com/tjfoc/gmsm v1.4.1  [sing-box]
+  h1:aMe1GlZb+0bLjn+cKTPEvvn9oUEBlJitaZiiBwsbgho=
+  https://proxy.golang.org/github.com/tjfoc/gmsm/@v/v1.4.1.zip
+  N016  LICENSE
+
+206  github.com/u-root/uio v0.0.0-20230220225925-ffce2a382923  [mihomo]
+  h1:tHNk7XK9GkmKUR6Gh8gVBKXc2MVSZ4G/NnWLtzw4gNA=
+  https://proxy.golang.org/github.com/u-root/uio/@v/v0.0.0-20230220225925-ffce2a382923.zip
+  N147  LICENSE
+
+207  github.com/u-root/uio v0.0.0-20240224005618-d2acac8f3701  [sing-box]
+  h1:pyC9PaHYZFgEKFdlp3G8RaCKgVpHZnecvArXvPXcFkM=
+  https://proxy.golang.org/github.com/u-root/uio/@v/v0.0.0-20240224005618-d2acac8f3701.zip
+  N147  LICENSE
+
+208  github.com/ulikunitz/xz v0.5.15  [mihomo]
+  h1:9DNdB5s+SgV3bQ2ApL10xRc35ck0DuIX/isZvIk+ubY=
+  https://proxy.golang.org/github.com/ulikunitz/xz/@v/v0.5.15.zip
+  N148  LICENSE
+
+209  github.com/vishvananda/netns v0.0.5  [sing-box]
+  h1:DfiHV+j8bA32MFM7bfEunvT8IAqQ/NzSJHtcmW5zdEY=
+  https://proxy.golang.org/github.com/vishvananda/netns/@v/v0.0.5.zip
+  N149  LICENSE
+
+210  github.com/vmihailenco/msgpack/v5 v5.4.1  [mihomo]
+  h1:cQriyiUvjTwOHg8QZaPihLWeRAAVoCpE00IUPn0Bjt8=
+  https://proxy.golang.org/github.com/vmihailenco/msgpack/v5/@v/v5.4.1.zip
+  N150  LICENSE
+
+211  github.com/vmihailenco/tagparser/v2 v2.0.0  [mihomo]
+  h1:y09buUbR+b5aycVFQs/g70pqKVZNBmxwAhO7/IwNM9g=
+  https://proxy.golang.org/github.com/vmihailenco/tagparser/v2/@v/v2.0.0.zip
+  N151  LICENSE
+
+212  github.com/wlynxg/anet v0.0.5  [xray]
+  h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=
+  https://proxy.golang.org/github.com/wlynxg/anet/@v/v0.0.5.zip
+  N152  LICENSE
+
+213  github.com/x448/float16 v0.8.4  [mihomo, sing-box]
+  h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=
+  https://proxy.golang.org/github.com/x448/float16/@v/v0.8.4.zip
+  N153  LICENSE
+
+214  github.com/xtls/reality v0.0.0-20261108101329-4bb46b2afd8b  [xray]
+  h1:fAn11r21QiUY2oAGwENWb5ummjhWwMcs2WzkbjDMh+k=
+  https://proxy.golang.org/github.com/xtls/reality/@v/v0.0.0-20261108101329-4bb46b2afd8b.zip
+  N154  LICENSE
+  N001  LICENSE-Go
+
+215  github.com/yosida95/uritemplate/v3 v3.0.2  [mihomo]
+  h1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=
+  https://proxy.golang.org/github.com/yosida95/uritemplate/v3/@v/v3.0.2.zip
+  N155  LICENSE
+
+216  github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78  [sing-box]
+  h1:ilQV1hzziu+LLM3zUTJ0trRztfwgjqKnBWNtSRkbmwM=
+  https://proxy.golang.org/github.com/youmark/pkcs8/@v/v0.0.0-20240726163527-a2c0da244d78.zip
+  N156  LICENSE
+
+217  github.com/yuin/gopher-lua v1.1.2  [xray]
+  h1:yF/FjE3hD65tBbt0VXLE13HWS9h34fdzJmrWRXwobGA=
+  https://proxy.golang.org/github.com/yuin/gopher-lua/@v/v1.1.2.zip
+  N157  LICENSE
+
+218  github.com/zeebo/blake3 v0.2.4  [sing-box]
+  h1:KYQPkhpRtcqh0ssGYcKLG1JYvddkEA8QwCM/yBqhaZI=
+  https://proxy.golang.org/github.com/zeebo/blake3/@v/v0.2.4.zip
+  N158  LICENSE
+
+219  gitlab.com/go-extension/aes-ccm v0.0.0-20230221065045-e58665ef23c7  [mihomo]
+  h1:UNrDfkQqiEYzdMlNsVvBYOAJWZjdktqFE9tQh5BT2+4=
+  https://proxy.golang.org/gitlab.com/go-extension/aes-ccm/@v/v0.0.0-20230221065045-e58665ef23c7.zip
+  N159  LICENSE
+
+220  gitlab.com/yawning/bsaes.git v0.0.0-20190805113838-0a714cd429ec  [mihomo]
+  h1:FpfFs4EhNehiVfzQttTuxanPIT43FtkkCFypIod8LHo=
+  https://proxy.golang.org/gitlab.com/yawning/bsaes.git/@v/v0.0.0-20190805113838-0a714cd429ec.zip
+  N160  LICENSE.txt
+
+221  go.uber.org/automaxprocs v1.6.0  [mihomo]
+  h1:O3y2/QNTOdbF+e/dpXNNW7Rx2hZ4sTIPyybbxyNqTUs=
+  https://proxy.golang.org/go.uber.org/automaxprocs/@v/v1.6.0.zip
+  N161  LICENSE
+
+222  go.uber.org/multierr v1.11.0  [sing-box]
+  h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
+  https://proxy.golang.org/go.uber.org/multierr/@v/v1.11.0.zip
+  N162  LICENSE.txt
+
+223  go.uber.org/zap v1.27.1  [sing-box]
+  h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
+  https://proxy.golang.org/go.uber.org/zap/@v/v1.27.1.zip
+  N163  LICENSE
+
+224  go.uber.org/zap/exp v0.3.0  [sing-box]
+  h1:6JYzdifzYkGmTdRR59oYH+Ng7k49H9qVpWwNSsGJj3U=
+  https://proxy.golang.org/go.uber.org/zap/exp/@v/v0.3.0.zip
+  N163  LICENSE
+
+225  go4.org/mem v0.0.0-20240501181205-ae6ca9944745  [mihomo, sing-box]
+  h1:Tl++JLUCe4sxGu8cTpDzRLd3tN7US4hOxG5YpKCzkek=
+  https://proxy.golang.org/go4.org/mem/@v/v0.0.0-20240501181205-ae6ca9944745.zip
+  N016  LICENSE
+
+226  go4.org/netipx v0.0.0-20231129151722-fdeea329fbba  [mihomo, sing-box, xray]
+  h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=
+  https://proxy.golang.org/go4.org/netipx/@v/v0.0.0-20231129151722-fdeea329fbba.zip
+  N164  AUTHORS
+  N165  LICENSE
+
+227  golang.org/x/crypto v0.33.0  [mihomo]
+  h1:IOBPskki6Lysi0lo9qQvbxiQ+FvsCC/YWOecCHAixus=
+  https://proxy.golang.org/golang.org/x/crypto/@v/v0.33.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+228  golang.org/x/crypto v0.54.0  [sing-box]
+  h1:YLIA59K4fiNzHzjnZt2tUJQjQtUWfWbeHBqKtk3eScw=
+  https://proxy.golang.org/golang.org/x/crypto/@v/v0.54.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+229  golang.org/x/crypto v0.58.0  [xray]
+  h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+  https://proxy.golang.org/golang.org/x/crypto/@v/v0.58.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+230  golang.org/x/crypto/x509roots/fallback v0.0.0-20261020153306-9f2b28d4331a  [xray]
+  h1:V5oicZXS0oqZx30gY/apgSVD7YvNBfrIOdcMnlelJY4=
+  https://proxy.golang.org/golang.org/x/crypto/x509roots/fallback/@v/v0.0.0-20261020153306-9f2b28d4331a.zip
+  N023  LICENSE
+
+231  golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842  [xray]
+  h1:vr/HnozRka3pE4EsMEg1lgkXJkTFJCVUX+S/ZT6wYzM=
+  https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20240506185415-9bf2ced13842.zip
+  N001  LICENSE
+  N105  PATENTS
+
+232  golang.org/x/exp v0.0.0-20240904232852-e7e105dedf7e  [mihomo]
+  h1:I88y4caeGeuDQxgdoFPUq097j7kNfw6uvuiNxUBfcBk=
+  https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20240904232852-e7e105dedf7e.zip
+  N023  LICENSE
+  N105  PATENTS
+
+233  golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f  [sing-box]
+  h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+  https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20260410095643-746e56fc9e2f.zip
+  N023  LICENSE
+  N105  PATENTS
+
+234  golang.org/x/mod v0.37.0  [sing-box]
+  h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ=
+  https://proxy.golang.org/golang.org/x/mod/@v/v0.37.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+235  golang.org/x/net v0.35.0  [mihomo]
+  h1:T5GQRQb2y08kTAByq9L4/bz8cipCdA8FbRTXewonqY8=
+  https://proxy.golang.org/golang.org/x/net/@v/v0.35.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+236  golang.org/x/net v0.57.0  [sing-box]
+  h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=
+  https://proxy.golang.org/golang.org/x/net/@v/v0.57.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+237  golang.org/x/net v0.62.0  [xray]
+  h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+  https://proxy.golang.org/golang.org/x/net/@v/v0.62.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+238  golang.org/x/oauth2 v0.24.0  [mihomo]
+  h1:KTBBxWqUa0ykRPLtV69rRto9TLXcqYkeswu48x/gvNE=
+  https://proxy.golang.org/golang.org/x/oauth2/@v/v0.24.0.zip
+  N023  LICENSE
+
+239  golang.org/x/oauth2 v0.36.0  [sing-box]
+  h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+  https://proxy.golang.org/golang.org/x/oauth2/@v/v0.36.0.zip
+  N023  LICENSE
+
+240  golang.org/x/sync v0.11.0  [mihomo]
+  h1:GGz8+XQP4FvTTrjZPzNKTMFtSXH80RAzG+5ghFPgK9w=
+  https://proxy.golang.org/golang.org/x/sync/@v/v0.11.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+241  golang.org/x/sync v0.22.0  [sing-box]
+  h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
+  https://proxy.golang.org/golang.org/x/sync/@v/v0.22.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+242  golang.org/x/sync v0.24.0  [xray]
+  h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+  https://proxy.golang.org/golang.org/x/sync/@v/v0.24.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+243  golang.org/x/sys v0.30.0  [mihomo]
+  h1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc=
+  https://proxy.golang.org/golang.org/x/sys/@v/v0.30.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+244  golang.org/x/sys v0.47.0  [sing-box]
+  h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=
+  https://proxy.golang.org/golang.org/x/sys/@v/v0.47.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+245  golang.org/x/sys v0.49.0  [xray]
+  h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+  https://proxy.golang.org/golang.org/x/sys/@v/v0.49.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+246  golang.org/x/term v0.29.0  [mihomo]
+  h1:L6pJp37ocefwRRtYPKSWOWzOtWSxVajvz2ldH/xi3iU=
+  https://proxy.golang.org/golang.org/x/term/@v/v0.29.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+247  golang.org/x/term v0.45.0  [sing-box]
+  h1:NwWyBmoJCbfTHpxrWoZ9C6/VxOf7ic219I8xZZFdrf0=
+  https://proxy.golang.org/golang.org/x/term/@v/v0.45.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+248  golang.org/x/text v0.22.0  [mihomo]
+  h1:bofq7m3/HAFvbF51jz3Q9wLg3jkvSPuiZu/pD1XwgtM=
+  https://proxy.golang.org/golang.org/x/text/@v/v0.22.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+249  golang.org/x/text v0.40.0  [sing-box]
+  h1:Ub2Z6/xjgF1WrYQz2nuITOEegKFtiIy+rieRJ5lHZKs=
+  https://proxy.golang.org/golang.org/x/text/@v/v0.40.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+250  golang.org/x/text v0.43.0  [xray]
+  h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+  https://proxy.golang.org/golang.org/x/text/@v/v0.43.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+251  golang.org/x/time v0.10.0  [mihomo]
+  h1:3usCWA8tQn0L8+hFJQNgzpWbd89begxN66o1Ojdn5L4=
+  https://proxy.golang.org/golang.org/x/time/@v/v0.10.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+252  golang.org/x/time v0.15.0  [sing-box]
+  h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=
+  https://proxy.golang.org/golang.org/x/time/@v/v0.15.0.zip
+  N023  LICENSE
+  N105  PATENTS
+
+253  golang.zx2c4.com/wintun v0.0.0-20230126152724-0fa3db229ce2  [sing-box, xray]
+  h1:B82qJJgjvYKsXS9jeunTOisW56dUokqW/FOteYJJ/yg=
+  https://proxy.golang.org/golang.zx2c4.com/wintun/@v/v0.0.0-20230126152724-0fa3db229ce2.zip
+  N091  LICENSE
+
+254  golang.zx2c4.com/wireguard v0.0.0-20250521234502-f333402bd9cb  [xray]
+  h1:whnFRlWMcXI9d+ZbWg+4sHnLp52d5yiIPUxMBSt4X9A=
+  https://proxy.golang.org/golang.zx2c4.com/wireguard/@v/v0.0.0-20250521234502-f333402bd9cb.zip
+  N091  LICENSE
+
+255  golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10  [sing-box]
+  h1:3GDAcqdIg1ozBNLgPy4SLT84nfcBjr6rhGtXYtrkWLU=
+  https://proxy.golang.org/golang.zx2c4.com/wireguard/wgctrl/@v/v0.0.0-20241231184526-a9ab2273dd10.zip
+  N166  LICENSE.md
+
+256  golang.zx2c4.com/wireguard/windows v0.5.3  [sing-box]
+  h1:On6j2Rpn3OEMXqBq00QEDC7bWSZrPIHKIus8eIuExIE=
+  https://proxy.golang.org/golang.zx2c4.com/wireguard/windows/@v/v0.5.3.zip
+  N167  COPYING
+
+257  golang.zx2c4.com/wireguard/windows v1.1.1  [xray]
+  h1:8/H97U1v1PNDNcBsMZgU3KFuND9MQdTsU2NOwmCXArE=
+  https://proxy.golang.org/golang.zx2c4.com/wireguard/windows/@v/v1.1.1.zip
+  N168  COPYING
+
+258  google.golang.org/genproto/googleapis/rpc v0.0.0-20251202230838-ff82c1b0f217  [sing-box]
+  h1:gRkg/vSppuSQoDjxyiGfN4Upv/h/DQmIR10ZU8dh4Ww=
+  https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20251202230838-ff82c1b0f217.zip
+  N045  LICENSE
+
+259  google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1  [xray]
+  h1:utmqiUzZAEINbLmRyAt1QjVkMyLQ+lvIwCpLaB1rZfw=
+  https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20260817212433-ac3dfec99bb1.zip
+  N045  LICENSE
+
+260  google.golang.org/grpc v1.79.1  [sing-box]
+  h1:zGhSi45ODB9/p3VAawt9a+O/MULLl9dpizzNNpq7flY=
+  https://proxy.golang.org/google.golang.org/grpc/@v/v1.79.1.zip
+  N169  AUTHORS
+  N045  LICENSE
+  N170  NOTICE.txt
+
+261  google.golang.org/grpc v1.85.0  [xray]
+  h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+  https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.0.zip
+  N169  AUTHORS
+  N045  LICENSE
+  N170  NOTICE.txt
+
+262  google.golang.org/protobuf v1.36.11  [sing-box]
+  h1:fV6ZwhNocDyBLK0dj+fg8ektcVegBBuEolpbTQyBNVE=
+  https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.11.zip
+  N104  LICENSE
+  N105  PATENTS
+
+263  google.golang.org/protobuf v1.36.12  [xray]
+  h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+  https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.12.zip
+  N104  LICENSE
+  N105  PATENTS
+
+264  gopkg.in/yaml.v2 v2.4.0  [xray]
+  h1:D8xgwECY7CYvx+Y2n4sBz93Jn9JRvxdiyyo8CTfuKaY=
+  https://proxy.golang.org/gopkg.in/yaml.v2/@v/v2.4.0.zip
+  N016  LICENSE
+  N171  LICENSE.libyaml
+  N172  NOTICE
+
+265  layeh.com/gopher-luar v1.0.11  [xray]
+  h1:8zJudpKI6HWkoh9eyyNFaTM79PY6CAPcIr6X/KTiliw=
+  https://proxy.golang.org/layeh.com/gopher-luar/@v/v1.0.11.zip
+  N173  LICENSE
+
+266  lukechampine.com/blake3 v1.3.0  [sing-box]
+  h1:sJ3XhFINmHSrYCgl958hscfIa3bw8x4DqMP3u1YvoYE=
+  https://proxy.golang.org/lukechampine.com/blake3/@v/v1.3.0.zip
+  N094  LICENSE
+
+267  lukechampine.com/blake3 v1.4.1  [xray]
+  h1:I3Smz7gso8w4/TunLKec6K2fn+kyKtDxr/xcQEN84Wg=
+  https://proxy.golang.org/lukechampine.com/blake3/@v/v1.4.1.zip
+  N094  LICENSE
+
+268  zombiezen.com/go/capnproto2 v2.18.2+incompatible  [sing-box]
+  h1:v3BD1zbruvffn7zjJUU5Pn8nZAB11bhZSQC4W+YnnKo=
+  https://proxy.golang.org/zombiezen.com/go/capnproto2/@v/v2.18.2+incompatible.zip
+  N174  AUTHORS
+  N175  LICENSE

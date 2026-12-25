@@ -1,0 +1,230 @@
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("ServiceLib.Tests")]
+
+namespace ServiceLib.Common;
+
+/// <summary>Reads the system's full-tunnel routes without changing network settings.</summary>
+public static class WindowsSystemRouting
+{
+    internal record Adapter(string Name, string Description, NetworkInterfaceType Type, uint Index);
+    internal record Route(uint InterfaceIndex, IPAddress Destination, int PrefixLength, uint Metric);
+
+    // Separate installations must not reuse each other's TUN adapter, or mistake it for
+    // their own when choosing an upstream VPN. Keep the name stable across app restarts.
+    public static string GetTunInterfaceName(ECoreType coreType)
+    {
+        var directory = Path.GetFullPath(Utils.GetBaseDirectory()).TrimEnd('\\', '/').ToUpperInvariant();
+        var id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(directory)))[..8];
+        var suffix = coreType switch { ECoreType.Xray => "xray", ECoreType.mihomo => "mihomo", _ => "singbox" };
+        return $"v2rayN_{id}_{suffix}";
+    }
+
+    public static string GetTunAddress(string? configuredAddress, bool isWindows, bool ipv6)
+    {
+        var candidates = ipv6 ? Global.TunIPv6Address : Global.TunIPv4Address;
+        if (!configuredAddress.IsNullOrEmpty())
+        {
+            return configuredAddress;
+        }
+        if (!isWindows)
+        {
+            return candidates.First();
+        }
+        var ownInterfaces = new[] { GetTunInterfaceName(ECoreType.Xray), GetTunInterfaceName(ECoreType.sing_box), GetTunInterfaceName(ECoreType.mihomo) };
+        var addresses = NetworkInterface.GetAllNetworkInterfaces()
+            .Where(ni => ni.OperationalStatus == OperationalStatus.Up && !ownInterfaces.Contains(ni.Name, StringComparer.OrdinalIgnoreCase))
+            .SelectMany(ni => ni.GetIPProperties().UnicastAddresses)
+            .Select(ua => ua.Address);
+        return SelectTunAddress(candidates, addresses);
+    }
+
+    internal static string SelectTunAddress(IReadOnlyList<string> candidates, IEnumerable<IPAddress> addresses)
+    {
+        var occupied = addresses.ToList();
+        return candidates.First(candidate => !occupied.Any(IPNetwork2.Parse(candidate).Contains));
+    }
+
+    public static string? GetSystemVpnInterface()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return null;
+        }
+
+        try
+        {
+            List<Adapter> adapters = [];
+            foreach (var ni in NetworkInterface.GetAllNetworkInterfaces().Where(ni => ni.OperationalStatus == OperationalStatus.Up))
+            {
+                var adapter = new Adapter(ni.Name, ni.Description, ni.NetworkInterfaceType, 0);
+                if (!IsVpn(adapter))
+                {
+                    continue;
+                }
+                try
+                {
+                    var properties = ni.GetIPProperties();
+                    var index = ni.Supports(NetworkInterfaceComponent.IPv4)
+                        ? properties.GetIPv4Properties()!.Index
+                        : properties.GetIPv6Properties()?.Index ?? 0;
+                    adapters.Add(adapter with { Index = (uint)index });
+                }
+                catch (NetworkInformationException)
+                {
+                    // Windows exposes filter/miniport adapters without an IP stack.
+                    // One such adapter must not hide an otherwise working system VPN.
+                }
+            }
+            return SelectVpnInterface(adapters, ReadRoutes(),
+                [GetTunInterfaceName(ECoreType.Xray), GetTunInterfaceName(ECoreType.sing_box), GetTunInterfaceName(ECoreType.mihomo)]);
+        }
+        catch (Exception ex)
+        {
+            // Leave ordinary OS routing intact if route discovery is unavailable.
+            Logging.SaveLog(nameof(WindowsSystemRouting), ex);
+            return null;
+        }
+    }
+
+    internal static string? SelectVpnInterface(IEnumerable<Adapter> adapters, IReadOnlyList<Route> routes,
+        IReadOnlyList<string> ownInterfaces)
+    {
+        // An installed/up adapter alone is not evidence of a global VPN. Require a
+        // default route or both /1 routes (OpenVPN's redirect-gateway def1).
+        return adapters
+            .Where(a => !ownInterfaces.Contains(a.Name, StringComparer.OrdinalIgnoreCase) && IsVpn(a))
+            .Select(a => new
+            {
+                a.Name,
+                Routes = routes.Where(r => r.InterfaceIndex == a.Index).ToList(),
+            })
+            .SelectMany(a => a.Routes.GroupBy(r => r.Destination.AddressFamily)
+                .Where(HasFullCoverage)
+                .Select(group => new
+                {
+                    a.Name,
+                    Family = group.Key,
+                    Metric = group.Min(r => r.Metric),
+                }))
+            .OrderBy(a => a.Family == AddressFamily.InterNetwork ? 0 : 1)
+            .ThenBy(a => a.Metric)
+            .ThenBy(a => a.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(a => a.Name)
+            .FirstOrDefault();
+    }
+
+    private static bool IsVpn(Adapter adapter)
+    {
+        // Wintun reports IANA ifType propVirtual (53), which has no named .NET enum value.
+        if (adapter.Type is NetworkInterfaceType.Ppp or NetworkInterfaceType.Tunnel || (int)adapter.Type == 53)
+        {
+            return true;
+        }
+        var text = $"{adapter.Name} {adapter.Description}";
+        return new[] { "vpn", "wintun", "wireguard", "sing-tun", "tap-windows", "tun/tap", "virtual", "tunnel" }
+            .Any(keyword => text.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static bool HasFullCoverage(IEnumerable<Route> routes)
+    {
+        var halves = 0;
+        foreach (var route in routes)
+        {
+            var address = route.Destination.GetAddressBytes();
+            if (route.PrefixLength == 0 && address.All(b => b == 0))
+            {
+                return true;
+            }
+            if (route.PrefixLength == 1 && address.Skip(1).All(b => b == 0))
+            {
+                halves |= address[0] switch { 0 => 1, 128 => 2, _ => 0 };
+            }
+        }
+        return halves == 3;
+    }
+
+    internal static List<Route> ReadRoutes(bool includeSpecific = false)
+    {
+        var error = GetIpForwardTable2(0, out var table);
+        if (error != 0)
+        {
+            throw new Win32Exception((int)error);
+        }
+        try
+        {
+            var count = Marshal.ReadInt32(table);
+            var offset = Marshal.OffsetOf<NativeTable>(nameof(NativeTable.FirstRoute)).ToInt32();
+            var size = Marshal.SizeOf<NativeRoute>();
+            List<Route> routes = [];
+            for (var i = 0; i < count; i++)
+            {
+                var row = Marshal.PtrToStructure<NativeRoute>(table + offset + i * size);
+                var prefix = row.Destination;
+                if (row.Loopback != 0 || row.ValidLifetime == 0 || (!includeSpecific && prefix.PrefixLength > 1)
+                    || prefix.Address.Family is not (2 or 23))
+                {
+                    continue;
+                }
+                var address = prefix.Address.Family == 2
+                    ? new IPAddress(BitConverter.GetBytes(prefix.Address.IPv4))
+                    : new IPAddress([.. BitConverter.GetBytes(prefix.Address.IPv6Low), .. BitConverter.GetBytes(prefix.Address.IPv6High)]);
+                routes.Add(new Route(row.InterfaceIndex, address, prefix.PrefixLength, row.Metric));
+            }
+            return routes;
+        }
+        finally
+        {
+            FreeMibTable(table);
+        }
+    }
+
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 4)]
+    private struct NativeAddress
+    {
+        [FieldOffset(0)] public ushort Family;
+        [FieldOffset(4)] public uint IPv4;
+        [FieldOffset(8)] public ulong IPv6Low;
+        [FieldOffset(16)] public ulong IPv6High;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePrefix
+    {
+        public NativeAddress Address;
+        public byte PrefixLength;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativeRoute
+    {
+        public ulong InterfaceLuid;
+        public uint InterfaceIndex;
+        public NativePrefix Destination;
+        public NativeAddress NextHop;
+        public byte SitePrefixLength;
+        public uint ValidLifetime;
+        public uint PreferredLifetime;
+        public uint Metric;
+        public uint Protocol;
+        public byte Loopback;
+        public byte AutoconfigureAddress;
+        public byte Publish;
+        public byte Immortal;
+        public uint Age;
+        public uint Origin;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativeTable
+    {
+        public uint Count;
+        public NativeRoute FirstRoute;
+    }
+
+    [DllImport("iphlpapi.dll", ExactSpelling = true)]
+    private static extern uint GetIpForwardTable2(ushort family, out nint table);
+
+    [DllImport("iphlpapi.dll", ExactSpelling = true)]
+    private static extern void FreeMibTable(nint memory);
+}

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="StartAsAdministrator" xml:space="preserve"><value>همیشه با دسترسی مدیر اجرا شود</value></data>
+  <data name="AdministratorHint" xml:space="preserve"><value>از اجرای بعدی اعمال می‌شود. با نصب سرویس شبکه، این گزینه اختیاری است.</value></data>
+  <data name="KillSwitch" xml:space="preserve"><value>قطع اضطراری (Kill Switch)</value></data>
+  <data name="KillHint" xml:space="preserve"><value>اگر هسته، تونل یا برنامه ناگهان بسته شود، ترافیک مسدود می‌شود. توقف یا خروج دستی، مسدودیت را برمی‌دارد.</value></data>
+  <data name="ServiceTitle" xml:space="preserve"><value>سرویس شبکهٔ V2rayF</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>کنترل شبکه در اختیار نشست دیگری است. ابتدا اتصال را در همان نشست متوقف کنید.</value></data>
+  <data name="ServiceManaged" xml:space="preserve"><value>نصب‌شده برای همهٔ کاربران</value></data>
+  <data name="ServiceSetup" xml:space="preserve"><value>نصاب V2rayF را اجرا کنید و در بخش نصب برای همهٔ کاربران، سرویس شبکه را فعال کنید.</value></data>
+  <data name="ServiceInstalled" xml:space="preserve"><value>نصب شده</value></data>
+  <data name="ServiceMissing" xml:space="preserve"><value>نصب نشده</value></data>
+  <data name="RemoveService" xml:space="preserve"><value>حذف سرویس</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>سرویس شبکهٔ V2rayF از ویندوز حذف شود؟ برای استفاده از TUN دوباره به دسترسی مدیر نیاز دارید.</value></data>
+  <data name="StopFirst" xml:space="preserve"><value>برای حذف سرویس، ابتدا قطع اضطراری را خاموش و ذخیره کنید و اتصال را متوقف کنید.</value></data>
+  <data name="InstallTun" xml:space="preserve"><value>سرویس اختیاری شبکهٔ V2rayF نصب و TUN فعال شود؟ ویندوز برای نصب اجازه می‌گیرد. سرویس همراه ویندوز شروع می‌شود و برای استفاده از TUN و قطع اضطراری نیازی به اجرای دوبارهٔ برنامه ندارید. اتصال برای مدت کوتاهی متوقف می‌شود.</value></data>
+  <data name="InstallKill" xml:space="preserve"><value>سرویس اختیاری شبکهٔ V2rayF نصب و قطع اضطراری فعال شود؟ ویندوز برای نصب اجازه می‌گیرد. سرویس همراه ویندوز شروع می‌شود و در صورت توقف ناگهانی برنامه، تونل یا هسته، ترافیک را مسدود می‌کند. برای رفع مسدودیت دوباره وصل شوید یا توقف را بزنید.</value></data>
+  <data name="InstallEnable" xml:space="preserve"><value>نصب و فعال‌سازی</value></data>
+  <data name="UseAdminOnce" xml:space="preserve"><value>این بار با دسترسی مدیر</value></data>
+  <data name="WithoutService" xml:space="preserve"><value>بدون نصب</value></data>
+  <data name="ServiceUnavailable" xml:space="preserve"><value>سرویس شبکه در دسترس نیست. وضعیت سرویس را بررسی و برنامه را دوباره باز کنید.</value></data>
+  <data name="BundleMismatch" xml:space="preserve"><value>نصب انجام نشد. فایل‌های اصلی sing-box را از بستهٔ برنامه بازیابی و دوباره تلاش کنید.</value></data>
+  <data name="CrashBlocked" xml:space="preserve"><value>شبکه مسدود شد. دوباره وصل شوید یا برای رفع مسدودیت، توقف را بزنید.</value></data>
+  <data name="RestartForTun" xml:space="preserve"><value>برای فعال کردن TUN به دسترسی مدیر نیاز است. برنامه با این دسترسی دوباره اجرا شود و TUN برای این نشست فعال شود؟ اتصال برای مدت کوتاهی متوقف می‌شود. ویندوز هم از شما اجازه می‌گیرد.</value></data>
+  <data name="RestartAndEnable" xml:space="preserve"><value>اجرای دوباره و فعال کردن TUN</value></data>
+  <data name="RestartFailed" xml:space="preserve"><value>اجرای دوباره با دسترسی مدیر انجام نشد. با همان حساب ویندوز دوباره تلاش کنید.</value></data>
+  <data name="StartedInProxy" xml:space="preserve"><value>برنامه در حالت پروکسی اجرا شد. برای نصب سرویس یا اجرای دوباره با دسترسی مدیر، TUN را انتخاب کنید.</value></data>
+  <data name="CoreRunning" xml:space="preserve"><value>هسته روشن</value></data>
+  <data name="CoreStopped" xml:space="preserve"><value>هسته خاموش</value></data>
+  <data name="Starting" xml:space="preserve"><value>در حال راه‌اندازی…</value></data>
+  <data name="Stopping" xml:space="preserve"><value>در حال توقف…</value></data>
+  <data name="Start" xml:space="preserve"><value>شروع</value></data>
+  <data name="Stop" xml:space="preserve"><value>توقف</value></data>
+  <data name="CoreStatusTip" xml:space="preserve"><value>وضعیت فرایند هستهٔ محلی را نشان می‌دهد. دسترسی به اینترنت جداگانه بررسی می‌شود؛ برای آزمون روی نام سرور کلیک کنید.</value></data>
+  <data name="Notifications" xml:space="preserve"><value>اعلان‌ها</value></data>
+  <data name="ActivityLog" xml:space="preserve"><value>گزارش فعالیت</value></data>
+  <data name="PreviousGroups" xml:space="preserve"><value>گروه‌های قبلی</value></data>
+  <data name="NextGroups" xml:space="preserve"><value>گروه‌های بعدی</value></data>
+  <data name="SearchServers" xml:space="preserve"><value>جست‌وجوی سرورها</value></data>
+  <data name="ServerCountOne" xml:space="preserve"><value>{0} سرور</value></data>
+  <data name="ServerCountOther" xml:space="preserve"><value>{0} سرور</value></data>
+  <data name="TestLatency" xml:space="preserve"><value>آزمون تأخیر</value></data>
+  <data name="MenuRename" xml:space="preserve"><value>تغییر نام</value></data>
+  <data name="MenuAddMembers" xml:space="preserve"><value>افزودن اعضا</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>تنظیمات</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>اتصال</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>ویرایش</value></data>
+  <data name="CopyLink" xml:space="preserve"><value>کپی لینک</value></data>
+  <data name="Organize" xml:space="preserve"><value>سازمان‌دهی</value></data>
+  <data name="ShareExport" xml:space="preserve"><value>اشتراک‌گذاری و خروجی</value></data>
+  <data name="MoveToSubscription" xml:space="preserve"><value>انتقال به اشتراک</value></data>
+  <data name="DeleteProxy" xml:space="preserve"><value>حذف پروکسی</value></data>
+  <data name="DeleteProxies" xml:space="preserve"><value>حذف پروکسی‌ها</value></data>
+  <data name="Tests" xml:space="preserve"><value>تست‌ها</value></data>
+  <data name="AddServer" xml:space="preserve"><value>افزودن سرور</value></data>
+  <data name="Name" xml:space="preserve"><value>نام</value></data>
+  <data name="Latency" xml:space="preserve"><value>تأخیر</value></data>
+  <data name="NoServers" xml:space="preserve"><value>هنوز سروری وجود ندارد. سرور اضافه کنید یا از کلیپ‌بورد وارد کنید.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>سروری مطابق با جست‌وجو یا گروه انتخاب‌شده پیدا نشد.</value></data>
+  <data name="NoActiveServer" xml:space="preserve"><value>سرور فعالی وجود ندارد</value></data>
+  <data name="MoreActions" xml:space="preserve"><value>گزینه‌های بیشتر</value></data>
+  <data name="Off" xml:space="preserve"><value>خاموش</value></data>
+  <data name="On" xml:space="preserve"><value>روشن</value></data>
+  <data name="Unchanged" xml:space="preserve"><value>بدون تغییر</value></data>
+  <data name="Failed" xml:space="preserve"><value>ناموفق</value></data>
+  <data name="DefaultServer" xml:space="preserve"><value>پیش‌فرض</value></data>
+  <data name="ConnectVia" xml:space="preserve"><value>اتصال از طریق…</value></data>
+  <data name="SaveAndConnect" xml:space="preserve"><value>ذخیره و اتصال</value></data>
+  <data name="EntryProxy" xml:space="preserve"><value>۱. پروکسی ورودی</value></data>
+  <data name="ExitProxy" xml:space="preserve"><value>۲. پروکسی خروجی</value></data>
+  <data name="ChooseEntry" xml:space="preserve"><value>پروکسی واسطه را انتخاب کنید</value></data>
+  <data name="SwapProxies" xml:space="preserve"><value>جابه‌جایی</value></data>
+  <data name="ChainName" xml:space="preserve"><value>نام زنجیره</value></data>
+  <data name="ChainDescription" xml:space="preserve"><value>یک اتصال جدا با دو پروکسی موجود بسازید. پروکسی ورودی به پروکسی خروجی وصل می‌شود.</value></data>
+  <data name="ThisDevice" xml:space="preserve"><value>این دستگاه</value></data>
+  <data name="Internet" xml:space="preserve"><value>اینترنت</value></data>
+  <data name="ChainCore" xml:space="preserve"><value>هسته: {0}</value></data>
+  <data name="ChainSameMember" xml:space="preserve"><value>دو پروکسی متفاوت انتخاب کنید.</value></data>
+  <data name="ChainOrdinaryOnly" xml:space="preserve"><value>پروفایل‌های تکی سرور را انتخاب کنید. برای گروه‌ها و outboundهای سفارشی از ویرایشگر پیشرفتهٔ Proxy Chain استفاده کنید.</value></data>
+  <data name="ChainNoCompatibleCore" xml:space="preserve"><value>هیچ هستهٔ پشتیبانی‌شده‌ای با هر دو پروکسی سازگار نیست. پروکسی ورودی دیگری انتخاب کنید.</value></data>
+  <data name="ChainUdpThroughHttp" xml:space="preserve"><value>این پروکسی خروجی به اتصال UDP نیاز دارد که پروکسی ورودی HTTP نمی‌تواند عبور دهد. پروکسی ورودی دیگری انتخاب کنید.</value></data>
+  <data name="ChainMembersChanged" xml:space="preserve"><value>یکی از پروکسی‌های انتخاب‌شده حذف یا جایگزین شده است. پنجره را ببندید و پروکسی‌ها را دوباره انتخاب کنید.</value></data>
+  <data name="ChainNeedsTwo" xml:space="preserve"><value>پیش از ساختن زنجیره، یک پروفایل تکی سرور دیگر اضافه کنید.</value></data>
+  <data name="ChainNoEntriesInGroup" xml:space="preserve"><value>در این گروه پروکسی ورودی دیگری وجود ندارد. گروه دیگری را انتخاب کنید.</value></data>
+  <data name="Advanced" xml:space="preserve"><value>پیشرفته</value></data>
+  <data name="RouteEntry" xml:space="preserve"><value>ورودی</value></data>
+  <data name="RouteExit" xml:space="preserve"><value>خروجی</value></data>
+  <data name="RouteChoose" xml:space="preserve"><value>پایین انتخاب کنید</value></data>
+  <data name="ChainNameRequired" xml:space="preserve"><value>نام زنجیره را در بخش پیشرفته وارد کنید.</value></data>
+</root>

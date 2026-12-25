@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <NetworkSourcesRoot>$(MSBuildThisFileDirectory)</NetworkSourcesRoot>
+    <FrameworkRoot>$(SystemRoot)\Microsoft.NET\Framework64\v4.0.30319</FrameworkRoot>
+  </PropertyGroup>
+  <Target Name="BuildNetworkService" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <ServiceSource Include="$(NetworkSourcesRoot)*.cs;Common\WindowsSwitchBlock.cs;Services\WindowsJobService.cs" />
+      <ServiceRef Include="$(FrameworkRoot)\mscorlib.dll;$(FrameworkRoot)\System.dll;$(FrameworkRoot)\System.Core.dll;$(FrameworkRoot)\System.ServiceProcess.dll;$(FrameworkRoot)\System.Web.Extensions.dll;$(FrameworkRoot)\System.Web.dll" />
+    </ItemGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Csc Sources="@(ServiceSource)" References="@(ServiceRef)" NoStandardLib="true" NoConfig="true"
+         TargetType="winexe" Platform="x64" DefineConstants="NETWORK_SERVICE" Optimize="true"
+         LangVersion="latest" Nullable="annotations" Deterministic="true" UseSharedCompilation="false"
+         OutputAssembly="$(IntermediateOutputPath)V2rayF.Network.exe" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(IntermediateOutputPath)V2rayF.Network.exe" LogicalName="V2rayF.Network.exe" />
+    </ItemGroup>
+  </Target>
+</Project>

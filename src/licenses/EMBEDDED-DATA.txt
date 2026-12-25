@@ -1,0 +1,67 @@
+V2rayF Beta 2 | Embedded resources and certificate data | 21 December 2026
+
+Keep this notice, CDLA-Permissive-2.0.txt and Chromium-LICENSE.txt with
+the application and source. These resources are separate from the
+routing databases under bin. For those files see ROUTING-SOURCES.txt.
+
+The following v2rayN resources match the public v2rayN 7.25.6 source.
+Their full, editable data is in the corresponding V2rayF source package.
+https://github.com/2dust/v2rayN/tree/91d1cbe55aeb5fc416353e10b7fa29c2299b9c98/v2rayN/ServiceLib/Sample
+The original root store exporter and attribution can be read here.
+https://github.com/2dust/v2rayN/blob/91d1cbe55aeb5fc416353e10b7fa29c2299b9c98/.github/scripts/UpdateCert.cs
+
+Common CA Database (CCADB) | Sample/mozilla_roots_pem | 118 public roots
+https://www.ccadb.org/
+https://ccadb.my.salesforce-sites.com/mozilla/IncludedRootsPEMTxt?TrustBitsInclude=Websites
+Community Data License Agreement - Permissive, Version 2.0
+https://cdla.dev/permissive-2-0/
+The complete agreement is in CDLA-Permissive-2.0.txt.
+The names and trademarks of CCADB contributors may not be used to endorse
+or promote products derived from this data without prior written permission.
+
+Chromium Root Store | Sample/chrome_roots_pem | 95 public roots
+Copyright (c) The Chromium Authors. BSD 3-Clause.
+https://chromium.googlesource.com/chromium/src/+/main/net/data/ssl/chrome_root_store/root_store.certs
+https://chromium.googlesource.com/chromium/src/+/main/LICENSE
+See Chromium-LICENSE.txt for the copyright, permission and disclaimer.
+
+Proxy auto-configuration | Sample/pac
+The original PAC script and editable merged rules are included in source.
+https://github.com/2dust/v2rayN/pull/6924
+https://github.com/2dust/v2rayN/commit/7f07279a4c20b1f15a765fe66f8496d96b7ff94b
+Upstream describes its list as merged and deduplicated. This older
+September 2025 resource is independent of the December 2026 GeoSite
+snapshot. Keep the following credits with the PAC list.
+GFWList authors and contributors | GNU LGPL 2.1
+https://github.com/gfwlist/gfwlist
+Loukky and gfwlist-by-loukky contributors | GNU LGPL 2.1
+https://github.com/Loukky/gfwlist-by-loukky
+Loyalsoldier/v2ray-rules-dat contributors | GNU GPL 3
+https://github.com/Loyalsoldier/v2ray-rules-dat
+See GFWList-LGPL-2.1.txt, ../LICENSE.txt and ROUTING-SOURCES.txt.
+The PAC compatibility code cites the MDN String.prototype.endsWith
+example. MDN contributors place such modern examples under CC0.
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/endsWith
+https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Other application resources
+
+The remaining configuration samples, translations, templates and
+legacy icons follow the v2rayN source distribution. See ../LICENSE.txt.
+The Windows frontend and installer use the V2rayF project artwork.
+The Noto Sans SC font, country flags and GlobalHotKeys source retain
+their own terms. See NotoSansSC-OFL.txt, flag-icons.txt and GlobalHotKeys.txt.
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+https://github.com/lipis/flag-icons/tree/v7.3.2
+https://github.com/2dust/GlobalHotKeys
+
+SQLite | e_sqlite3.dll
+The Windows build uses Repobot.SQLite.Unofficial 3.54.1. The wrapper and
+native package entries are listed separately in NUGET-SOURCES.txt.
+For the package terms see Unlicense.txt. For SQLite itself see
+https://www.sqlite.org/copyright.html
+
+See NUGET-SOURCES.txt, NUGET-ADDITIONAL.txt and ../THIRD-PARTY-NOTICES.txt
+for other .NET, graphics and database packages. Build-only dependencies
+in the inventory do not imply installation on the user's system.

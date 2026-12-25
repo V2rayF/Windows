@@ -1,0 +1,87 @@
+V2rayF Beta 2 | Offline revision 9 | Windows x64 | 21 December 2026
+
+Engine sources, build instructions and routing data
+
+See GO-MODULES.txt, GO-NOTICES.txt, GO-RUNTIME.txt and CHROMIUM-NOTICES.txt
+for dependency sources, additional copyright notices and license texts.
+
+The engines run as separate programs. Their upstream licenses apply to
+them individually. Keep these notices, the license files and working
+source links with the binaries. The engine ZIPs are build inputs only.
+The named V2rayF source archive contains the application and Setup.
+A copy of GPL version 3 is in ../LICENSE.txt.
+
+For 23 original files and two locally rebuilt rules, the upstream input is v2rayN-windows-64.zip from
+https://github.com/2dust/v2rayN-core-bin/tree/dba8f9b8c4ab05a679bfea57c65548f4734a0fc3
+SHA-256 67EC1E13DE9AEF377ECE98F2AFB55AA7FDEEE89E5FC262662B2EF00F759DC93F
+The build verifies all 25 final files against installer/cores.sha256.
+See ROUTING-SOURCES.txt for the two replacements and editable sources.
+The upstream UWP helper is excluded. No connection profiles are supplied.
+
+For each engine, download the source archive below, keep the module
+manifests and dependency versions, and use the linked upstream release
+workflow for the Windows amd64 target. The executables are unmodified.
+The corresponding official Windows archives were checked against the
+publisher's SHA-256 values and the packaged executables matched byte for byte.
+
+Xray 26.11.9 | XTLS contributors | MPL 2.0 | Xray-MPL-2.0.txt
+https://github.com/XTLS/Xray-core/archive/676eaf66f8f05d4d558ee7a74b4736623d3feeb9.zip
+https://github.com/XTLS/Xray-core/blob/676eaf66f8f05d4d558ee7a74b4736623d3feeb9/.github/workflows/release.yml
+https://github.com/XTLS/Xray-core/releases/tag/v26.11.9
+
+sing-box 1.14.3 | SagerNet | GPL v3 or later | sing-box-LICENSE.txt
+Retain the upstream name and association restriction in the notice.
+https://github.com/SagerNet/sing-box/archive/7054cac5124465ffdb145870d7c01885566711b1.zip
+https://github.com/SagerNet/sing-box/blob/7054cac5124465ffdb145870d7c01885566711b1/.github/workflows/build.yml
+https://github.com/SagerNet/sing-box/releases/tag/v1.14.3
+libcronet.dll matches the Windows amd64 release above. For the Go
+bindings, build instructions and pinned native submodule, see
+https://github.com/SagerNet/cronet-go/tree/0d28acc44093df24b2526dea3d6ffefd6b0a54f0
+https://github.com/SagerNet/naiveproxy/tree/72a06c9fca0e2d228588c7f3074bf7efff3ff686
+See cronet-go-LICENSE.txt, naiveproxy-LICENSE.txt and Chromium-LICENSE.txt.
+
+Mihomo 1.19.29 | MetaCubeX contributors | GPL v3 | Mihomo-GPL-3.0.txt
+https://github.com/MetaCubeX/mihomo/archive/e26714a181ac0e2fa803453c0a8e9a9ce94e31cb.zip
+https://github.com/MetaCubeX/mihomo/blob/e26714a181ac0e2fa803453c0a8e9a9ce94e31cb/.github/workflows/build.yml
+https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.29
+Use the amd64 job. Its Update CA step replaces the certificate bundle
+before compilation. The released binary carries the modified-tree flag.
+Our copy matches the official mihomo-windows-amd64-v1.19.29.zip executable.
+
+Wintun 0.14.1 | WireGuard LLC | Wintun-Binaries.txt
+The unmodified AMD64 DLL is distributed with Xray for use via the
+Wintun API. The prebuilt binary license applies.
+https://www.wintun.net/builds/wintun-0.14.1.zip
+
+Routing data
+
+This product includes GeoLite Data created by MaxMind, available from
+https://www.maxmind.com/ . The upstream projects convert, combine and
+extend country and network data. V2rayF redistributes their selected
+IP databases unchanged. Copyrightable GeoLite elements are available under
+Creative Commons Attribution-ShareAlike 4.0 International.
+See GeoLite-CC-BY-SA-4.0.txt and https://creativecommons.org/licenses/by-sa/4.0/
+The customized Country.mmdb build timestamp is 17 December 2026 UTC.
+
+Use current data. Replace outdated GeoLite data promptly and remove old
+copies within 30 days of a newer database release under the GeoLite terms.
+Do not use IP geolocation to identify a household or determine eligibility
+for credit, housing, employment or insurance.
+https://www.maxmind.com/en/geolite/eula
+https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/
+
+Upstream data sources and generation scripts
+https://github.com/2dust/v2rayN-core-bin/blob/dba8f9b8c4ab05a679bfea57c65548f4734a0fc3/.github/workflows/update-rules.yml
+Country.mmdb and geoip-only-cn-private.dat
+https://github.com/Loyalsoldier/geoip/tree/8ab0c3ed11e36face92230aebb10ef45c22c7df7
+geoip.dat and geosite.dat
+https://github.com/Loyalsoldier/v2ray-rules-dat
+https://github.com/v2fly/domain-list-community
+geoip.metadb
+https://github.com/MetaCubeX/meta-rules-dat
+SRS conversions of GeoIP and GeoSite lists
+https://github.com/2dust/sing-box-rules
+https://github.com/Loyalsoldier/v2ray-rules-dat
+The rules projects include separate licensing for code and underlying
+data. Keep the original data credits and the included GPL v3, CC BY-SA
+4.0 and domain-list-community MIT license texts with these files.

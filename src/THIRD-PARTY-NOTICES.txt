@@ -1,0 +1,292 @@
+V2rayF 1.0.0-beta.2 | Windows x64 | Modified 21 December 2026
+
+Independent Windows fork of https://github.com/2dust/v2rayN
+Copyright © 2017–2026 2dust and contributors. Changes © 2026 V2rayF contributors.
+GNU General Public License v3. See LICENSE.txt. Distributed without warranty.
+The source ZIP beside the binary includes the matching application source,
+build scripts, GlobalHotKeys source and Windows assets.
+
+GlobalHotKeys   https://github.com/2dust/GlobalHotKeys   licenses/GlobalHotKeys.txt
+flag-icons 7.3.2   https://github.com/lipis/flag-icons   licenses/flag-icons.txt
+Noto Sans SC   https://github.com/google/fonts   licenses/NotoSansSC-OFL.txt
+
+Offline revision 9. The offline payload contains Xray 26.11.9,
+sing-box 1.14.3, Mihomo 1.19.29, libcronet, Wintun and routing data.
+23 files are unchanged. V2rayF rebuilt the ads group of geosite.dat
+and geosite-category-ads-all.srs. No profiles are included.
+See licenses/ROUTING-SOURCES.txt for these changes, the GFWList
+contributors (LGPL 2.1), The EasyList authors (https://easylist.to/),
+EasyList China contributors (GPL 3 option) and other list credits.
+See licenses/GO-MODULES.txt, GO-NOTICES.txt and GO-RUNTIME.txt for Go.
+For libcronet also keep licenses/CHROMIUM-NOTICES.txt.
+For .NET see licenses/NUGET-SOURCES.txt and NUGET-ADDITIONAL.txt.
+For embedded data including the CCADB and Chromium certificate stores
+and PAC rules see licenses/EMBEDDED-DATA.txt. Retain the complete
+licenses/CDLA-Permissive-2.0.txt and licenses/Chromium-LICENSE.txt.
+See licenses/ENGINE-SOURCES.txt for exact revisions, build instructions,
+source downloads, licensing terms and the upstream data pipeline.
+See installer/cores.sha256 in the source ZIP for individual hashes.
+
+This product includes GeoLite Data created by MaxMind, available from
+https://www.maxmind.com/ . Upstream conversions include country and
+routing lists. See licenses/GeoLite-CC-BY-SA-4.0.txt and the data update
+requirements in licenses/ENGINE-SOURCES.txt.
+
+.NET and NuGet dependencies
+The following inventory is based on the Windows release dependency graph.
+Some dependencies are used only during compilation. See licenses/ for the
+included license and notice files. The MIT terms in Avalonia-MIT.txt apply
+to MIT entries with each respective copyright and author listed below.
+Apache-2.0.txt, Unlicense.txt and NLog-BSD-3-Clause.txt contain the other
+standard terms. Package-specific license files take precedence.
+
+Microsoft.NETCore.App.Runtime.win-x64 10.0.14 | MIT | https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.14
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/Microsoft.NETCore.App.Runtime.win-x64-LICENSE.txt
+licenses/Microsoft.NETCore.App.Runtime.win-x64-THIRD-PARTY-NOTICES.txt
+
+Avalonia 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.Angle.Windows.Natives 2.1.27548.20260419 | LICENSE | https://www.nuget.org/packages/Avalonia.Angle.Windows.Natives/2.1.27548.20260419
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+licenses/Avalonia.Angle.Windows.Natives-LICENSE.txt
+
+Avalonia.AvaloniaEdit 12.0.0 | MIT | https://www.nuget.org/packages/Avalonia.AvaloniaEdit/12.0.0
+Authors: Avalonia Team
+Copyright 2017-2026 © The AvaloniaUI Project
+
+Avalonia.Desktop 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.Desktop/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.FreeDesktop 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.FreeDesktop/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.FreeDesktop.AtSpi 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.FreeDesktop.AtSpi/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.HarfBuzz 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.HarfBuzz/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.Native 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.Native/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.Remote.Protocol 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.Remote.Protocol/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.Skia 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.Skia/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.Win32 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.Win32/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+Avalonia.X11 12.1.5 | MIT | https://www.nuget.org/packages/Avalonia.X11/12.1.5
+Authors: Avalonia Team
+Copyright 2013-2026 © The AvaloniaUI Project
+
+CliWrap 3.10.5 | MIT | https://www.nuget.org/packages/CliWrap/3.10.5
+Authors: Tyrrrz
+Copyright (C) Oleksii Holub
+
+DialogHost.Avalonia 0.12.3 | MIT | https://www.nuget.org/packages/DialogHost.Avalonia/0.12.3
+Authors: SKProCH
+
+Downloader 6.0.1 | MIT | https://www.nuget.org/packages/Downloader/6.0.1
+Authors: Behzad Khosravifar
+Copyright (C) 2019-2026 Behzad Khosravifar
+licenses/Downloader-LICENSE.txt
+
+HarfBuzzSharp 8.3.1.3 | MIT | https://www.nuget.org/packages/HarfBuzzSharp/8.3.1.3
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/HarfBuzzSharp-LICENSE.txt
+
+HarfBuzzSharp.NativeAssets.Win32 8.3.1.3 | MIT | https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32/8.3.1.3
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/HarfBuzzSharp.NativeAssets.Win32-LICENSE.txt
+licenses/HarfBuzzSharp.NativeAssets.Win32-THIRD-PARTY-NOTICES.txt
+
+IPNetwork2 5.0.1 | BSD-2-Clause | https://www.nuget.org/packages/IPNetwork2/5.0.1
+Authors: Luc Dvchosal
+Copyright 2025
+licenses/IPNetwork2-LICENSE.txt
+
+Irihi.Avalonia.Shared 0.5.0 | MIT | https://www.nuget.org/packages/Irihi.Avalonia.Shared/0.5.0
+Authors: IRIHI Technology Co., Ltd.
+licenses/Irihi.Avalonia.Shared-LICENSE.txt
+
+MicroCom.Runtime 0.11.6 | MIT | https://www.nuget.org/packages/MicroCom.Runtime/0.11.6
+Authors: MicroCom.Runtime
+Copyright 2021 © Nikita Tsukanov
+
+Microsoft.Extensions.DependencyInjection.Abstractions 10.0.12 | MIT | https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/Microsoft.Extensions.DependencyInjection.Abstractions-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Abstractions 10.0.12 | MIT | https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/10.0.12
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/Microsoft.Extensions.Logging.Abstractions-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Win32.SystemEvents 6.0.0 | MIT | https://www.nuget.org/packages/Microsoft.Win32.SystemEvents/6.0.0
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/Microsoft.Win32.SystemEvents-LICENSE.txt
+licenses/Microsoft.Win32.SystemEvents-THIRD-PARTY-NOTICES.txt
+
+NLog 6.2.2 | BSD-3-Clause | https://www.nuget.org/packages/NLog/6.2.2
+Authors: Jarek Kowalski,Kim Christensen,Julian Verdurmen
+Copyright (c) 2004-2026 NLog Project - https://nlog-project.org/
+
+ProDataGrid 12.1.5 | MIT | https://www.nuget.org/packages/ProDataGrid/12.1.5
+Authors: Wiesław Šoltés
+Copyright 2026 © Wiesław Šoltés
+
+ProDataGrid.FormulaEngine 12.1.5 | MIT | https://www.nuget.org/packages/ProDataGrid.FormulaEngine/12.1.5
+Authors: Wiesław Šoltés
+Copyright 2026 © Wiesław Šoltés
+
+ProDataGrid.FormulaEngine.Excel 12.1.5 | MIT | https://www.nuget.org/packages/ProDataGrid.FormulaEngine.Excel/12.1.5
+Authors: Wiesław Šoltés
+Copyright 2026 © Wiesław Šoltés
+
+QRCoder 1.8.0 | MIT | https://www.nuget.org/packages/QRCoder/1.8.0
+Authors: Raffael Herrmann, Shane Krueger
+Copyright © 2013-2025 Raffael Herrmann. Copyright © 2024-2025 Shane Krueger. All rights reserved.
+licenses/QRCoder-LICENSE.txt
+
+ReactiveUI 26.0.1 | MIT | https://www.nuget.org/packages/ReactiveUI/26.0.1
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+ReactiveUI.Avalonia 12.1.6 | MIT | https://www.nuget.org/packages/ReactiveUI.Avalonia/12.1.6
+Authors: ReactiveUI and Avalonia Teams, and Contributors
+Copyright (c) 2019-2026 ReactiveUI and Avalonia Teams, and Contributors
+
+ReactiveUI.Binding 9.1.0 | MIT | https://www.nuget.org/packages/ReactiveUI.Binding/9.1.0
+Authors: Glenn Watson
+Copyright (c) 2026 ReactiveUI Association Inc
+
+ReactiveUI.Binding.Avalonia 9.1.0 | MIT | https://www.nuget.org/packages/ReactiveUI.Binding.Avalonia/9.1.0
+Authors: Glenn Watson
+Copyright (c) 2026 ReactiveUI Association Inc
+
+ReactiveUI.Core 26.0.1 | MIT | https://www.nuget.org/packages/ReactiveUI.Core/26.0.1
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+ReactiveUI.Disposables 9.0.0 | MIT | https://www.nuget.org/packages/ReactiveUI.Disposables/9.0.0
+Authors: ReactiveUI Association Inc
+Copyright (c) ReactiveUI Association Inc 2026
+
+ReactiveUI.Primitives 9.0.0 | MIT | https://www.nuget.org/packages/ReactiveUI.Primitives/9.0.0
+Authors: ReactiveUI Association Inc
+Copyright (c) ReactiveUI Association Inc 2026
+
+ReactiveUI.Primitives.Avalonia 9.0.0 | MIT | https://www.nuget.org/packages/ReactiveUI.Primitives.Avalonia/9.0.0
+Authors: ReactiveUI Association Inc
+Copyright (c) ReactiveUI Association Inc 2026
+
+ReactiveUI.Primitives.Core 9.0.0 | MIT | https://www.nuget.org/packages/ReactiveUI.Primitives.Core/9.0.0
+Authors: ReactiveUI Association Inc
+Copyright (c) ReactiveUI Association Inc 2026
+
+ReactiveUI.SourceGenerators 4.2.0 | MIT | https://www.nuget.org/packages/ReactiveUI.SourceGenerators/4.2.0
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+Repobot.SQLite.Unofficial 3.54.1 | Unlicense | https://www.nuget.org/packages/Repobot.SQLite.Unofficial/3.54.1
+Authors: Repobot
+
+Semi.Avalonia 12.1.0.1 | MIT | https://www.nuget.org/packages/Semi.Avalonia/12.1.0.1
+Authors: IRIHI Technology Co., Ltd.
+licenses/Semi.Avalonia-LICENSE.txt
+
+Semi.Avalonia.AvaloniaEdit 12.0.0 | LICENSE | https://www.nuget.org/packages/Semi.Avalonia.AvaloniaEdit/12.0.0
+Authors: IRIHI Technology Co., Ltd.
+licenses/Semi.Avalonia.AvaloniaEdit-LICENSE.txt
+
+Semi.Avalonia.DataGrid 12.1.0.1 | MIT | https://www.nuget.org/packages/Semi.Avalonia.DataGrid/12.1.0.1
+Authors: IRIHI Technology Co., Ltd.
+licenses/Semi.Avalonia.DataGrid-LICENSE.txt
+
+SkiaSharp 3.119.4 | MIT | https://www.nuget.org/packages/SkiaSharp/3.119.4
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/SkiaSharp-LICENSE.txt
+
+SkiaSharp.NativeAssets.Win32 3.119.4 | MIT | https://www.nuget.org/packages/SkiaSharp.NativeAssets.Win32/3.119.4
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/SkiaSharp.NativeAssets.Win32-LICENSE.txt
+licenses/SkiaSharp.NativeAssets.Win32-THIRD-PARTY-NOTICES.txt
+
+Splat 21.0.0 | MIT | https://www.nuget.org/packages/Splat/21.0.0
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+Splat.Builder 21.0.0 | MIT | https://www.nuget.org/packages/Splat.Builder/21.0.0
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+Splat.Core 21.0.0 | MIT | https://www.nuget.org/packages/Splat.Core/21.0.0
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+Splat.Logging 21.0.0 | MIT | https://www.nuget.org/packages/Splat.Logging/21.0.0
+Authors: .NET Foundation and Contributors
+Copyright (c) .NET Foundation and Contributors
+
+sqlite-net-e 1.11.285 | LICENSE.txt | https://www.nuget.org/packages/sqlite-net-e/1.11.285
+Authors: SQLite-net
+licenses/sqlite-net-e-LICENSE.txt
+
+SQLitePCLRaw.config.e_sqlite3 3.0.3 | Apache-2.0 | https://www.nuget.org/packages/SQLitePCLRaw.config.e_sqlite3/3.0.3
+Authors: Eric Sink
+Copyright 2014-2026 SourceGear, LLC
+
+SQLitePCLRaw.core 3.0.3 | Apache-2.0 | https://www.nuget.org/packages/SQLitePCLRaw.core/3.0.3
+Authors: Eric Sink
+Copyright 2014-2025 SourceGear, LLC
+
+SQLitePCLRaw.provider.e_sqlite3 3.0.3 | Apache-2.0 | https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlite3/3.0.3
+Authors: Eric Sink
+Copyright 2014-2025 SourceGear, LLC
+
+System.Drawing.Common 6.0.0 | MIT | https://www.nuget.org/packages/System.Drawing.Common/6.0.0
+Authors: Microsoft
+© Microsoft Corporation. All rights reserved.
+licenses/System.Drawing.Common-LICENSE.txt
+licenses/System.Drawing.Common-THIRD-PARTY-NOTICES.txt
+
+Tmds.DBus.Protocol 0.94.1 | MIT | https://www.nuget.org/packages/Tmds.DBus.Protocol/0.94.1
+Authors: Tom Deseyn
+Tom Deseyn
+
+WebDav.Client 2.9.0 | MIT | https://www.nuget.org/packages/WebDav.Client/2.9.0
+Authors: skazantsev
+Copyright © 2022 skazantsev
+licenses/WebDav.Client-LICENSE.txt
+
+YamlDotNet 18.1.0 | MIT | https://www.nuget.org/packages/YamlDotNet/18.1.0
+Authors: Antoine Aubry
+Copyright (c) Antoine Aubry and contributors
+
+ZXing.Net 0.16.11 | Apache-2.0 | https://www.nuget.org/packages/ZXing.Net/0.16.11
+Authors: Michael Jahn
+
+ZXing.Net.Bindings.SkiaSharp 0.16.22 | Apache-2.0 | https://www.nuget.org/packages/ZXing.Net.Bindings.SkiaSharp/0.16.22
+Authors: Michael Jahn
