@@ -5,6 +5,21 @@ public sealed record SessionRoute(string RuntimeId, IReadOnlyList<string> Ids)
 {
     public string ExitId => Ids[^1];
 
+    /// <summary>Map each original hop once, preserving order. A collision rejects the entire route.</summary>
+    public static string[]? RemapIds(IReadOnlyList<string> ids, IReadOnlyDictionary<string, string> replacements)
+    {
+        var mapped = new string[ids.Count];
+        var seen = new HashSet<string>(ids.Count, StringComparer.Ordinal);
+        for (var i = 0; i < ids.Count; i++)
+        {
+            var id = ids[i];
+            var next = replacements.GetValueOrDefault(id, id);
+            if (!seen.Add(next)) return null;
+            mapped[i] = next;
+        }
+        return mapped;
+    }
+
     private static string Text(string en, string fa) =>
         System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa" ? fa : en;
 

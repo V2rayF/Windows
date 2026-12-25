@@ -17,7 +17,7 @@ using Shape = System.Windows.Shapes.Path;
 
 [assembly: AssemblyCompany("V2rayF contributors")]
 [assembly: AssemblyProduct("V2rayF")]
-[assembly: AssemblyVersion("1.0.0.2")]
+[assembly: AssemblyVersion(Installer.Version)]
 [assembly: AssemblyInformationalVersion(Installer.Version)]
 #if REMOVE
 [assembly: AssemblyTitle("Uninstall V2rayF")]

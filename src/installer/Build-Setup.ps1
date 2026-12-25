@@ -8,7 +8,7 @@ $broker = (Resolve-Path -LiteralPath $NetworkService).Path
 if ([Reflection.AssemblyName]::GetAssemblyName($broker).Name -ne 'V2rayF.Network') { throw 'Unexpected network service' }
 $zip = (Resolve-Path -LiteralPath $Portable).Path
 $brand = (Resolve-Path -LiteralPath $Branding).Path
-$version = '1.0.0-beta.2'
+$version = '1.0.0'
 $id = "V2rayF-$version"
 $work = New-Item -ItemType Directory -Path $Output
 $target = Join-Path $work.FullName "$id-offline-setup-windows-x64.exe"

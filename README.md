@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10"><img src="docs/images/download-beta.svg" width="318" alt="Download Beta 2 for Windows x64"></a>
+  <a href="https://github.com/V2rayF/Windows/releases/tag/v1.0.0"><img src="docs/images/download-beta.svg" width="318" alt="Download 1.0.0 for Windows x64"></a>
 </p>
 
 ## Build proxy chains visually
@@ -23,18 +23,18 @@ Websites see the Amsterdam exit’s public IP for requests that follow this rout
 
 [Chain setup and troubleshooting](docs/PROXY-CHAINS.md) · [V2rayF vs v2rayN](docs/V2RAYF-VS-V2RAYN.md)
 
-## Download [V2rayF Beta 2 · r10](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10)
+## Download [V2rayF 1.0.0](https://github.com/V2rayF/Windows/releases/tag/v1.0.0)
 
-**Upgrading from r9 or earlier?** Download r10 manually once. Starting with r10, V2rayF checks GitHub through the Windows system proxy. Use **Help → Check for V2rayF updates** to check now. The **Update** button appears when a newer compatible release is available. You choose when to [download and install it](docs/TESTING.md#check-for-client-updates).
+**Upgrading from r9 or earlier?** Download 1.0.0 manually. Beta 2 r10 can find this release through the Windows system proxy. Stable builds check for newer stable releases. Use **Help → Check for V2rayF updates** to check now. The **Update** button appears when a newer compatible release is available. You choose when to [download and install it](docs/TESTING.md#check-for-client-updates).
 
-[**Setup for Windows x64**](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/V2rayF-1.0.0-beta.2-offline-setup-windows-x64.exe) · [**Portable ZIP**](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/V2rayF-1.0.0-beta.2-offline-portable-windows-x64.zip) · [Application source](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/V2rayF-1.0.0-beta.2-offline-source.zip) · [SHA-256](https://github.com/V2rayF/Windows/releases/download/v1.0.0-beta.2-r10/SHA256SUMS.txt)
+[**Setup for Windows x64**](https://github.com/V2rayF/Windows/releases/download/v1.0.0/V2rayF-1.0.0-offline-setup-windows-x64.exe) · [**Portable ZIP**](https://github.com/V2rayF/Windows/releases/download/v1.0.0/V2rayF-1.0.0-offline-portable-windows-x64.zip) · [Application source](https://github.com/V2rayF/Windows/releases/download/v1.0.0/V2rayF-1.0.0-offline-source.zip) · [SHA-256](https://github.com/V2rayF/Windows/releases/download/v1.0.0/SHA256SUMS.txt)
 
-Both editions include .NET 10, Xray, sing-box, Mihomo and routing data for offline installation. **Bring your own server profiles or subscription.** This beta is unsigned. [Verify the checksum](docs/TESTING.md#choose-an-edition) before running it.
+Both editions include .NET 10, Xray, sing-box, Mihomo and routing data for offline installation. **Bring your own server profiles or subscription.** This release is unsigned. [Verify the checksum](docs/TESTING.md#choose-an-edition) before running it.
 
 - **Setup** installs for your account by default. **Install for all users** uses Program Files and preselects the optional network service. With the service installed, users can activate TUN without another administrator prompt. One session controls TUN at a time. Select **Stop** in that session to hand over control.
 - **Portable** runs from a writable folder. Extract the entire ZIP and run `V2rayF.exe`.
 
-This beta targets Windows 10 and 11 x64. Setup and the optional service require Windows .NET Framework 4.8. [See the routing data changes in r9](docs/COMPONENTS.md#what-changed-in-r9).
+Tested on Windows 11 x64. Windows 10 has not been verified. Setup and the optional service require Windows .NET Framework 4.8. [See the routing data changes in r9](docs/COMPONENTS.md#what-changed-in-r9).
 
 ## Try a two-hop chain
 
@@ -103,7 +103,7 @@ Yes. V2rayF adds a route bar for editing and testing a chain directly above the 
 
 ## Testing and feedback
 
-Read the [beta testing guide](docs/TESTING.md) for installation, multi-user behavior and known limitations. [Browse the source](src/) or [build the app and Setup](src/README.md). The named source ZIP matches the release source tree.
+Read the [testing guide](docs/TESTING.md) for installation, multi-user behavior and known limitations. [Browse the source](src/) or [build the app and Setup](src/README.md). The named source ZIP matches the release source tree.
 
 To report a problem, include reproducible steps and the affected Windows and client versions. **Keep subscription links, credentials, addresses and raw logs out of issues.** See the [reporting guidelines](CONTRIBUTING.md). [Report security issues privately](SECURITY.md).
 

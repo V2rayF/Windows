@@ -599,6 +599,10 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     #region Setting
 
+    // Saving options must not start a stopped Windows desktop connection or retry a crash block.
+    internal static bool ShouldReloadAfterOptionSave(bool protectSwitches, bool running, bool blocked) =>
+        !protectSwitches || (running && !blocked);
+
     private async Task OptionSettingAsync()
     {
         var settingViewModel = new OptionSettingViewModel();
@@ -610,7 +614,9 @@ public partial class MainWindowViewModel : MyReactiveObject
             {
                 await StatusBarViewModel.InboundDisplayStatus();
             });
-            await Reload();
+            var core = CoreManager.Instance;
+            if (ShouldReloadAfterOptionSave(core.ProtectSwitches, core.IsRunning, core.SwitchBlocked))
+                await Reload();
         }
     }
 

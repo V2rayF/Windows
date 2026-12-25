@@ -56,7 +56,7 @@ The server list's **Test latency** action measures individual servers. Adding th
 | **Off** | Releases V2rayF's Windows proxy setting and exits TUN. Local listeners can remain active. |
 | **Stop** | Shuts down the local core. |
 
-**Global** and **Direct** are routing choices inside the client. A successful request to one test URL cannot establish that all applications, DNS requests or IPv6 traffic follow the same route. See [test coverage and limits](TESTING.md#earlier-network-tests) for the checks performed on this beta.
+**Global** and **Direct** are routing choices inside the client. A successful request to one test URL cannot establish that all applications, DNS requests or IPv6 traffic follow the same route. See [test coverage and limits](TESTING.md#earlier-network-tests) for the checks performed on earlier releases.
 
 ## Change or save a route
 

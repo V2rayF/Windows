@@ -51,7 +51,6 @@ public partial class App : Application
                     mainWindow.Opened += (_, _) => NoticeManager.Instance.Enqueue(notice);
                 var status = mainWindowViewModel.StatusBarViewModel;
                 status.RefreshDesktopMode();
-                var blocked = false;
                 var monitoring = false;
                 var stopped = false;
                 var pending = Task.CompletedTask;
@@ -68,13 +67,12 @@ public partial class App : Application
                     {
                         monitoring = true;
                         if (pending.IsCompleted) pending = PollServiceAsync();
-                        if (!blocked && WindowsNetworkService.Blocked) NoticeManager.Instance.Enqueue(ShellStrings.CrashBlocked);
-                        blocked = WindowsNetworkService.Blocked;
+                        mainWindow.ObserveServiceBlock(WindowsNetworkService.Blocked);
                     }
                     else if (monitoring && !WindowsNetworkService.Active)
                     {
                         monitoring = false;
-                        blocked = false;
+                        mainWindow.ObserveServiceBlock(false);
                         mainWindow.ObserveServicePoll(ServicePollResult.Available);
                     }
                     if (mainWindowViewModel.BlReloadEnabled) status.RefreshDesktopMode();

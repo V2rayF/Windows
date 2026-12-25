@@ -1,4 +1,4 @@
-V2rayF Beta 2 | Windows x64 | .NET 10 dependency and source index
+V2rayF 1.0.0 | Windows x64 | .NET 10 dependency and source index
 
 Packages in the release graph include runtime and build dependencies.
 Restore-only entries are listed for completeness and may target other systems.
@@ -431,11 +431,11 @@ WebDav.Client 2.9.0  |  release graph
   SHA512 5gYqmWulVy5Ew4qChl0gdgnx2XCC0JaxEZAvWE2l/zrHthk0dTaZvw7vJsoENO2iJ3rmRI2DnV35t38uwM8PhA==
   Original package files: LICENSE.txt
 
-YamlDotNet 18.1.0  |  release graph
+YamlDotNet 18.1.2  |  release graph
   MIT  |  Antoine Aubry
   Copyright (c) Antoine Aubry and contributors
-  https://www.nuget.org/packages/YamlDotNet/18.1.0
-  SHA512 uexuIxt7kIGaWlp+Kj5VTtEAEiBflxLokLafpX9XDQKb2jaTddiolLlHbFcXZrmFxe6va0dLrpu51HtZQnSrzg==
+  https://www.nuget.org/packages/YamlDotNet/18.1.2
+  SHA512 lR1zX7HbKlNMyjGXZ83oNhqdIBh7GsGw7TZi0O6SSmUty/AESi+xWmUeTKryX03ZWA+mlwm0+aPs/nc46/JURQ==
 
 ZXing.Net 0.16.11  |  release graph
   Apache-2.0  |  Michael Jahn

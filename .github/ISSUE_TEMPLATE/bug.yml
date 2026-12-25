@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: V2rayF and Windows versions
-      placeholder: "1.0.0-beta.2, all users, Windows 11 x64"
+      placeholder: "1.0.0, all users, Windows 11 x64"
     validations:
       required: true
   - type: dropdown

@@ -156,7 +156,7 @@ public static class WindowsNetworkService
         Exception? failure = null;
         try
         {
-            using var timeout = new CancellationTokenSource(9000);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(9));
             var token = timeout.Token;
             var pid = ServicePid();
             stage = "open";
@@ -176,6 +176,11 @@ public static class WindowsNetworkService
             connection.Sent = Stopwatch.GetElapsedTime(started);
             var response = new byte[1];
             stage = "read";
+            // The broker starts sing-box synchronously on its only pipe. A cold
+            // launch took ~22 s on clean Windows. Keep this request and the gate
+            // until the reply instead of racing a second request against startup.
+            var startingTunnel = command.StartsWith("tun|", StringComparison.Ordinal);
+            if (startingTunnel) timeout.CancelAfter(TimeSpan.FromSeconds(45));
             await pipe.ReadExactlyAsync(response, token).ConfigureAwait(false);
             stage = "reply";
             reply = response[0];
@@ -189,6 +194,9 @@ public static class WindowsNetworkService
                     : "Another session controls the network. Stop the connection in that session first.");
             }
             if (response[0] > 7) throw new IOException("V2rayF Network Service rejected the request.");
+            // Only ready may release protection after the independent route checks.
+            if (startingTunnel && (reply & 3) != 3)
+                throw new IOException("V2rayF Network Service did not confirm a protected tunnel.");
             Volatile.Write(ref _status, response[0]);
             _fault = false;
             return response[0];

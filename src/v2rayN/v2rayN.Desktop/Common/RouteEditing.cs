@@ -1,3 +1,5 @@
+using ServiceLib.Handler.Builder;
+
 namespace v2rayN.Desktop.Common;
 
 public readonly record struct RouteTarget(int Index, bool Replace)
@@ -47,8 +49,8 @@ public sealed class RouteBookmarks(string path)
         var changed = false;
         for (var i = 0; i < saved.Count; i++)
         {
-            var ids = saved[i].Select(id => replacements.GetValueOrDefault(id, id)).ToArray();
-            if (ids.SequenceEqual(saved[i]) || ids.Distinct().Count() != ids.Length) continue;
+            var ids = SessionRoute.RemapIds(saved[i], replacements);
+            if (ids == null || ids.SequenceEqual(saved[i])) continue;
             saved[i] = ids;
             changed = true;
         }

@@ -76,7 +76,7 @@
         <!-- Fork release baseline, independent of the upstream compatibility version.
              Set V2rayFReleaseTag to the full new tag when cutting a Windows release. -->
         <AssemblyMetadata Include="V2rayFReleaseTag" Value="$(V2rayFReleaseTag)" Condition="'$(V2rayFReleaseTag)' != ''" />
-        <AssemblyMetadata Include="V2rayFReleaseTag" Value="v1.0.0-beta.2-r10" Condition="'$(V2rayFReleaseTag)' == ''" />
+        <AssemblyMetadata Include="V2rayFReleaseTag" Value="v1.0.0" Condition="'$(V2rayFReleaseTag)' == ''" />
         <AvaloniaResource Remove="Assets\v2rayN.ico;Assets\NotifyIcon*.ico" />
         <AvaloniaResource Include="$(ApplicationIcon)" Link="Assets\v2rayN.ico" />
         <AvaloniaResource Include="$(WindowsBranding)\NotifyIcon*.ico" Link="Assets\%(Filename)%(Extension)" />

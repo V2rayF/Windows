@@ -14,7 +14,7 @@ public class YamlUtils
     /// </summary>
     /// <param name="str"></param>
     /// <returns></returns>
-    public static YamlMappingNode FromYaml(string str)
+    public static YamlMappingNode? FromYaml(string str)
     {
         //var deserializer = new DeserializerBuilder()
         //    .WithNamingConvention(PascalCaseNamingConvention.Instance)
@@ -40,7 +40,8 @@ public class YamlUtils
         catch (Exception ex)
         {
             Logging.SaveLog(_tag, ex);
-            return new YamlMappingNode();
+            // A valid empty mapping and a failed load have different routing semantics.
+            return null;
         }
     }
 

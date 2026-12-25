@@ -185,7 +185,24 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
     private int _failedServicePolls;
     private ServicePollResult _lastServiceNotice = ServicePollResult.Available;
-    private bool _showingServiceNotice;
+    private enum MonitorNotice { None, Service, Block }
+    private MonitorNotice _monitorNotice;
+    private bool _serviceBlocked;
+
+    internal void ObserveServiceBlock(bool blocked)
+    {
+        if (_serviceBlocked == blocked) return;
+        _serviceBlocked = blocked;
+        if (blocked)
+        {
+            ShowFooterNotification(ShellStrings.CrashBlocked);
+            _monitorNotice = MonitorNotice.Block;
+        }
+        else if (_monitorNotice == MonitorNotice.Block)
+        {
+            _ = DismissFooterNotificationAsync();
+        }
+    }
 
     internal void ObserveServicePoll(ServicePollResult result)
     {
@@ -201,19 +218,19 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _lastServiceNotice = result;
         if (result == ServicePollResult.Available)
         {
-            if (_showingServiceNotice) _ = DismissFooterNotificationAsync();
+            if (_monitorNotice == MonitorNotice.Service) _ = DismissFooterNotificationAsync();
             return;
         }
 
         ShowFooterNotification(result == ServicePollResult.Busy ? ShellStrings.ServiceBusy : ShellStrings.ServiceUnavailable);
-        _showingServiceNotice = true;
+        _monitorNotice = MonitorNotice.Service;
     }
 
     private void ShowFooterNotification(string message)
     {
         if (string.IsNullOrWhiteSpace(message)) return;
 
-        _showingServiceNotice = false;
+        _monitorNotice = MonitorNotice.None;
         notificationHistory.Items.Insert(0, message);
 
         var previous = latestNotification.Text;
@@ -261,7 +278,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _noticeTimer?.Stop();
         if (!_noticeShowing) return;
         _noticeShowing = false;
-        _showingServiceNotice = false;
+        _monitorNotice = MonitorNotice.None;
 
         _noticeAnimation?.Cancel();
         _noticeAnimation = new CancellationTokenSource();

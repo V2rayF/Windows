@@ -1,10 +1,10 @@
-# Testing V2rayF Beta 2
+# Testing V2rayF 1.0.0
 
-Use Windows 10 or 11 x64. Download [Beta 2](https://github.com/V2rayF/Windows/releases/tag/v1.0.0-beta.2-r10) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
+Testing covered Windows 11 x64. Windows 10 has not been verified. Download [V2rayF 1.0.0](https://github.com/V2rayF/Windows/releases/tag/v1.0.0) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
 
 ## Choose an edition
 
-Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.0-beta.2-offline-setup-windows-x64.exe` in the download folder and compare the result with the matching line in `SHA256SUMS.txt`. For Portable, substitute the ZIP filename.
+Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.0-offline-setup-windows-x64.exe` in the download folder and compare the result with the matching line in `SHA256SUMS.txt`. For Portable, substitute the ZIP filename.
 
 | Edition | How to start |
 | --- | --- |
@@ -18,7 +18,7 @@ Use an isolated test PC, record the initial Windows proxy and DNS settings and c
 
 ## Check for client updates
 
-Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Beta builds can discover newer beta releases.
+Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Beta 2 r10 can find 1.0.0. Stable builds ignore previews.
 
 On the current release, dismiss the result with **Done**. When the **Update** button appears, select it to see the new version and open its GitHub page. Download your edition and verify its checksum. Back up your profiles, stop the connection and exit from the tray before upgrading. For an all-users installation, exit in every session. Run Setup with the same installation scope or extract Portable to a fresh folder. Keep your previous data until you verify the upgrade.
 
@@ -49,6 +49,12 @@ TUN and network blocks affect the whole PC. Only one session controls them at a 
 | Select Proxy, then Off | The prior Windows configuration returns if it has not been changed externally. |
 | Test TUN on an isolated PC | Verify routing and DNS separately. Record any unexpected traffic. |
 | Stop, then Exit from the tray | The client closes. Check that the old system settings are restored. |
+
+## What was checked in 1.0.0
+
+The installer passed 308 isolated checks and 65 offscreen window checks. Another 26 checks covered upgrading from r10, keeping user data, handling open files, rolling back an interrupted replacement and uninstalling. These used temporary folders, simulated registration and synthetic data. The preceding Windows 11 candidate was also tested with a real standard-user elevation prompt and tray Exit.
+
+Checks using the packaged clients and simulated release metadata confirmed that r10 offers 1.0.0 with either Windows download, while 1.0.0 ignores its own release and newer previews. The source rebuild matched the checked managed code and resources. Build metadata can change the executable hash.
 
 ## What was checked in r10
 
@@ -84,7 +90,7 @@ The r8 two-hop test used V2rayF-generated SOCKS outbounds with dedicated local l
 
 ## Known limits
 
-- YamlDotNet 18.1.0 is affected by [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h). Specially crafted YAML can cause a crash. Avoid untrusted YAML profiles and subscriptions.
+- Version 1.0.0 includes YamlDotNet 18.1.2 to address [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h). Use trusted profiles. If a YAML merge fails, check for duplicate keys in the inherited and local settings.
 
 - Windows 11 testing with r9 showed intermittent delays around a second user's first sign-in and concurrent browser launches. Testing continues. Stop the active connection before switching users on a shared computer.
 - Footer notifications can remain for three minutes. When reporting a message, include what you clicked and whether the connection still worked.

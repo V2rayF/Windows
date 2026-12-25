@@ -1,4 +1,4 @@
-V2rayF Beta 2 | Offline revision 9 | Windows x64 | 21 December 2026
+V2rayF 1.0.0 | Windows x64 | 21 December 2026
 
 Engine sources, build instructions and routing data
 

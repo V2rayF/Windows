@@ -29,8 +29,8 @@ public partial class MainWindowViewModel
     {
         var current = _sessionRoute;
         if (current == null || !current.Ids.Any(replacements.ContainsKey)) return;
-        var newIds = current.Ids.Select(id => replacements.GetValueOrDefault(id, id)).ToArray();
-        if (newIds.Distinct().Count() == newIds.Length)
+        var newIds = SessionRoute.RemapIds(current.Ids, replacements);
+        if (newIds != null)
             Interlocked.CompareExchange(ref _sessionRoute, current with { Ids = Array.AsReadOnly(newIds) }, current);
     }
 

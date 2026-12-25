@@ -60,7 +60,13 @@ public class CoreConfigClashService(Config config, bool isTunEnabled)
             //YAML anchors
             if (txtFile.Contains("<<:") && txtFile.Contains('*') && txtFile.Contains('&'))
             {
-                txtFile = YamlUtils.PreprocessYaml(txtFile) ?? "";
+                var expanded = YamlUtils.PreprocessYaml(txtFile);
+                if (expanded == null)
+                {
+                    ret.Msg = ResUI.FailedConversionConfiguration;
+                    return ret;
+                }
+                txtFile = expanded;
             }
 
             var fileContent = YamlUtils.FromYaml(txtFile);
@@ -153,6 +159,11 @@ public class CoreConfigClashService(Config config, bool isTunEnabled)
             //}
 
             var txtFileNew = YamlUtils.ToYaml(fileContent).Replace(tagYamlStr2, tagYamlStr3);
+            if (string.IsNullOrWhiteSpace(txtFileNew))
+            {
+                ret.Msg = ResUI.FailedConversionConfiguration;
+                return ret;
+            }
             //foreach (var (realityOptions, shortId) in originalRealityShortIds)
             //{
             //    realityOptions["short-id"] = shortId;
