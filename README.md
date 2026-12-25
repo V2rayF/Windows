@@ -103,7 +103,9 @@ Yes. V2rayF adds a route bar for editing and testing a chain directly above the 
 
 ## Testing and feedback
 
-Read the [testing guide](docs/TESTING.md) for installation, multi-user behavior and known limitations. [Browse the source](src/) or [build the app and Setup](src/README.md). The named source ZIP matches the release source tree.
+**Want to contribute code?** [Check whether an idea fits, build the Windows client and run a small route test](CONTRIBUTING.md). The test uses fictional routes and needs no proxy engines.
+
+Read the [testing guide](docs/TESTING.md) for installation, multi-user behavior and known limitations. [Browse the source](src/) or [build the app and Setup](src/README.md). The named source ZIP matches the release tag's source tree. Work on `main` can include changes for a future release.
 
 To report a problem, include reproducible steps and the affected Windows and client versions. **Keep subscription links, credentials, addresses and raw logs out of issues.** See the [reporting guidelines](CONTRIBUTING.md). [Report security issues privately](SECURITY.md).
 

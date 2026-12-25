@@ -4,7 +4,7 @@
 <h1 align="center">V2rayF</h1>
 <p align="center" dir="rtl">
   کلاینت متن‌باز V2Ray برای ویندوز، با امکان ساخت تصویری زنجیرهٔ پروکسی‌ها و آزمایش کل مسیر<br>
-  بر پایهٔ <a href="https://github.com/2dust/v2rayN">v2rayN</a> · ویندوز ۶۴ بیتی (x64) · <strong>فارسی</strong> · <a href="README.md" lang="en">English</a>
+  بر پایهٔ <a href="https://github.com/2dust/v2rayN">v2rayN</a> · ویندوز ۶۴ بیتی (x64) · <strong>فارسی</strong> · <a href="README.md" lang="en">English</a> · <a href="CONTRIBUTING.md" lang="en">Contributing</a>
 </p>
 
 <p align="center">

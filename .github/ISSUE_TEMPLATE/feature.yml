@@ -1,8 +1,11 @@
 name: Feature request
-description: Suggest an improvement to the Windows client.
+description: Suggest an improvement or check the scope of a change before coding.
 title: "[Feature] "
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: "For a scope check, say what you would like to implement. Use fictional examples only. Keep profiles, logs, credentials and security reports out of public posts. See [Contributing](https://github.com/V2rayF/Windows/blob/main/CONTRIBUTING.md)."
   - type: textarea
     id: problem
     attributes:
@@ -16,3 +19,9 @@ body:
       label: What would make this easier?
     validations:
       required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Thinking of opening a pull request? (optional)
+      description: Which small change would you take on? What should stay the same? How could someone else verify it?
+      placeholder: "Would an optional sort by exit in the saved routes menu fit? Two routes share an exit. Keep their relative order, hop order and stored data unchanged."
