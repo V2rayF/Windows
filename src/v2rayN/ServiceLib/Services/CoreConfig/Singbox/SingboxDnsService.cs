@@ -14,7 +14,12 @@ public partial class CoreConfigSingboxService
             }
 
             GenDnsServers();
-            GenDnsRules();
+            var ipv6OnlyDial = false;
+            if (CoreManager.Instance.ProtectSwitches && CanAdaptTun(context))
+            {
+                ipv6OnlyDial = ApplyIPv6OnlyTun(_coreConfig, context.WindowsTunUplink ?? WindowsSystemRouting.GetIPv6OnlyInterface());
+            }
+            GenDnsRules(ipv6OnlyDial);
 
             _coreConfig.dns ??= new Dns4Sbox();
             _coreConfig.dns.optimistic = context.SimpleDnsItem.ServeStale == true ? true : null;
@@ -27,6 +32,70 @@ public partial class CoreConfigSingboxService
         {
             Logging.SaveLog(_tag, ex);
         }
+    }
+
+    internal static bool CanAdaptTun(CoreConfigContext current) =>
+        current.IsWindows && current.IsTunEnabled && current.HasGlobalIPv6Address
+        && current.RunCoreType == ECoreType.sing_box && current.Node.ConfigType != EConfigType.Custom
+        && current.AppConfig.TunModeItem.AutoRoute
+        && current.SystemVpnInterface.IsNullOrEmpty() && current.FullConfigTemplate is not { Enabled: true }
+        && current.RawDnsItem is not { Enabled: true } && current.SwitchGroupConfig == null
+        && current.AppConfig.CoreBasicItem.BindInterface.IsNullOrEmpty() && current.AppConfig.CoreBasicItem.SendThrough.IsNullOrEmpty();
+
+    private static string? IPv6Resolver(Server4Sbox resolver)
+    {
+        // Only plain DNS has an interchangeable address. Keep TLS identities intact.
+        if (resolver.type is not ("udp" or "tcp") || resolver.server_port is not (null or 53)
+            || !resolver.detour.IsNullOrEmpty()) return null;
+        return resolver.server switch
+        {
+            "119.29.29.29" => "2402:4e00::",
+            "1.1.1.1" => "2606:4700:4700::1111",
+            "1.0.0.1" => "2606:4700:4700::1001",
+            "8.8.8.8" => "2001:4860:4860::8888",
+            "8.8.4.4" => "2001:4860:4860::8844",
+            "223.5.5.5" => "2400:3200::1",
+            "223.6.6.6" => "2400:3200:baba::1",
+            _ => null
+        };
+    }
+
+    // An endpoint name must be resolved before the remote DNS path exists.
+    // Check literal destinations only. Never resolve a name to check the route.
+    internal static string? TunDnsDestination(CoreConfigContext current)
+    {
+        var settings = current.SimpleDnsItem;
+        if (current.ProtectDomainList.Count == 0 || settings.UseSystemHosts == true || !settings.Hosts.IsNullOrEmpty())
+            return null;
+        var primary = ParseDnsAddress(settings.DirectDNS ?? Global.DomainDirectDNSAddress.First());
+        if (primary?.server == null) return null;
+        var target = IPAddress.TryParse(primary.server, out _) ? primary
+            : ParseDnsAddress(settings.BootstrapDNS ?? Global.DomainPureIPDNSAddress.First());
+        if (target?.server == null || !IPAddress.TryParse(target.server, out var address) || IPAddress.IsLoopback(address))
+            return null;
+        return IPv6Resolver(target) ?? target.server;
+    }
+
+    internal static bool ApplyIPv6OnlyTun(SingboxConfig config, string? upstream)
+    {
+        if (string.IsNullOrEmpty(upstream) || config.route.auto_detect_interface != true) return false;
+
+        // Windows sing-box can miss the default interface without an IPv4
+        // gateway. The adapter needs a working route before the first SOCKS dial.
+        config.route.auto_detect_interface = false;
+        config.route.default_interface = upstream;
+        var adaptedPrimary = false;
+        foreach (var resolver in config.dns?.servers ?? [])
+        {
+            // Proxied resolvers use the exit's network.
+            if (resolver.tag != Global.SingboxLocalDNSTag
+                && !resolver.tag.StartsWith(Global.SingboxDirectDNSTagPrefix, StringComparison.Ordinal)) continue;
+            var ipv6 = IPv6Resolver(resolver);
+            if (ipv6 == null) continue;
+            resolver.server = ipv6;
+            if (resolver.tag == Global.SingboxDirectDNSTag) adaptedPrimary = true;
+        }
+        return adaptedPrimary;
     }
 
     private void GenDnsServers()
@@ -153,7 +222,7 @@ public partial class CoreConfigSingboxService
         return finalDns;
     }
 
-    private void GenDnsRules()
+    private void GenDnsRules(bool ipv6OnlyDial)
     {
         var simpleDnsItem = context.SimpleDnsItem;
         _coreConfig.dns ??= new Dns4Sbox();
@@ -167,6 +236,18 @@ public partial class CoreConfigSingboxService
 
         if (context.ProtectDomainList.Count > 0)
         {
+            // Only the tunnel's own upstream has to be reachable on the physical
+            // link. Don't hold up its AAAA result waiting for an unusable A record.
+            if (ipv6OnlyDial)
+            {
+                _coreConfig.dns.rules.Add(new()
+                {
+                    domain = context.ProtectDomainList.ToList(),
+                    query_type = [1],
+                    action = "predefined",
+                    rcode = "NOERROR",
+                });
+            }
             _coreConfig.dns.rules.Add(new()
             {
                 server = Global.SingboxDirectDNSTag,

@@ -1,4 +1,4 @@
-V2rayF 1.0.0 | Routing data | 21 December 2026
+V2rayF 1.0.1 | Routing data | 21 December 2026
 
 This product includes GeoLite Data created by MaxMind, available from
 https://www.maxmind.com/ . Retain all attributions and license files.

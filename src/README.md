@@ -1,7 +1,7 @@
-# V2rayF 1.0.0 offline edition for Windows x64
+# V2rayF 1.0.1 offline edition for Windows x64
 
 V2rayF contributors modified the Windows desktop application and shared services of
-[2dust/v2rayN](https://github.com/2dust/v2rayN) on 24 December 2026. This independent
+[2dust/v2rayN](https://github.com/2dust/v2rayN) on 26 December 2026. This independent
 fork derives from upstream version 7.25.6 at commit
 91d1cbe55aeb5fc416353e10b7fa29c2299b9c98. The included GlobalHotKeys source
 comes from [2dust/GlobalHotKeys](https://github.com/2dust/GlobalHotKeys)
@@ -81,7 +81,7 @@ each extracted file and registers an uninstaller for the selected scope.
 Machine installs use Program Files and a shared service by default. Run these commands from the extracted source after Build.ps1.
 
 ~~~powershell
-$id = 'V2rayF-1.0.0'
+$id = 'V2rayF-1.0.1'
 New-Item -ItemType Directory -Path output/portable
 Copy-Item output/V2rayF "output/portable/$id" -Recurse
 [IO.Compression.ZipFile]::CreateFromDirectory("$PWD/output/portable", "$PWD/output/$id-offline-portable-windows-x64.zip")

@@ -20,6 +20,7 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
         connectionMode.IsVisible = OperatingSystem.IsWindows();
         legacyProxy.IsVisible = spEnableTun.IsVisible = !connectionMode.IsVisible;
         connectionMode.Selected += mode => _ = ViewModel?.SelectModeAsync(mode);
+        connectionMode.TestRequested += () => _ = ViewModel?.TestCurrentTunAsync();
         if (connectionMode.IsVisible)
         {
             // When the Update button appears, trim long server names before wrapping Routing.
@@ -39,14 +40,16 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
             if (connectionMode.IsVisible)
             {
                 var model = ViewModel;
-                void Display(DesktopConnection state)
+                void Display(DesktopConnection state, bool animate)
                 {
-                    connectionMode.ShowConnection(state);
+                    coreIndicator.Classes.Set("unverified", state.Pending || state.Mode == null ||
+                        state.Mode == DesktopMode.Tun && state.TunTest != TunTestState.Passed);
+                    connectionMode.ShowConnection(state, animate);
                     if (!state.Pending) RefreshIcon();
                 }
-                connectionMode.ShowConnection(model.Connection, false);
+                Display(model.Connection, false);
                 model.ConnectionChanged.AsObservable().ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(Display).DisposeWith(disposables);
+                    .Subscribe(state => Display(state, true)).DisposeWith(disposables);
             }
             else
             {
@@ -116,6 +119,11 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
 
     private void TxtRunningServerDisplay_Tapped(object? sender, Avalonia.Input.TappedEventArgs e)
     {
+        if (ViewModel?.Connection.Mode == DesktopMode.Tun)
+        {
+            _ = ViewModel.TestCurrentTunAsync();
+            return;
+        }
         if (CoreManager.Instance.IsRunning && CoreManager.Instance.RunningProfileId == _config.IndexId)
         {
             _ = ViewModel?.TestServerAvailability();

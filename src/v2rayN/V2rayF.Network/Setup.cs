@@ -13,7 +13,7 @@ using System.Security.AccessControl;
 using System.Security.Cryptography;
 
 [assembly: System.Reflection.AssemblyTitle("V2rayF Network Service")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("NetworkChecks")]
 
 namespace V2rayF.Network;

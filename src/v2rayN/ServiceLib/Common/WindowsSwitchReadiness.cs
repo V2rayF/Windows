@@ -10,6 +10,12 @@ internal static class WindowsSwitchReadiness
     internal static async Task<bool> CheckListenerAsync(int port, int mainId, int? preId, CancellationToken token)
     {
         using var client = new TcpClient(AddressFamily.InterNetwork);
+        return await OpenSocksAsync(client, port, mainId, preId, token);
+    }
+
+    // Verify the exact socket used for the request, including after a core restart.
+    internal static async Task<bool> OpenSocksAsync(TcpClient client, int port, int mainId, int? preId, CancellationToken token)
+    {
         await client.ConnectAsync(IPAddress.Loopback, port, token);
         var stream = client.GetStream();
         await stream.WriteAsync(new byte[] { 5, 1, 0 }, token);

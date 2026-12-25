@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/V2rayF/Windows/releases/tag/v1.0.0"><img src="docs/images/download-beta.svg" width="318" alt="Download 1.0.0 for Windows x64"></a>
+  <a href="https://github.com/V2rayF/Windows/releases/tag/v1.0.1"><img src="docs/images/download-beta.svg" width="318" alt="Download 1.0.1 for Windows x64"></a>
 </p>
 
 ## Build proxy chains visually
@@ -23,11 +23,11 @@ Websites see the Amsterdam exit’s public IP for requests that follow this rout
 
 [Chain setup and troubleshooting](docs/PROXY-CHAINS.md) · [V2rayF vs v2rayN](docs/V2RAYF-VS-V2RAYN.md)
 
-## Download [V2rayF 1.0.0](https://github.com/V2rayF/Windows/releases/tag/v1.0.0)
+## Download [V2rayF 1.0.1](https://github.com/V2rayF/Windows/releases/tag/v1.0.1)
 
-**Upgrading from r9 or earlier?** Download 1.0.0 manually. Beta 2 r10 can find this release through the Windows system proxy. Stable builds check for newer stable releases. Use **Help → Check for V2rayF updates** to check now. The **Update** button appears when a newer compatible release is available. You choose when to [download and install it](docs/TESTING.md#check-for-client-updates).
+**Upgrading from r9 or earlier?** Download 1.0.1 manually. Version 1.0.0 and Beta 2 r10 can find this release through the Windows system proxy. Stable builds check for newer stable releases. Use **Help → Check for V2rayF updates** to check now. The **Update** button appears when a newer compatible release is available. You choose when to [download and install it](docs/TESTING.md#check-for-client-updates).
 
-[**Setup for Windows x64**](https://github.com/V2rayF/Windows/releases/download/v1.0.0/V2rayF-1.0.0-offline-setup-windows-x64.exe) · [**Portable ZIP**](https://github.com/V2rayF/Windows/releases/download/v1.0.0/V2rayF-1.0.0-offline-portable-windows-x64.zip) · [Application source](https://github.com/V2rayF/Windows/releases/download/v1.0.0/V2rayF-1.0.0-offline-source.zip) · [SHA-256](https://github.com/V2rayF/Windows/releases/download/v1.0.0/SHA256SUMS.txt)
+[**Setup for Windows x64**](https://github.com/V2rayF/Windows/releases/download/v1.0.1/V2rayF-1.0.1-offline-setup-windows-x64.exe) · [**Portable ZIP**](https://github.com/V2rayF/Windows/releases/download/v1.0.1/V2rayF-1.0.1-offline-portable-windows-x64.zip) · [Application source](https://github.com/V2rayF/Windows/releases/download/v1.0.1/V2rayF-1.0.1-offline-source.zip) · [SHA-256](https://github.com/V2rayF/Windows/releases/download/v1.0.1/SHA256SUMS.txt)
 
 Both editions include .NET 10, Xray, sing-box, Mihomo and routing data for offline installation. **Bring your own server profiles or subscription.** This release is unsigned. [Verify the checksum](docs/TESTING.md#choose-an-edition) before running it.
 
@@ -35,6 +35,8 @@ Both editions include .NET 10, Xray, sing-box, Mihomo and routing data for offli
 - **Portable** runs from a writable folder. Extract the entire ZIP and run `V2rayF.exe`.
 
 Tested on Windows 11 x64. Windows 10 has not been verified. Setup and the optional service require Windows .NET Framework 4.8. [See the routing data changes in r9](docs/COMPONENTS.md#what-changed-in-r9).
+
+**Using TUN?** Choose **Test** beside the mode controls. A green TUN indicator means the last manual test passed. [Check the connection and see how to retry](docs/TESTING.md#check-the-active-tun-connection).
 
 ## Try a two-hop chain
 

@@ -13,13 +13,18 @@ public partial class ConnectionModeTabs : UserControl
     private readonly TabSlide _slide;
     private readonly bool _fa = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa";
     private DesktopMode? _mode;
+    private bool _verified;
+    private bool _paintedVerified;
     public event Action<DesktopMode>? Selected;
+    public event Action? TestRequested;
 
     public ConnectionModeTabs()
     {
         InitializeComponent();
         _slide = new TabSlide(this, Paint);
         _buttons = [tun, proxy, off];
+        testTun.Click += (_, _) => TestRequested?.Invoke();
+        ToolTip.SetTip(testTun, _fa ? "بررسی مسیرهای TUN و تست اتصال فعلی" : "Check TUN routes and test the current connection");
         caption.Text = _fa ? "حالت" : "Mode";
         proxy.Content = proxyInk.Text = _fa ? "پروکسی" : "Proxy";
         off.Content = offInk.Text = _fa ? "خاموش" : "Off";
@@ -49,20 +54,36 @@ public partial class ConnectionModeTabs : UserControl
     private void Choose(int index)
     {
         var target = (DesktopMode)index;
+        _verified = false;
         SetMode(target, true);
         Selected?.Invoke(target);
     }
 
     public void ShowConnection(DesktopConnection connection, bool animate = true)
     {
+        var activeTun = connection is { Mode: DesktopMode.Tun, Pending: false };
+        _verified = activeTun && connection.TunTest == TunTestState.Passed;
+        testTun.IsVisible = activeTun;
+        caption.IsVisible = !activeTun;
+        testTun.IsEnabled = connection.TunTest != TunTestState.Testing;
+        testTun.Content = _fa ? "تست اتصال" : "Test";
+        var status = connection.TunTest switch
+        {
+            TunTestState.Testing => _fa ? "در حال تست" : "Testing…",
+            TunTestState.Passed => _fa ? "تست موفق" : "Test passed",
+            TunTestState.Failed => _fa ? "تأیید نشد" : "Unconfirmed",
+            _ => _fa ? "تست نشده" : "Not tested"
+        };
+        AutomationProperties.SetName(testTun, (_fa ? "تست اتصال TUN، " : "Test TUN, ") + status);
         detail.Text = connection.Pending ? "" : connection.Proxy switch
         {
             WindowsProxyState.Other => _fa ? "پروکسی دیگر" : "Other proxy",
             WindowsProxyState.AutoDetect => _fa ? "تشخیص خودکار" : "Auto-detect",
             WindowsProxyState.Unknown => _fa ? "نامشخص" : "Unknown",
             WindowsProxyState.Pac => "PAC",
-            _ => ""
+            _ => activeTun ? status : ""
         };
+        detail.Foreground = activeTun && connection.TunTest != TunTestState.Failed ? ShellPalette.Secondary : ShellPalette.Warning;
         detail.IsVisible = detail.Text.Length != 0;
         SetMode(connection.Mode, animate);
     }
@@ -70,15 +91,16 @@ public partial class ConnectionModeTabs : UserControl
     private void SetMode(DesktopMode? mode, bool animate)
     {
         for (var i = 0; i < _buttons.Length; i++) _buttons[i].IsChecked = mode == (DesktopMode)i;
-        if (animate && mode == _mode) return;
-        animate &= _mode != null;
+        if (animate && mode == _mode && _verified == _paintedVerified) return;
+        _paintedVerified = _verified;
+        animate &= _mode != null && mode != _mode;
         _mode = mode;
         indicator.IsVisible = ink.IsVisible = mode.HasValue;
         if (!mode.HasValue) return;
         var dark = ShellPalette.IsDark(ActualThemeVariant);
         var color = mode switch
         {
-            DesktopMode.Tun => dark ? "#14784B" : "#137747",
+            DesktopMode.Tun when _verified => dark ? "#14784B" : "#137747",
             DesktopMode.Proxy => dark ? "#0567D2" : "#0063CF",
             _ => dark ? "#686E7D" : "#5C6170"
         };

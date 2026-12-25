@@ -1,10 +1,10 @@
-# Testing V2rayF 1.0.0
+# Testing V2rayF 1.0.1
 
-Testing covered Windows 11 x64. Windows 10 has not been verified. Download [V2rayF 1.0.0](https://github.com/V2rayF/Windows/releases/tag/v1.0.0) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
+Testing covered Windows 11 x64. Windows 10 has not been verified. Download [V2rayF 1.0.1](https://github.com/V2rayF/Windows/releases/tag/v1.0.1) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
 
 ## Choose an edition
 
-Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.0-offline-setup-windows-x64.exe` in the download folder and compare the result with the matching line in `SHA256SUMS.txt`. For Portable, substitute the ZIP filename.
+Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.1-offline-setup-windows-x64.exe` in the download folder and compare the result with the matching line in `SHA256SUMS.txt`. For Portable, substitute the ZIP filename.
 
 | Edition | How to start |
 | --- | --- |
@@ -18,15 +18,38 @@ Use an isolated test PC, record the initial Windows proxy and DNS settings and c
 
 ## Check for client updates
 
-Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Beta 2 r10 can find 1.0.0. Stable builds ignore previews.
+Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Version 1.0.0 and Beta 2 r10 can find 1.0.1. Stable builds ignore previews.
 
 On the current release, dismiss the result with **Done**. When the **Update** button appears, select it to see the new version and open its GitHub page. Download your edition and verify its checksum. Back up your profiles, stop the connection and exit from the tray before upgrading. For an all-users installation, exit in every session. Run Setup with the same installation scope or extract Portable to a fresh folder. Keep your previous data until you verify the upgrade.
+
+## Check the active TUN connection
+
+Select **TUN**, wait for the **Test** button and select it. V2rayF checks the local routes and tests the configured latency destination through the current connection. The server list and automatic availability checks cannot confirm the active tunnel.
+
+| What you see | What to do |
+| --- | --- |
+| **Not tested** | Select **Test**. Repeat after changing networks or restarting the connection. |
+| **Test passed** | Try the app or website you need. A successful test covers one destination at that time. |
+| **Unconfirmed** | Select **TUN** again to reconnect, then select **Test**. If needed, try another server. The test destination itself may be unavailable. |
+| The previous mode stays selected and V2rayF reports a DNS routing problem | Keep using the working connection or retry on a different network. V2rayF leaves your saved DNS settings alone. |
+
+### How V2rayF finds your server
+
+On a network with one IPv6 uplink and no IPv4 default route, V2rayF can look up the selected Xray server before changing routes. When the local proxy is running, the app requests an IPv6 address through that proxy first. It uses your configured Remote DNS servers. The proxy follows its routing rules and may need to resolve its own server to connect. A working answer is used for this connection only. Reconnecting requests a new answer.
+
+If the proxy cannot return a usable address, the service edition asks Windows to find the server. Without the service, the standalone adapter keeps its own DNS fallback. Your network resolver can see the server hostname during a local lookup. The server name is still used for TLS. The app does not save the temporary IP in your profile. An IP address entered in the profile needs no lookup.
+
+This applies to single supported Xray profiles with automatic, strict routing and generated DNS settings. Explicit host mappings, custom DNS templates and chains keep their existing behavior. A DNS answer alone cannot turn the TUN indicator green.
+
+Switching to **Proxy** can let applications that ignore Windows proxy settings connect directly. **Stop** allows direct connections, including after a Kill Switch block.
 
 ## Check a two-hop chain
 
 Follow the [two-hop walkthrough](../README.md#try-a-two-hop-chain) and [verify the exit IP](PROXY-CHAINS.md#verify-the-route-and-the-public-ip). Retest the chain, then stop one test endpoint. Confirm that new requests fail instead of silently taking a different route. Restore the endpoint and test again. Check DNS, IPv4 and IPv6 separately on your isolated test network.
 
 ## Test the shared network service
+
+An ordinary app update keeps an installed service. The new service selects the uplink independently on IPv6-only networks. If you already have a service and encounter this issue, check with the administrator who installed it before removing or replacing it. The service affects all accounts. Stop connections and exit the app in every session first.
 
 1. On a PC without an existing V2rayF service, run the all-users installation with the service selected. Expect one administrator prompt for the app and service together.
 2. Leave **Always run as administrator** off. Launch the installed client in one account and activate TUN. Check for unexpected prompts.
@@ -49,6 +72,18 @@ TUN and network blocks affect the whole PC. Only one session controls them at a 
 | Select Proxy, then Off | The prior Windows configuration returns if it has not been changed externally. |
 | Test TUN on an isolated PC | Verify routing and DNS separately. Record any unexpected traffic. |
 | Stop, then Exit from the tray | The client closes. Check that the old system settings are restored. |
+
+## What was checked in 1.0.1
+
+Testing covered several 1.0.1 builds. We repeated the server lookup checks on the packaged fix with an empty Windows DNS cache. The Windows 11 x64 test machine used a private virtual switch with no internet uplink. We installed 1.0.0 for all users and upgraded it with the 1.0.1 installer. The existing network service remained at 1.0.0. After removing the idle test service, another run of Setup installed the 1.0.1 service.
+
+We sent IPv4 and IPv6 traffic through the Windows TUN adapter and verified Windows DNS answers at a local test server. The 1.0.1 desktop worked with both service versions in the IPv6-only test. We also tested an IPv4-only uplink and an elevated Portable client without a service. With Portable, adding an IPv4 route cleared the previous test result. Traffic and DNS still worked after the route was withdrawn. An earlier build kept the existing proxy and its process when the required custom DNS address had no route.
+
+When the server refused requests, the manual test showed **Unconfirmed** and TUN stayed selected. After recovery the next test passed. These checks used synthetic servers and DNS responses. Internet providers, third-party licensing services and Windows 10 were outside this test.
+
+The Windows installer passed 308 isolated checks and 65 offscreen window checks. A separate set of 26 checks used synthetic data and simulated registration to test upgrade from 1.0.0, rollback, open files and removal. With simulated release listings, the packaged 1.0.0 client offered 1.0.1 with either Windows download. Neither stable client offered a draft or preview.
+
+Setup embeds the same 91-file Portable ZIP. All 25 engine and routing files matched the previous release. Rebuilding the 499-file source ZIP reproduced the checked managed code and resources. The application executable differed at the byte level.
 
 ## What was checked in 1.0.0
 

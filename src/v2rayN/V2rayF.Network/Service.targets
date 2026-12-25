@@ -5,7 +5,7 @@
   </PropertyGroup>
   <Target Name="BuildNetworkService" BeforeTargets="AssignTargetPaths">
     <ItemGroup>
-      <ServiceSource Include="$(NetworkSourcesRoot)*.cs;Common\WindowsSwitchBlock.cs;Services\WindowsJobService.cs" />
+      <ServiceSource Include="$(NetworkSourcesRoot)*.cs;Common\WindowsSwitchBlock.cs;Common\WindowsSystemRouting.cs;Services\WindowsJobService.cs" />
       <ServiceRef Include="$(FrameworkRoot)\mscorlib.dll;$(FrameworkRoot)\System.dll;$(FrameworkRoot)\System.Core.dll;$(FrameworkRoot)\System.ServiceProcess.dll;$(FrameworkRoot)\System.Web.Extensions.dll;$(FrameworkRoot)\System.Web.dll" />
     </ItemGroup>
     <MakeDir Directories="$(IntermediateOutputPath)" />

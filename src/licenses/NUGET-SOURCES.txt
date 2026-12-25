@@ -1,4 +1,4 @@
-V2rayF 1.0.0 | Windows x64 | .NET 10 dependency and source index
+V2rayF 1.0.1 | Windows x64 | .NET 10 dependency and source index
 
 Packages in the release graph include runtime and build dependencies.
 Restore-only entries are listed for completeness and may target other systems.

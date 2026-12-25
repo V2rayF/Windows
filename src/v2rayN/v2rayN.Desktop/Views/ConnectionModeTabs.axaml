@@ -25,6 +25,8 @@
     </UserControl.Resources>
     <StackPanel Orientation="Horizontal" Spacing="12">
         <StackPanel VerticalAlignment="Center">
+            <Button x:Name="testTun" Classes="shell connectionAction" IsVisible="False"
+                HorizontalAlignment="Right" Padding="9,3" MinHeight="28" />
             <TextBlock x:Name="caption" FontSize="13" HorizontalAlignment="Right"
                 Foreground="{x:Static common:ShellPalette.Secondary}" />
             <TextBlock x:Name="detail" FontSize="12" HorizontalAlignment="Right"

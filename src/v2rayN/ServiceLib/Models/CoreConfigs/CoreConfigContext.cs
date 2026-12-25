@@ -26,6 +26,9 @@ public record CoreConfigContext
     public bool IsMacOS { get; init; }
     public bool IsLinux { get; init; }
     public string? SystemVpnInterface { get; init; }
+    // A generated TUN may start after the previous listener has stopped.
+    // Use the same uplink decision that passed the local route check.
+    internal string? WindowsTunUplink { get; init; }
 
     // Defaults to true so that a context built without this flag keeps routing IPv6 into the
     // tunnel; only a positive detection of the host having no global IPv6 address turns it off.

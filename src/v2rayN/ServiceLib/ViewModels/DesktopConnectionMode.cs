@@ -2,7 +2,8 @@ namespace ServiceLib.ViewModels;
 
 public enum DesktopMode { Tun, Proxy, Off }
 
-public readonly record struct DesktopConnection(DesktopMode? Mode, WindowsProxyState Proxy, bool Pending = false)
+public readonly record struct DesktopConnection(DesktopMode? Mode, WindowsProxyState Proxy, bool Pending = false,
+    TunTestState TunTest = TunTestState.Untested)
 {
     internal static DesktopConnection Observe(bool tun, WindowsProxyState proxy) => new(tun ? DesktopMode.Tun : proxy switch
     {
@@ -22,8 +23,31 @@ public readonly record struct DesktopConnection(DesktopMode? Mode, WindowsProxyS
 
 public partial class StatusBarViewModel
 {
-    internal Func<DesktopMode, ESysProxyType, Func<bool>, Task>? ChangeDesktopMode { get; set; }
+    internal Func<DesktopMode, ESysProxyType, bool, Func<bool>, Task>? ChangeDesktopMode { get; set; }
     private int _selection;
+    private readonly ManualTunTest _tunTest = new();
+
+    private TunTarget? ActiveTun()
+    {
+        var core = CoreManager.Instance;
+        return core.RunningTun && !core.SwitchBlocked && !WindowsNetworkService.Unavailable
+            ? new(core.TunGeneration, SystemNetworkState.Version, AppManager.Instance.GetLocalPort(EInboundProtocol.socks), core.RunningProfileId)
+            : null;
+    }
+
+    // User action only. Use the same test URL and local SOCKS listener as
+    // the existing latency test. Never retry directly or update a server row.
+    public async Task TestCurrentTunAsync()
+    {
+        if (!OperatingSystem.IsWindows() || Connection is not { Mode: DesktopMode.Tun, Pending: false }) return;
+        var finished = await _tunTest.RunAsync(ActiveTun, CoreManager.Instance.TunPathsReady,
+            (port, ct) => ConnectionHandler.GetRealPingTime(new WebProxy($"socks5://{Global.Loopback}:{port}"), ct),
+            RefreshDesktopMode);
+        if (finished && _tunTest.State == TunTestState.Failed)
+            NoticeManager.Instance.Enqueue(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa"
+                ? "اتصال تأیید نشد. برای اتصال دوباره TUN را بزنید یا پروکسی را انتخاب کنید. بعضی برنامه‌ها از پروکسی استفاده نمی‌کنند."
+                : "Connection unconfirmed. Select TUN to reconnect or choose Proxy. Some apps ignore Proxy.");
+    }
     public DesktopConnection Connection { get; private set; } = new(DesktopMode.Off, WindowsProxyState.Off);
     public EventChannel<DesktopConnection> ConnectionChanged { get; } = new();
 
@@ -50,6 +74,7 @@ public partial class StatusBarViewModel
         var state = SysProxyHandler.InspectWindows(_config);
         var next = DesktopConnection.Observe(core.RunningTun, state);
         if (core.SwitchBlocked || (core.HasTunCore && !core.RunningTun)) next = next with { Mode = null };
+        next = next with { TunTest = _tunTest.Observe(next.Mode == DesktopMode.Tun ? ActiveTun() : null) };
         BlSystemProxyClear = state == WindowsProxyState.Off;
         BlSystemProxySet = state == WindowsProxyState.Proxy;
         BlSystemProxyNothing = state == WindowsProxyState.Other;
@@ -71,13 +96,15 @@ public partial class StatusBarViewModel
     {
         if (ChangeDesktopMode == null) return;
         var request = ++_selection;
+        var retry = mode == DesktopMode.Tun && Connection is { Mode: DesktopMode.Tun, TunTest: TunTestState.Failed };
+        _tunTest.Observe(null);
         bool Superseded() => request != _selection;
         PublishConnection(new(mode, Connection.Proxy, true));
         try
         {
             // Start the indicator immediately. Coalesce clicks before the expensive core change.
             await Task.Delay(100);
-            if (!Superseded()) await ChangeDesktopMode(mode, proxy, Superseded);
+            if (!Superseded()) await ChangeDesktopMode(mode, proxy, retry, Superseded);
         }
         catch (Exception ex)
         {
@@ -105,7 +132,7 @@ public partial class MainWindowViewModel
     public Func<bool, Func<bool>, Task>? RequestAdministratorAsync { get; set; }
     public Func<Func<bool>, Task<bool>>? ConfirmTunServiceAsync { get; set; }
 
-    private async Task ChangeDesktopModeAsync(DesktopMode mode, ESysProxyType proxy, Func<bool> superseded)
+    private async Task ChangeDesktopModeAsync(DesktopMode mode, ESysProxyType proxy, bool retry, Func<bool> superseded)
     {
         if (DesignMode || _stopPending) return;
         var core = CoreManager.Instance;
@@ -146,7 +173,7 @@ public partial class MainWindowViewModel
                 }
             }
             var wasTun = core.HasTunCore;
-            var restart = wasTun != tun || (tun && !core.RunningTun) || core.SwitchBlocked ||
+            var restart = retry || wasTun != tun || (tun && !core.RunningTun) || core.SwitchBlocked ||
                 (WindowsNetworkService.Active && _config.GuiItem.KillSwitch && core.IsRunning &&
                     (mode == DesktopMode.Off || !WindowsNetworkService.Armed)) ||
                 (!core.IsRunning && mode != DesktopMode.Off);

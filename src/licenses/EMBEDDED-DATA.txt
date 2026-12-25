@@ -1,4 +1,4 @@
-V2rayF 1.0.0 | Embedded resources and certificate data | 21 December 2026
+V2rayF 1.0.1 | Embedded resources and certificate data | 21 December 2026
 
 Keep this notice, CDLA-Permissive-2.0.txt and Chromium-LICENSE.txt with
 the application and source. These resources are separate from the

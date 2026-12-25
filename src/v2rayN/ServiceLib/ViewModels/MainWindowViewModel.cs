@@ -898,7 +898,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     private async Task LoadCore(CoreConfigContext? mainContext, CoreConfigContext? preContext)
     {
-        await CoreManager.Instance.LoadCore(mainContext, preContext);
+        await CoreManager.Instance.LoadCore(mainContext, preContext, () => _hasNextReloadJob || _stopPending);
     }
 
     #endregion core job

@@ -148,7 +148,6 @@
                         <Button.Styles>
                             <Style Selector="Button:pointerover /template/ Border#surface">
                                 <Setter Property="Background" Value="#FFCF6A" />
-                                <Setter Property="BoxShadow" Value="0 0 0 3 #36FFB82A" />
                             </Style>
                         </Button.Styles>
                         <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">

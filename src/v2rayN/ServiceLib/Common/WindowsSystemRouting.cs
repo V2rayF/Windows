@@ -1,15 +1,23 @@
+#if NETWORK_SERVICE
+using System.Collections.Generic;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+#else
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("ServiceLib.Tests")]
+#endif
 
 namespace ServiceLib.Common;
 
 /// <summary>Reads the system's full-tunnel routes without changing network settings.</summary>
 public static class WindowsSystemRouting
 {
-    internal record Adapter(string Name, string Description, NetworkInterfaceType Type, uint Index);
+    internal record Adapter(string Name, string Description, NetworkInterfaceType Type, uint Index, bool GlobalIPv6 = true);
     internal record Route(uint InterfaceIndex, IPAddress Destination, int PrefixLength, uint Metric);
 
+#if !NETWORK_SERVICE
     // Separate installations must not reuse each other's TUN adapter, or mistake it for
     // their own when choosing an upstream VPN. Keep the name stable across app restarts.
     public static string GetTunInterfaceName(ECoreType coreType)
@@ -54,29 +62,7 @@ public static class WindowsSystemRouting
 
         try
         {
-            List<Adapter> adapters = [];
-            foreach (var ni in NetworkInterface.GetAllNetworkInterfaces().Where(ni => ni.OperationalStatus == OperationalStatus.Up))
-            {
-                var adapter = new Adapter(ni.Name, ni.Description, ni.NetworkInterfaceType, 0);
-                if (!IsVpn(adapter))
-                {
-                    continue;
-                }
-                try
-                {
-                    var properties = ni.GetIPProperties();
-                    var index = ni.Supports(NetworkInterfaceComponent.IPv4)
-                        ? properties.GetIPv4Properties()!.Index
-                        : properties.GetIPv6Properties()?.Index ?? 0;
-                    adapters.Add(adapter with { Index = (uint)index });
-                }
-                catch (NetworkInformationException)
-                {
-                    // Windows exposes filter/miniport adapters without an IP stack.
-                    // One such adapter must not hide an otherwise working system VPN.
-                }
-            }
-            return SelectVpnInterface(adapters, ReadRoutes(),
+            return SelectVpnInterface(ReadActiveAdapters(vpnOnly: true), ReadRoutes(),
                 [GetTunInterfaceName(ECoreType.Xray), GetTunInterfaceName(ECoreType.sing_box), GetTunInterfaceName(ECoreType.mihomo)]);
         }
         catch (Exception ex)
@@ -85,6 +71,91 @@ public static class WindowsSystemRouting
             Logging.SaveLog(nameof(WindowsSystemRouting), ex);
             return null;
         }
+    }
+
+#endif
+    private static List<Adapter> ReadActiveAdapters(bool vpnOnly)
+    {
+        List<Adapter> adapters = [];
+        foreach (var ni in NetworkInterface.GetAllNetworkInterfaces().Where(ni => ni.OperationalStatus == OperationalStatus.Up))
+        {
+            var adapter = new Adapter(ni.Name, ni.Description, ni.NetworkInterfaceType, 0);
+            if (vpnOnly && !IsVpn(adapter)) continue;
+            try
+            {
+                var properties = ni.GetIPProperties();
+                var index = ni.Supports(NetworkInterfaceComponent.IPv4)
+                    ? properties.GetIPv4Properties()?.Index
+                    : ni.Supports(NetworkInterfaceComponent.IPv6) ? properties.GetIPv6Properties()?.Index : null;
+                if (index is > 0)
+                {
+                    var global = !vpnOnly && properties.UnicastAddresses.Any(ua =>
+                        ua.Address.AddressFamily == AddressFamily.InterNetworkV6 && (ua.Address.GetAddressBytes()[0] & 0xE0) == 0x20);
+                    adapters.Add(adapter with { Index = (uint)index.Value, GlobalIPv6 = global });
+                }
+            }
+            catch (NetworkInformationException)
+            {
+                // Filter/miniport adapters without an IP stack must not hide a working uplink.
+            }
+        }
+        return adapters;
+    }
+
+#if NETWORK_SERVICE
+    internal static string? GetIPv6OnlyInterface(string adapterName)
+    {
+        // Derive the uplink from the service's own route snapshot. The pipe
+        // must never accept an interface name supplied by a desktop client.
+        try { return SelectIPv6OnlyInterface(ReadActiveAdapters(false), ReadRoutes(), new[] { adapterName }); }
+        catch (Exception) { return null; }
+    }
+#else
+    // A previous TUN can still own the best route while we prepare its replacement.
+    // Look on the selected uplink itself, including a local DNS server's subnet.
+    internal static bool HasUplinkRoute(string upstream, string address)
+    {
+        var adapter = ReadActiveAdapters(false).FirstOrDefault(a => a.Name == upstream);
+        if (adapter == null) return false;
+        return MatchesRoute(adapter.Index, IPAddress.Parse(address), ReadRoutes(includeSpecific: true));
+    }
+
+    internal static bool MatchesRoute(uint index, IPAddress destination, IEnumerable<Route> routes) =>
+        routes.Any(r => r.InterfaceIndex == index && r.Destination.AddressFamily == destination.AddressFamily
+            && new System.Net.IPNetwork(r.Destination, r.PrefixLength).Contains(destination));
+
+    internal static string? GetIPv6OnlyInterface()
+    {
+        if (!OperatingSystem.IsWindows()) return null;
+        try
+        {
+            return SelectIPv6OnlyInterface(ReadActiveAdapters(vpnOnly: false), ReadRoutes(),
+                [GetTunInterfaceName(ECoreType.Xray), GetTunInterfaceName(ECoreType.sing_box), GetTunInterfaceName(ECoreType.mihomo)]);
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(nameof(GetIPv6OnlyInterface), ex);
+            return null;
+        }
+    }
+
+#endif
+    internal static string? SelectIPv6OnlyInterface(IEnumerable<Adapter> adapters, IReadOnlyList<Route> routes,
+        IReadOnlyList<string> ownInterfaces)
+    {
+        // A reload can still see the previous TUN's defaults. Never bind to it,
+        // or guess between competing uplinks during a network change.
+        var active = adapters.ToDictionary(a => a.Index);
+        Adapter? upstream = null;
+        foreach (var group in routes.Where(r => r.PrefixLength <= 1).GroupBy(r => r.InterfaceIndex))
+        {
+            if (!active.TryGetValue(group.Key, out var adapter)) return null;
+            if (ownInterfaces.Contains(adapter.Name, StringComparer.OrdinalIgnoreCase)) continue;
+            if (upstream != null || !adapter.GlobalIPv6 || IsVpn(adapter) || group.Any(r => r.Destination.AddressFamily == AddressFamily.InterNetwork)
+                || !HasFullCoverage(group)) return null;
+            upstream = adapter;
+        }
+        return upstream?.Name;
     }
 
     internal static string? SelectVpnInterface(IEnumerable<Adapter> adapters, IReadOnlyList<Route> routes,
@@ -123,7 +194,7 @@ public static class WindowsSystemRouting
         }
         var text = $"{adapter.Name} {adapter.Description}";
         return new[] { "vpn", "wintun", "wireguard", "sing-tun", "tap-windows", "tun/tap", "virtual", "tunnel" }
-            .Any(keyword => text.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+            .Any(keyword => text.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0);
     }
 
     private static bool HasFullCoverage(IEnumerable<Route> routes)

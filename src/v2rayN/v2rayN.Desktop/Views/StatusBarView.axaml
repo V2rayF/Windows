@@ -20,6 +20,9 @@
         <Style Selector="Ellipse.status.running">
             <Setter Property="Fill" Value="{x:Static common:ShellPalette.SwitchOn}" />
         </Style>
+        <Style Selector="Ellipse.status.unverified">
+            <Setter Property="Fill" Value="{x:Static common:ShellPalette.Secondary}" />
+        </Style>
         <Style Selector="Ellipse.status.blocked">
             <Setter Property="Fill" Value="{x:Static common:ShellPalette.Error}" />
         </Style>

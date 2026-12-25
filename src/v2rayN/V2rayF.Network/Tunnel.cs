@@ -43,7 +43,7 @@ internal sealed class Tunnel : IDisposable
         throw new InvalidDataException("A remote IP or HTTPS DNS server is required.");
     }
 
-    internal static string Config(string[] request, string adapter, string[] paths)
+    internal static string Config(string[] request, string adapter, string[] paths, string? upstream = null)
     {
         if (request.Length != 11 || !int.TryParse(request[1], out int port) || port < 1 || port > 65535 ||
             !int.TryParse(request[6], out int mtu) || mtu < 1280 || mtu > 65535 ||
@@ -67,7 +67,8 @@ internal sealed class Tunnel : IDisposable
                 new { type = "direct", tag = "direct" }
             },
             route = new {
-                auto_detect_interface = true,
+                auto_detect_interface = upstream == null,
+                default_interface = upstream,
                 rules = new object[] {
                     new { ip_cidr = addresses.Select(a => a.Split('/')[0] + (a.Contains(":") ? "/128" : "/32")).ToArray(), action = "reject", method = "drop" },
                     new { process_path = paths, outbound = "direct" },
@@ -85,7 +86,7 @@ internal sealed class Tunnel : IDisposable
     internal void Start(string[] request, string desktop, string[] paths, EventHandler onExit)
     {
         Name = AdapterName(desktop);
-        var config = Config(request, Name, paths);
+        var config = Config(request, Name, paths, WindowsSystemRouting.GetIPv6OnlyInterface(Name));
         File.WriteAllText(FileName, config, new UTF8Encoding(false));
         var info = new ProcessStartInfo(Path.Combine(Setup.Root, "sing-box.exe"), "run -c tun.json")
         {

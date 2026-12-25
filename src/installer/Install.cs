@@ -15,7 +15,7 @@ using System.Runtime.InteropServices.ComTypes;
 
 internal sealed class Installer
 {
-    internal const string Version = "1.0.0";
+    internal const string Version = "1.0.1";
     internal const string App = "V2rayF.exe", RemoveExe = "Uninstall.exe";
     const string KeyName = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\V2rayF";
     const string Startup = @"Software\Microsoft\Windows\CurrentVersion\Run";
