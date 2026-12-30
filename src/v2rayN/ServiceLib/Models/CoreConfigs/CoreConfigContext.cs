@@ -29,6 +29,8 @@ public record CoreConfigContext
     // A generated TUN may start after the previous listener has stopped.
     // Use the same uplink decision that passed the local route check.
     internal string? WindowsTunUplink { get; init; }
+    // Restrict the temporary DNS strategy to the socket opened on the device.
+    internal string? WindowsTunDialHost { get; init; }
 
     // Defaults to true so that a context built without this flag keeps routing IPv6 into the
     // tunnel; only a positive detection of the host having no global IPv6 address turns it off.

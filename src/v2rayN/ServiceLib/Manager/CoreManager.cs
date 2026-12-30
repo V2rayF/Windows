@@ -43,17 +43,7 @@ public class CoreManager
     private ECoreType? _tunCore;
     private bool _requiresPre;
     private bool _serviceTun;
-    private long _tunGeneration;
-    private string? _tunUplink;
-    private string? _tunResolver;
-    internal long TunGeneration => Volatile.Read(ref _tunGeneration);
-
-    [SupportedOSPlatform("windows")]
-    internal bool TunPathsReady() =>
-        RunningTun && !SwitchBlocked && _tunCore is { } tun &&
-        WindowsSwitchReadiness.TunReady(tun, _config.TunModeItem.EnableIPv6Address, _config.TunModeItem.RouteExcludeAddress)
-        && (_tunUplink == null || (_tunUplink == WindowsSystemRouting.GetIPv6OnlyInterface()
-            && (_tunResolver == null || WindowsSystemRouting.HasUplinkRoute(_tunUplink, _tunResolver))));
+    private ServiceTunEndpoint.Session? _tunSession;
 
     public bool SwitchBlocked => _switchGuard?.Blocked == true || WindowsNetworkService.Blocked;
     internal bool ProtectSwitches => _switchGuard != null;
@@ -61,7 +51,7 @@ public class CoreManager
     {
         get
         {
-            try { return IsRunning && _tunCore.HasValue && (!_serviceTun || WindowsNetworkService.Tunnel)
+            try { return IsRunning && _tunCore.HasValue && (!_serviceTun || WindowsNetworkService.Tunnel && !WindowsNetworkService.Unavailable)
                     && (!_requiresPre || _processPreService is { HasExited: false }); }
             catch (InvalidOperationException) { return false; }
         }
@@ -188,18 +178,22 @@ public class CoreManager
             catch (Exception error) { throw new SwitchProtectionException("TUN · " + error.Message, error); }
         }
         var tunnel = preContext?.IsTunEnabled == true ? preContext : mainContext;
-        string? upstream = null, resolver = null;
+        WindowsSystemRouting.TunUplink? upstream = null;
+        ServiceTunEndpoint.Session? session = null;
+        Func<bool>? endpointCurrent = null;
         var service = WindowsNetworkService.Active;
         var standalone = ProtectSwitches && !service && CoreConfigSingboxService.CanAdaptTun(tunnel);
         if (ProtectSwitches && OperatingSystem.IsWindows() && _config.TunModeItem.EnableTun
             && _config.TunModeItem.AutoRoute && _config.TunModeItem.StrictRoute
-            && (service && preContext == null || standalone && preContext == tunnel && IsRunning)
-            && ServiceTunEndpoint.CanResolve(mainContext))
+            && (service && preContext == null || standalone && preContext == tunnel && IsRunning))
         {
-            upstream = WindowsSystemRouting.GetIPv6OnlyInterface();
-            if (upstream != null)
+            // A service tunnel redirects DNS back through Xray. Resolve the
+            // first transport before that route replaces the working proxy.
+            if (WindowsSystemRouting.GetSingleStackUplink() is { } uplink
+                && (service || uplink.Family == AddressFamily.InterNetworkV6 && mainContext.Node.ConfigType != EConfigType.ProxyChain)
+                && ServiceTunEndpoint.CanResolve(mainContext, uplink.Family))
             {
-                var name = mainContext.Node.Address;
+                upstream = uplink;
                 var network = SystemNetworkState.Version;
                 var main = _processService;
                 var pre = _processPreService;
@@ -207,31 +201,34 @@ public class CoreManager
                 bool Current() => superseded?.Invoke() != true && WindowsNetworkService.Active == service
                     && main == _processService && pre == _processPreService
                     && port == AppManager.Instance.GetLocalPort(EInboundProtocol.socks)
-                    && _config.TunModeItem.EnableTun && network == SystemNetworkState.Version
-                    && name == mainContext.Node.Address;
+                    && _config.TunModeItem.EnableTun && _config.TunModeItem.AutoRoute && _config.TunModeItem.StrictRoute
+                    && network == SystemNetworkState.Version;
+                endpointCurrent = Current;
                 Task<Stream> Open(string host, int targetPort, CancellationToken token)
                 {
                     if (!OperatingSystem.IsWindows() || !Current() || !IsRunning || SwitchBlocked)
                         throw new IOException("Proxy unavailable.");
                     return TunProxyDns.OpenAsync(port, main!.Id, pre?.Id, host, targetPort, token);
                 }
-                mainContext = await ServiceTunEndpoint.PrepareAsync(mainContext, Current,
-                    service ? (host, token) => Dns.GetHostAddressesAsync(host, AddressFamily.InterNetworkV6, token) : null,
-                    IsRunning && !SwitchBlocked ? (host, resolver, token) => TunProxyDns.ResolveAsync(host, resolver, Open, token) : null);
+                var previous = service && _serviceTun && RunningTun && !SwitchBlocked ? _tunSession : null;
+                (mainContext, session) = await ServiceTunEndpoint.PrepareSwitchAsync(mainContext, Current,
+                    service ? (host, token) => Dns.GetHostAddressesAsync(host, uplink.Family, token) : null,
+                    IsRunning && !SwitchBlocked ? (host, resolver, token) => TunProxyDns.ResolveAsync(host, resolver, Open, token, uplink.Family) : null,
+                    uplink, previous);
             }
         }
         if (standalone)
         {
-            upstream = WindowsSystemRouting.GetIPv6OnlyInterface();
-            if (upstream != null)
+            if ((upstream ?? WindowsSystemRouting.GetSingleStackUplink()) is { Family: AddressFamily.InterNetworkV6 } uplink)
             {
-                resolver = CoreConfigSingboxService.TunDnsDestination(tunnel);
-                if (resolver != null && !WindowsSystemRouting.HasUplinkRoute(upstream, resolver))
+                upstream = uplink;
+                var resolver = CoreConfigSingboxService.TunDnsDestination(tunnel);
+                if (resolver != null && !WindowsSystemRouting.HasUplinkRoute(uplink.Name, resolver))
                     throw new SwitchProtectionException(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa"
                         ? "این شبکه به DNS انتخابی دسترسی ندارد. از پروکسی استفاده کنید یا با شبکهٔ دیگری دوباره تلاش کنید."
                         : "This network has no route to the selected DNS server. Use Proxy or try another network.");
-                if (ReferenceEquals(tunnel, preContext)) preContext = tunnel with { WindowsTunUplink = upstream };
-                else mainContext = tunnel with { WindowsTunUplink = upstream };
+                if (ReferenceEquals(tunnel, preContext)) preContext = tunnel with { WindowsTunUplink = uplink.Name };
+                else mainContext = tunnel with { WindowsTunUplink = uplink.Name };
             }
         }
 
@@ -252,16 +249,14 @@ public class CoreManager
         await UpdateFunc(false, $"{node.GetSummary()}");
         await UpdateFunc(false, $"{Utils.GetRuntimeInfo()}");
         await UpdateFunc(false, string.Format(ResUI.StartService, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
-        if (upstream != null && (superseded?.Invoke() == true || upstream != WindowsSystemRouting.GetIPv6OnlyInterface()))
+        if (upstream != null && (superseded?.Invoke() == true || endpointCurrent?.Invoke() == false
+            || upstream != WindowsSystemRouting.GetSingleStackUplink()))
             throw new SwitchProtectionException(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa"
                 ? "شبکه تغییر کرد. دوباره TUN را بزنید." : "The network changed. Select TUN again.");
         await CoreStop();
         await Task.Delay(100);
 
         _requiresPre = preContext != null;
-        _tunUplink = upstream;
-        _tunResolver = resolver;
-        Interlocked.Increment(ref _tunGeneration);
         _serviceTun = WindowsNetworkService.Active && _config.TunModeItem.EnableTun;
         _tunCore = _serviceTun ? ECoreType.sing_box : preContext?.IsTunEnabled == true ? preContext.RunCoreType
             : mainContext.IsTunEnabled ? mainContext.RunCoreType : null;
@@ -280,6 +275,7 @@ public class CoreManager
                 throw new SwitchProtectionException(ResUI.FailedToRunCore);
             var port = AppManager.Instance.GetLocalPort(EInboundProtocol.socks);
             await WindowsNetworkService.StartTunnelAsync(_config, port, _processService!.Id, _processPreService?.Id);
+            _tunSession = session;
         }
 
         AppManager.Instance.RunningCoreType = preContext?.RunCoreType ?? mainContext.RunCoreType;
@@ -389,6 +385,7 @@ public class CoreManager
             RunningProfileName = null;
             _tunCore = null;
             _serviceTun = false;
+            _tunSession = null;
             _requiresPre = false;
         }
         catch (Exception ex)

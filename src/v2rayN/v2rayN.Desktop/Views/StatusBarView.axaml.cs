@@ -20,7 +20,6 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
         connectionMode.IsVisible = OperatingSystem.IsWindows();
         legacyProxy.IsVisible = spEnableTun.IsVisible = !connectionMode.IsVisible;
         connectionMode.Selected += mode => _ = ViewModel?.SelectModeAsync(mode);
-        connectionMode.TestRequested += () => _ = ViewModel?.TestCurrentTunAsync();
         if (connectionMode.IsVisible)
         {
             // When the Update button appears, trim long server names before wrapping Routing.
@@ -42,8 +41,7 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
                 var model = ViewModel;
                 void Display(DesktopConnection state, bool animate)
                 {
-                    coreIndicator.Classes.Set("unverified", state.Pending || state.Mode == null ||
-                        state.Mode == DesktopMode.Tun && state.TunTest != TunTestState.Passed);
+                    coreIndicator.Classes.Set("unverified", state.Pending || state.Mode == null);
                     connectionMode.ShowConnection(state, animate);
                     if (!state.Pending) RefreshIcon();
                 }
@@ -119,11 +117,6 @@ public partial class StatusBarView : ReactiveUserControl<StatusBarViewModel>
 
     private void TxtRunningServerDisplay_Tapped(object? sender, Avalonia.Input.TappedEventArgs e)
     {
-        if (ViewModel?.Connection.Mode == DesktopMode.Tun)
-        {
-            _ = ViewModel.TestCurrentTunAsync();
-            return;
-        }
         if (CoreManager.Instance.IsRunning && CoreManager.Instance.RunningProfileId == _config.IndexId)
         {
             _ = ViewModel?.TestServerAvailability();

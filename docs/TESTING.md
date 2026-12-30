@@ -1,10 +1,10 @@
-# Testing V2rayF 1.0.1
+# Testing V2rayF 1.0.2
 
-Testing covered Windows 11 x64. Windows 10 has not been verified. Download [V2rayF 1.0.1](https://github.com/V2rayF/Windows/releases/tag/v1.0.1) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
+Testing covered Windows 11 x64. Windows 10 has not been verified. Download [V2rayF 1.0.2](https://github.com/V2rayF/Windows/releases/tag/v1.0.2) and `SHA256SUMS.txt`. The builds are unsigned. Stop if the checksum differs or your security software reports a problem.
 
 ## Choose an edition
 
-Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.1-offline-setup-windows-x64.exe` in the download folder and compare the result with the matching line in `SHA256SUMS.txt`. For Portable, substitute the ZIP filename.
+Run `Get-FileHash -Algorithm SHA256 .\V2rayF-1.0.2-offline-setup-windows-x64.exe` in the download folder and compare the result with the matching line in `SHA256SUMS.txt`. For Portable, substitute the ZIP filename.
 
 | Edition | How to start |
 | --- | --- |
@@ -18,28 +18,25 @@ Use an isolated test PC, record the initial Windows proxy and DNS settings and c
 
 ## Check for client updates
 
-Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Version 1.0.0 and Beta 2 r10 can find 1.0.1. Stable builds ignore previews.
+Open **Help → Check for V2rayF updates**. V2rayF also checks the public GitHub release list about ten seconds after launch and every six hours while running. Checks require a Windows system proxy. If one is unavailable, the client skips the request. Versions 1.0.1, 1.0.0 and Beta 2 r10 can find 1.0.2. Stable builds ignore previews.
 
 On the current release, dismiss the result with **Done**. When the **Update** button appears, select it to see the new version and open its GitHub page. Download your edition and verify its checksum. Back up your profiles, stop the connection and exit from the tray before upgrading. For an all-users installation, exit in every session. Run Setup with the same installation scope or extract Portable to a fresh folder. Keep your previous data until you verify the upgrade.
 
 ## Check the active TUN connection
 
-Select **TUN**, wait for the **Test** button and select it. V2rayF checks the local routes and tests the configured latency destination through the current connection. The server list and automatic availability checks cannot confirm the active tunnel.
+Select **TUN**. The top-left dot and the TUN control turn green when the local connection is active. The dot stays neutral while connecting. Check an app that uses the tunnel to verify internet access. You can select **TUN** again to reconnect. Server and chain latency checks stay in the server list.
 
-| What you see | What to do |
-| --- | --- |
-| **Not tested** | Select **Test**. Repeat after changing networks or restarting the connection. |
-| **Test passed** | Try the app or website you need. A successful test covers one destination at that time. |
-| **Unconfirmed** | Select **TUN** again to reconnect, then select **Test**. If needed, try another server. The test destination itself may be unavailable. |
-| The previous mode stays selected and V2rayF reports a DNS routing problem | Keep using the working connection or retry on a different network. V2rayF leaves your saved DNS settings alone. |
+If the previous mode stays selected after a DNS error, keep using the working connection or retry when DNS is available.
 
 ### How V2rayF finds your server
 
-On a network with one IPv6 uplink and no IPv4 default route, V2rayF can look up the selected Xray server before changing routes. When the local proxy is running, the app requests an IPv6 address through that proxy first. It uses your configured Remote DNS servers. The proxy follows its routing rules and may need to resolve its own server to connect. A working answer is used for this connection only. Reconnecting requests a new answer.
+With automatic and strict routing, a server name may need DNS to start a tunnel that will itself carry DNS. On a network with one clear IPv4-only or IPv6-only uplink, the Windows service edition can find the first Xray server before changing routes. For an ordered chain, the client looks up only the first hop. Later server names stay with their preceding hops.
 
-If the proxy cannot return a usable address, the service edition asks Windows to find the server. Without the service, the standalone adapter keeps its own DNS fallback. Your network resolver can see the server hostname during a local lookup. The server name is still used for TLS. The app does not save the temporary IP in your profile. An IP address entered in the profile needs no lookup.
+When a local proxy is running, V2rayF first asks your Remote DNS servers through that proxy. The proxy follows its own routing rules and may need to resolve its server to connect. If the old exit stops responding, the client can reuse a recent address for the same first hop. A fresh answer takes priority. With no usable answer, the service edition asks Windows. The network resolver can see the server name during local lookup. If neither path works, the switch can stop before disconnecting the current proxy.
 
-This applies to single supported Xray profiles with automatic, strict routing and generated DNS settings. Explicit host mappings, custom DNS templates and chains keep their existing behavior. A DNS answer alone cannot turn the TUN indicator green.
+During a continuous TUN session, up to eight first-hop answers stay in memory for reuse for up to five minutes. Reuse requires the same adapter, local addresses, gateway, address family and DNS settings. Reconnecting with a remembered address does not extend its lifetime. Stopping or leaving TUN clears the list. The profile, TLS name and saved DNS settings stay intact. The standalone adapter keeps its previous single-server IPv6 behavior. Dual-stack networks, custom DNS templates, explicit host mappings, unsupported groups and existing IP addresses keep their previous behavior.
+
+Try the same server in Proxy and TUN. For a chain, change only its exit and check an app through the new route. Then check a different first hop.
 
 Switching to **Proxy** can let applications that ignore Windows proxy settings connect directly. **Stop** allows direct connections, including after a Kill Switch block.
 
@@ -49,7 +46,7 @@ Follow the [two-hop walkthrough](../README.md#try-a-two-hop-chain) and [verify t
 
 ## Test the shared network service
 
-An ordinary app update keeps an installed service. The new service selects the uplink independently on IPv6-only networks. If you already have a service and encounter this issue, check with the administrator who installed it before removing or replacing it. The service affects all accounts. Stop connections and exit the app in every session first.
+An ordinary app update keeps an installed service. The service selects the uplink independently on IPv6-only networks. If you already have a service and encounter this issue, check with the administrator who installed it before removing or replacing it. The service affects all accounts. Stop connections and exit the app in every session first.
 
 1. On a PC without an existing V2rayF service, run the all-users installation with the service selected. Expect one administrator prompt for the app and service together.
 2. Leave **Always run as administrator** off. Launch the installed client in one account and activate TUN. Check for unexpected prompts.
@@ -72,6 +69,10 @@ TUN and network blocks affect the whole PC. Only one session controls them at a 
 | Select Proxy, then Off | The prior Windows configuration returns if it has not been changed externally. |
 | Test TUN on an isolated PC | Verify routing and DNS separately. Record any unexpected traffic. |
 | Stop, then Exit from the tray | The client closes. Check that the old system settings are restored. |
+
+## What was checked in 1.0.2
+
+Automated tests cover IPv4 and IPv6 route selection, resolver fallback, first-hop reuse and expiry, chain order, changed selections and configuration generation. The desktop checks cover the green connection dot and pending mode in English and Persian. Isolated Xray tests exchanged data through a single server and a two-hop chain on loopback, including VMess over WebSocket. A separate local TLS test could not verify the test certificate because a security product presented a different one. Keep certificate checks enabled. These results do not establish live TUN connectivity on your network.
 
 ## What was checked in 1.0.1
 

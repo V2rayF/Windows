@@ -65,7 +65,8 @@ internal static class TunProxyDns
     }
 
     internal static async Task<IPAddress[]> ResolveAsync(string name, Uri resolver,
-        Func<string, int, CancellationToken, Task<Stream>> open, CancellationToken token)
+        Func<string, int, CancellationToken, Task<Stream>> open, CancellationToken token,
+        AddressFamily family = AddressFamily.InterNetworkV6)
     {
         var host = new System.Globalization.IdnMapping().GetAscii(name);
         async Task<byte[]> Query(string question, ushort type, CancellationToken ct)
@@ -107,6 +108,6 @@ internal static class TunProxyDns
             return answer;
         }
 
-        return [.. await DnsWire.ResolveWithCnameAsync(host, true, Query, token)];
+        return [.. await DnsWire.ResolveWithCnameAsync(host, family == AddressFamily.InterNetworkV6, Query, token)];
     }
 }

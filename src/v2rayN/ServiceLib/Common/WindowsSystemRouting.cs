@@ -124,38 +124,61 @@ public static class WindowsSystemRouting
         routes.Any(r => r.InterfaceIndex == index && r.Destination.AddressFamily == destination.AddressFamily
             && new System.Net.IPNetwork(r.Destination, r.PrefixLength).Contains(destination));
 
-    internal static string? GetIPv6OnlyInterface()
+    internal static string? GetIPv6OnlyInterface() =>
+        GetSingleStackUplink() is { Family: AddressFamily.InterNetworkV6 } uplink ? uplink.Name : null;
+
+    internal static TunUplink? GetSingleStackUplink()
     {
         if (!OperatingSystem.IsWindows()) return null;
         try
         {
-            return SelectIPv6OnlyInterface(ReadActiveAdapters(vpnOnly: false), ReadRoutes(),
+            var selected = SelectSingleStackUplink(ReadActiveAdapters(vpnOnly: false), ReadRoutes(),
                 [GetTunInterfaceName(ECoreType.Xray), GetTunInterfaceName(ECoreType.sing_box), GetTunInterfaceName(ECoreType.mihomo)]);
+            if (selected == null) return null;
+            // TUN itself changes the route generation. Compare the underlying
+            // adapter and its addresses across two completed switches instead.
+            var adapter = NetworkInterface.GetAllNetworkInterfaces().FirstOrDefault(n => n.Name == selected.Name);
+            if (adapter == null) return null;
+            var properties = adapter.GetIPProperties();
+            string Addresses(IEnumerable<IPAddress> values) => string.Join(",", values
+                .Where(a => a.AddressFamily == selected.Family).Select(a => a.ToString()).Order(StringComparer.Ordinal));
+            var local = Addresses(properties.UnicastAddresses.Select(a => a.Address));
+            var gateways = Addresses(properties.GatewayAddresses.Select(a => a.Address));
+            return selected with { Network = local.Length == 0 ? null : $"{adapter.Id}|{local}|{gateways}" };
         }
         catch (Exception ex)
         {
-            Logging.SaveLog(nameof(GetIPv6OnlyInterface), ex);
+            Logging.SaveLog(nameof(GetSingleStackUplink), ex);
             return null;
         }
     }
 
 #endif
+    internal record TunUplink(string Name, AddressFamily Family, string? Network = null);
+
     internal static string? SelectIPv6OnlyInterface(IEnumerable<Adapter> adapters, IReadOnlyList<Route> routes,
+        IReadOnlyList<string> ownInterfaces) =>
+        SelectSingleStackUplink(adapters, routes, ownInterfaces) is { Family: AddressFamily.InterNetworkV6 } uplink
+            ? uplink.Name : null;
+
+    internal static TunUplink? SelectSingleStackUplink(IEnumerable<Adapter> adapters, IReadOnlyList<Route> routes,
         IReadOnlyList<string> ownInterfaces)
     {
         // A reload can still see the previous TUN's defaults. Never bind to it,
         // or guess between competing uplinks during a network change.
         var active = adapters.ToDictionary(a => a.Index);
-        Adapter? upstream = null;
+        TunUplink? upstream = null;
         foreach (var group in routes.Where(r => r.PrefixLength <= 1).GroupBy(r => r.InterfaceIndex))
         {
             if (!active.TryGetValue(group.Key, out var adapter)) return null;
             if (ownInterfaces.Contains(adapter.Name, StringComparer.OrdinalIgnoreCase)) continue;
-            if (upstream != null || !adapter.GlobalIPv6 || IsVpn(adapter) || group.Any(r => r.Destination.AddressFamily == AddressFamily.InterNetwork)
+            var family = group.First().Destination.AddressFamily;
+            if (upstream != null || IsVpn(adapter) || group.Any(r => r.Destination.AddressFamily != family)
+                || (family == AddressFamily.InterNetworkV6 && !adapter.GlobalIPv6)
                 || !HasFullCoverage(group)) return null;
-            upstream = adapter;
+            upstream = new TunUplink(adapter.Name, family);
         }
-        return upstream?.Name;
+        return upstream;
     }
 
     internal static string? SelectVpnInterface(IEnumerable<Adapter> adapters, IReadOnlyList<Route> routes,

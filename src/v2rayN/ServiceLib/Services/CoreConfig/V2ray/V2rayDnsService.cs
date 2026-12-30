@@ -69,6 +69,9 @@ public partial class CoreConfigV2rayService
                         .ToHashSet();
                 _coreConfig.outbounds
                     .Where(t => xraySupportConfigTypeNames.Contains(t.protocol))
+                    .Where(t => context.WindowsTunDialHost == null
+                        || (t.streamSettings?.sockopt?.dialerProxy.IsNullOrEmpty() != false
+                            && t.settings?.address?.ToString() == context.WindowsTunDialHost))
                     .ToList()
                     .ForEach(outbound =>
                     {
